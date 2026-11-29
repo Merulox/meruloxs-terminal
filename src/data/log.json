@@ -1,6 +1,11 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "entries": [
+    {
+      "date": "2026-11-28",
+      "kind": "ship",
+      "text": "Tracked down why every Claude prompt sent through OMP was being flagged by safety checks. An old system prompt had already been removed from the config, but long-running sessions started before the removal still carried it in their context, so fresh sessions came back clean. I also shut down some idle background workers. Separately, I started rethinking Commander's timeline intel: instead of a passive ledger, it should surface findings directly, such as an idea that transfers to another project, a market shift, or an opportunity worth more than the current work."
+    },
     {
       "date": "2026-11-27",
       "kind": "think",
