@@ -1,6 +1,11 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "entries": [
+    {
+      "date": "2026-11-29",
+      "kind": "ship",
+      "text": "Rebuilt the intelligence views in Commander into a single lab page with four screens: brief, record, ledger and trends. Timeline entries are now sorted and graded by evidence, and a probe no longer raises a grade just by running; weak signals are stored and shown as checked. Browser-based collectors for TikTok and Whop trends now feed the new trends screen. In launch-intel, I set up a hypothesis loop with snapshots taken before outcomes, one-shot verdicts and a generator that tunes itself, and its first test didn't replicate. Pelvix also got its new name."
+    },
     {
       "date": "2026-11-28",
       "kind": "ship",
