@@ -225,9 +225,6 @@ const navItems = customNavItems ?? defaultNavItems;
 				const visibleListEls = () =>
 					allListEls.filter((el) => !el.closest<HTMLElement>("[hidden]"));
 				let listEls = visibleListEls();
-				const rowGroups = Array.from(
-					document.querySelectorAll<HTMLElement>(".kbd-row"),
-				);
 
 				const CUR = "kbd-cursor";
 				const paint = (els: HTMLElement[], idx: number) =>
@@ -344,7 +341,7 @@ const navItems = customNavItems ?? defaultNavItems;
 				const buildRows = (): HTMLElement[][] =>
 					[
 						navEls,
-						...rowGroups
+						...Array.from(document.querySelectorAll<HTMLElement>(".kbd-row"))
 							.filter((g) => !g.closest<HTMLElement>("[hidden]"))
 							.map((g) => Array.from(g.querySelectorAll<HTMLElement>(".row-item"))),
 					].filter((row) => row.length);

@@ -786,3 +786,138 @@ test("archive source shares safe project and scheme editing without exposing con
 	assert.equal((wrangler.match(/binding = "PROJECT_DESCRIPTION_OVERRIDES"/g) ?? []).length, 2);
 	assert.equal((wrangler.match(/id = "49d288683066494497167d236fdcccca"/g) ?? []).length, 2);
 });
+
+test("PUT sets, preserves, and clears a published name override", async () => {
+	const kv = new MemoryKv();
+	const put = (body) =>
+		onRequest(
+			context({
+				method: "PUT",
+				body: { kind: "project", id: "sample-project", description: "Copy", ...body },
+				origin: "https://dev.merulox.com",
+				kv,
+			}),
+		);
+	const renamed = await put({ name: "  Renamed Project  " });
+	assert.equal(renamed.status, 200);
+	assert.equal((await payload(renamed)).name, "Renamed Project");
+
+	const reordered = await put({ order: 3 });
+	assert.equal((await payload(reordered)).name, "Renamed Project");
+	const published = await payload(
+		await onRequest(context({ host: "merulox.com", authenticated: false, kv })),
+	);
+	assert.equal(published.overrides["sample-project"].name, "Renamed Project");
+
+	const cleared = await put({ name: "" });
+	assert.equal((await payload(cleared)).name, null);
+	assert.equal(JSON.parse(kv.values.get("project-description:sample-project")).name, undefined);
+
+	assert.equal((await put({ name: "x".repeat(121) })).status, 400);
+	assert.equal((await put({ name: 7 })).status, 400);
+});
+
+test("PATCH create publishes a new entry everywhere and blocks duplicates", async () => {
+	const kv = new MemoryKv();
+	const create = (body) =>
+		onRequest(
+			context({
+				method: "PATCH",
+				body: {
+					kind: "scheme",
+					action: "create",
+					name: "Café Probe",
+					date: "2026-12–now",
+					tier: "!",
+					state: "research",
+					description: "A new bounded probe.",
+					...body,
+				},
+				origin: "https://dev.merulox.com",
+				kv,
+			}),
+		);
+	const created = await create({});
+	assert.equal(created.status, 200);
+	const body = await payload(created);
+	assert.equal(body.id, "cafe-probe");
+	assert.equal(body.entry.name, "Café Probe");
+	assert.ok(kv.values.has("archive-entry:scheme:cafe-probe"));
+
+	for (const host of ["merulox.com", "dev.merulox.com"]) {
+		const listed = await payload(await onRequest(context({ host, authenticated: false, kv })));
+		assert.deepEqual(listed.entries.project, {});
+		assert.equal(listed.entries.scheme["cafe-probe"].description, "A new bounded probe.");
+		assert.equal(listed.entries.scheme["cafe-probe"].state, "research");
+	}
+
+	assert.equal((await create({ name: "cafe probe" })).status, 409);
+	// Another kind has its own namespace.
+	assert.equal((await create({ kind: "project" })).status, 200);
+	// An existing published override (e.g. a static item) also blocks the slug.
+	await seed(kv, "scheme-description:static-scheme", { description: "Static copy" });
+	assert.equal((await create({ name: "Static Scheme" })).status, 409);
+
+	for (const invalid of [
+		{ name: "" },
+		{ name: "!!!" },
+		{ description: " " },
+		{ tier: "!!!!" },
+		{ state: "zombie" },
+		{ date: "x".repeat(41) },
+		{ kind: "other" },
+	]) {
+		assert.equal((await create(invalid)).status, 400, JSON.stringify(invalid));
+	}
+});
+
+test("PATCH remove deletes a created entry and its override but never a static item", async () => {
+	const kv = new MemoryKv();
+	await seed(kv, "archive-entry:project:new-thing", {
+		name: "New Thing",
+		date: "",
+		description: "Created copy",
+		tier: "!!",
+		state: "prototype",
+	});
+	await seed(kv, "project-description:new-thing", { description: "Edited copy", name: "Renamed" });
+	await seed(kv, "project-description:sample-project", { description: "Static override" });
+	const remove = (id) =>
+		onRequest(
+			context({
+				method: "PATCH",
+				body: { kind: "project", id, action: "remove" },
+				origin: "https://dev.merulox.com",
+				kv,
+			}),
+		);
+	assert.equal((await remove("sample-project")).status, 404);
+	assert.ok(kv.values.has("project-description:sample-project"));
+
+	assert.equal((await remove("new-thing")).status, 200);
+	assert.equal(kv.values.has("archive-entry:project:new-thing"), false);
+	assert.equal(kv.values.has("project-description:new-thing"), false);
+	const listed = await payload(await onRequest(context({ kv })));
+	assert.equal(listed.entries.project["new-thing"], undefined);
+	assert.equal(listed.overrides["new-thing"], undefined);
+});
+
+test("POST previews a created entry that has only a name and description", async () => {
+	const ai = new FakeAi("Generated entry draft.");
+	const response = await onRequest(
+		context({
+			method: "POST",
+			body: {
+				kind: "project",
+				id: "new-thing",
+				name: "New Thing",
+				draft: "Draft copy",
+				sourceDescription: "Created copy",
+			},
+			origin: "https://dev.merulox.com",
+			ai,
+		}),
+	);
+	assert.equal(response.status, 200);
+	assert.doesNotMatch(ai.calls[0].input.messages[1].content, /Role in the system/);
+});

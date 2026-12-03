@@ -195,7 +195,7 @@ export const archiveProjects: Project[] = [
 		tags: ["Cloudflare Workers", "D1", "Data brokerage", "AI datasets", "Provenance"],
 	},
 	{
-		name: "DickFit",
+		name: "Pelvix",
 		tier: "!!",
 		state: "prototype",
 		date: "2026-10–now",

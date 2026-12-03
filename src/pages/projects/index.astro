@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { archiveProjects, moneySchemes } from "../../data/projects";
+import { archiveId } from "../../lib/archive-id.mjs";
 
 const tierOrder = ["!!!", "!!", "!"] as const;
 const tierRank: Record<string, number> = { "!!!": 0, "!!": 1, "!": 2 };
@@ -19,15 +20,6 @@ const schemesByTier = tierOrder.map((tier) => ({
 	tier,
 	items: sortedSchemes.filter((s) => s.tier === tier),
 }));
-
-const archiveId = (name: string) =>
-	name
-		.normalize("NFKD")
-		.replace(/[\u0300-\u036f]/g, "")
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "")
-		.slice(0, 80);
 
 const archiveDescriptionContext = [
 	...sortedProjects.map((project, i) => ({
@@ -513,6 +505,8 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 	</style>
 
 	<script>
+		import { archiveId } from "../../lib/archive-id.mjs";
+
 		let projectsAbort: AbortController | null = null;
 		function initProjects() {
 			projectsAbort?.abort();
@@ -540,6 +534,8 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 				decision?: string;
 				bottleneck?: string;
 				history?: string;
+				date?: string;
+				created?: boolean;
 			};
 			type Candidate = {
 				description: string;
@@ -550,6 +546,7 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 			type EditorElements = {
 				editButton: HTMLButtonElement;
 				panel: HTMLElement;
+				nameInput: HTMLInputElement;
 				textarea: HTMLTextAreaElement;
 				tierSelect: HTMLSelectElement;
 				stateSelect: HTMLSelectElement;
@@ -589,7 +586,10 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 					record.state ?? "prototype",
 				]),
 			);
+			const activeNames = new Map<string, string>();
 			const editors = new Map<string, EditorElements>();
+			const isDev = window.location.hostname === "dev.merulox.com";
+			const archiveTiers = ["!!!", "!!", "!"] as const;
 			const archiveStates = [
 				"active",
 				"prototype",
@@ -733,12 +733,39 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 				if (editor) editor.stateSelect.value = state;
 			};
 
+			const articleElement = (record: { kind: ArchiveKind; id: string }) =>
+				document.querySelector<HTMLElement>(
+					`[data-archive-kind="${record.kind}"][data-archive-id="${CSS.escape(record.id)}"]`,
+				);
+
+			// Shows a name in the row head without publishing it (live editor preview).
+			const showName = (record: ArchiveDescriptionRecord, name: string) => {
+				const label = articleElement(record)?.querySelector<HTMLElement>(".proj-head .proj-name");
+				if (label) label.textContent = name;
+			};
+
+			const applyName = (record: ArchiveDescriptionRecord, name: string) => {
+				showName(record, name);
+				activeNames.set(itemKey(record.kind, record.id), name);
+			};
+
+			const updateArchiveCounts = () => {
+				document.querySelectorAll<HTMLElement>("[data-archive-target]").forEach((control) => {
+					const count = control.querySelector<HTMLElement>(".archive-count");
+					const panel = document.getElementById(control.dataset.archiveTarget ?? "");
+					if (count && panel) {
+						count.textContent = String(panel.querySelectorAll("article[data-archive-id]").length);
+					}
+				});
+			};
+
 			const restoreEditorSelections = (
 				record: ArchiveDescriptionRecord,
 				editor: EditorElements,
 			) => {
 				const key = itemKey(record.kind, record.id);
 				editor.tierSelect.value = activeTiers.get(key) ?? record.tier ?? "!!";
+				editor.nameInput.value = activeNames.get(key) ?? record.name;
 				editor.stateSelect.value =
 					activeStates.get(key) ?? record.state ?? "prototype";
 			};
@@ -756,18 +783,7 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 					editor.busy || (candidatePending && !editor.acknowledgment.checked);
 			};
 
-			const setEditorBusy = (
-				editor: EditorElements,
-				busy: boolean,
-				message = "",
-			) => {
-				editor.busy = busy;
-				editor.textarea.disabled = busy;
-				editor.tierSelect.disabled = busy;
-				editor.stateSelect.disabled = busy;
-				editor.instruction.disabled = busy;
-				editor.acknowledgment.disabled = busy;
-				editor.editButton.disabled = busy;
+			const syncMoveButtons = () => {
 				document.querySelectorAll<HTMLElement>(".proj-list").forEach((list) => {
 					const listBusy = [...editors.values()].some(
 						(candidate) =>
@@ -778,6 +794,22 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 						button.disabled = listBusy;
 					});
 				});
+			};
+
+			const setEditorBusy = (
+				editor: EditorElements,
+				busy: boolean,
+				message = "",
+			) => {
+				editor.busy = busy;
+				editor.nameInput.disabled = busy;
+				editor.textarea.disabled = busy;
+				editor.tierSelect.disabled = busy;
+				editor.stateSelect.disabled = busy;
+				editor.instruction.disabled = busy;
+				editor.acknowledgment.disabled = busy;
+				editor.editButton.disabled = busy;
+				syncMoveButtons();
 				editor.actionButtons.forEach((button) => {
 					button.disabled = busy;
 				});
@@ -831,426 +863,793 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 				return false;
 			};
 
-			if (window.location.hostname === "dev.merulox.com") {
-				archiveRecords.forEach((record) => {
-					const output = descriptionElement(record);
-					if (!output) return;
-					const key = itemKey(record.kind, record.id);
+			const bindToggle = (head: HTMLButtonElement) => {
+				const bodyId = head.getAttribute("aria-controls");
+				const body = bodyId ? document.getElementById(bodyId) : null;
+				if (!body) return;
 
-					const editContainer = document.createElement("div");
-					editContainer.className = "project-description-edit";
-					const editButton = makeButton(
-						record.kind === "project" ? "edit project" : "edit money scheme",
-					);
-					const panelId = `archive-description-editor-${record.kind}-${record.id}`;
-					editButton.setAttribute("aria-controls", panelId);
-					editButton.setAttribute("aria-expanded", "false");
-					editContainer.append(editButton);
+				head.addEventListener("click", () => {
+					const project = head.closest(".proj")!;
+					const open = project.classList.toggle("open");
+					head.setAttribute("aria-expanded", open ? "true" : "false");
+					body.hidden = !open;
+				});
+			};
 
-					const candidate = document.createElement("div");
-					candidate.className = "archive-candidate";
-					candidate.hidden = true;
-					const candidateMessage = document.createElement("span");
-					candidateMessage.textContent = "Scheduled review draft is ready.";
-					const evidenceDetails = document.createElement("details");
-					const evidenceSummary = document.createElement("summary");
-					evidenceSummary.textContent = "Repository evidence (unverified)";
-					const candidateEvidence = document.createElement("pre");
-					candidateEvidence.textContent = "";
-					evidenceDetails.append(evidenceSummary, candidateEvidence);
-					const acknowledgmentLabel = document.createElement("label");
-					const acknowledgment = document.createElement("input");
-					acknowledgment.type = "checkbox";
-					acknowledgmentLabel.append(
-						acknowledgment,
-						" I acknowledge that the repository evidence is unverified.",
-					);
-					const useCandidateButton = makeButton("Use scheduled draft");
-					const dismissCandidateButton = makeButton("Dismiss draft");
-					candidate.append(
-						candidateMessage,
-						evidenceDetails,
-						acknowledgmentLabel,
+			const removeEntry = (record: ArchiveDescriptionRecord) => {
+				const key = itemKey(record.kind, record.id);
+				articleElement(record)?.remove();
+				editors.delete(key);
+				activeDescriptions.delete(key);
+				activeTiers.delete(key);
+				activeStates.delete(key);
+				activeNames.delete(key);
+				const index = archiveRecords.indexOf(record);
+				if (index !== -1) archiveRecords.splice(index, 1);
+				syncMoveButtons();
+				updateArchiveCounts();
+			};
+
+			const attachEditor = (record: ArchiveDescriptionRecord) => {
+				const output = descriptionElement(record);
+				if (!output) return;
+				const key = itemKey(record.kind, record.id);
+				const currentName = () => activeNames.get(key) ?? record.name;
+
+				const editContainer = document.createElement("div");
+				editContainer.className = "project-description-edit";
+				const editButton = makeButton(
+					record.kind === "project" ? "edit project" : "edit money scheme",
+				);
+				const panelId = `archive-description-editor-${record.kind}-${record.id}`;
+				editButton.setAttribute("aria-controls", panelId);
+				editButton.setAttribute("aria-expanded", "false");
+				editContainer.append(editButton);
+
+				const candidate = document.createElement("div");
+				candidate.className = "archive-candidate";
+				candidate.hidden = true;
+				const candidateMessage = document.createElement("span");
+				candidateMessage.textContent = "Scheduled review draft is ready.";
+				const evidenceDetails = document.createElement("details");
+				const evidenceSummary = document.createElement("summary");
+				evidenceSummary.textContent = "Repository evidence (unverified)";
+				const candidateEvidence = document.createElement("pre");
+				candidateEvidence.textContent = "";
+				evidenceDetails.append(evidenceSummary, candidateEvidence);
+				const acknowledgmentLabel = document.createElement("label");
+				const acknowledgment = document.createElement("input");
+				acknowledgment.type = "checkbox";
+				acknowledgmentLabel.append(
+					acknowledgment,
+					" I acknowledge that the repository evidence is unverified.",
+				);
+				const useCandidateButton = makeButton("Use scheduled draft");
+				const dismissCandidateButton = makeButton("Dismiss draft");
+				candidate.append(
+					candidateMessage,
+					evidenceDetails,
+					acknowledgmentLabel,
+					useCandidateButton,
+					dismissCandidateButton,
+				);
+
+				const panel = document.createElement("section");
+				panel.className = "project-description-editor";
+				panel.id = panelId;
+				panel.hidden = true;
+				panel.setAttribute("aria-label", `Edit ${record.name}`);
+
+				const nameLabel = document.createElement("label");
+				nameLabel.textContent = "Name";
+				const nameInput = document.createElement("input");
+				nameInput.type = "text";
+				nameInput.maxLength = 120;
+				nameInput.value = currentName();
+				nameInput.setAttribute("aria-label", `${record.name} name`);
+				nameLabel.append(nameInput);
+
+				const descriptionLabel = document.createElement("label");
+				descriptionLabel.textContent = "Description";
+				const textarea = document.createElement("textarea");
+				textarea.rows = 6;
+				textarea.maxLength = 2000;
+				textarea.value = record.sourceDescription;
+				textarea.setAttribute("aria-label", `${record.name} description`);
+				descriptionLabel.append(textarea);
+
+				const tierLabel = document.createElement("label");
+				tierLabel.textContent = "Importance tier";
+				const tierSelect = document.createElement("select");
+				for (const value of archiveTiers) {
+					const option = document.createElement("option");
+					option.value = value;
+					option.textContent = value;
+					tierSelect.append(option);
+				}
+				tierSelect.value =
+					typeof record.tier === "string" ? record.tier : "!!";
+				tierSelect.setAttribute("aria-label", `${record.name} importance tier`);
+				tierLabel.append(tierSelect);
+
+				const stateLabel = document.createElement("label");
+				stateLabel.textContent = "Status";
+				const stateSelect = document.createElement("select");
+				for (const value of archiveStates) {
+					const option = document.createElement("option");
+					option.value = value;
+					option.textContent = value;
+					stateSelect.append(option);
+				}
+				stateSelect.value =
+					typeof record.state === "string" ? record.state : "prototype";
+				stateSelect.setAttribute("aria-label", `${record.name} status`);
+				stateLabel.append(stateSelect);
+
+				const instructionLabel = document.createElement("label");
+				instructionLabel.textContent = "AI instruction (optional)";
+				const instruction = document.createElement("input");
+				instruction.type = "text";
+				instruction.maxLength = 1000;
+				instruction.placeholder = "e.g. make it clearer and more concise";
+				instruction.setAttribute("aria-label", `${record.name} AI instruction`);
+				instructionLabel.append(instruction);
+
+				const previewLabel = document.createElement("span");
+				previewLabel.textContent = "Preview (not saved)";
+				const preview = document.createElement("p");
+				preview.className = "project-description-preview";
+				preview.textContent = record.sourceDescription;
+				preview.setAttribute("aria-label", `${record.name} unsaved preview`);
+
+				const actions = document.createElement("div");
+				actions.className = "project-description-actions";
+				const generateButton = makeButton("Generate Preview");
+				const saveButton = makeButton("Save");
+				const resetButton = makeButton("Reset to source");
+				const cancelButton = makeButton("Cancel");
+				actions.append(generateButton, saveButton, resetButton, cancelButton);
+				const deleteButton = record.created ? makeButton("Delete entry") : null;
+				if (deleteButton) actions.append(deleteButton);
+
+				const status = document.createElement("p");
+				status.className = "project-description-status";
+				status.setAttribute("role", "status");
+				status.setAttribute("aria-live", "polite");
+
+				panel.append(
+					nameLabel,
+					descriptionLabel,
+					tierLabel,
+					stateLabel,
+					instructionLabel,
+					previewLabel,
+					preview,
+					actions,
+					status,
+				);
+				output.insertAdjacentElement("afterend", editContainer);
+				editContainer.insertAdjacentElement("afterend", candidate);
+				candidate.insertAdjacentElement("afterend", panel);
+
+				const editor: EditorElements = {
+					editButton,
+					panel,
+					nameInput,
+					textarea,
+					tierSelect,
+					stateSelect,
+					instruction,
+					preview,
+					status,
+					candidate,
+					evidence: candidateEvidence,
+					acknowledgment,
+					saveButton,
+					busy: false,
+					actionButtons: [
+						generateButton,
+						saveButton,
+						resetButton,
+						cancelButton,
 						useCandidateButton,
 						dismissCandidateButton,
-					);
+						...(deleteButton ? [deleteButton] : []),
+					],
+				};
+				editors.set(key, editor);
 
-					const panel = document.createElement("section");
-					panel.className = "project-description-editor";
-					panel.id = panelId;
-					panel.hidden = true;
-					panel.setAttribute("aria-label", `Edit ${record.name}`);
+				acknowledgment.addEventListener("change", () => {
+					syncSaveGate(editor);
+				});
 
-					const descriptionLabel = document.createElement("label");
-					descriptionLabel.textContent = "Description";
-					const textarea = document.createElement("textarea");
-					textarea.rows = 6;
-					textarea.maxLength = 2000;
-					textarea.value = record.sourceDescription;
-					textarea.setAttribute("aria-label", `${record.name} description`);
-					descriptionLabel.append(textarea);
-
-					const tierLabel = document.createElement("label");
-					tierLabel.textContent = "Importance tier";
-					const tierSelect = document.createElement("select");
-					for (const value of ["!!!", "!!", "!"]) {
-						const option = document.createElement("option");
-						option.value = value;
-						option.textContent = value;
-						tierSelect.append(option);
-					}
-					tierSelect.value =
-						typeof record.tier === "string" ? record.tier : "!!";
-					tierSelect.setAttribute("aria-label", `${record.name} importance tier`);
-					tierLabel.append(tierSelect);
-
-					const stateLabel = document.createElement("label");
-					stateLabel.textContent = "Status";
-					const stateSelect = document.createElement("select");
-					for (const value of archiveStates) {
-						const option = document.createElement("option");
-						option.value = value;
-						option.textContent = value;
-						stateSelect.append(option);
-					}
-					stateSelect.value =
-						typeof record.state === "string" ? record.state : "prototype";
-					stateSelect.setAttribute("aria-label", `${record.name} status`);
-					stateLabel.append(stateSelect);
-
-					const instructionLabel = document.createElement("label");
-					instructionLabel.textContent = "AI instruction (optional)";
-					const instruction = document.createElement("input");
-					instruction.type = "text";
-					instruction.maxLength = 1000;
-					instruction.placeholder = "e.g. make it clearer and more concise";
-					instruction.setAttribute("aria-label", `${record.name} AI instruction`);
-					instructionLabel.append(instruction);
-
-					const previewLabel = document.createElement("span");
-					previewLabel.textContent = "Preview (not saved)";
-					const preview = document.createElement("p");
-					preview.className = "project-description-preview";
-					preview.textContent = record.sourceDescription;
-					preview.setAttribute("aria-label", `${record.name} unsaved preview`);
-
-					const actions = document.createElement("div");
-					actions.className = "project-description-actions";
-					const generateButton = makeButton("Generate Preview");
-					const saveButton = makeButton("Save");
-					const resetButton = makeButton("Reset to source");
-					const cancelButton = makeButton("Cancel");
-					actions.append(generateButton, saveButton, resetButton, cancelButton);
-
-					const status = document.createElement("p");
-					status.className = "project-description-status";
-					status.setAttribute("role", "status");
-					status.setAttribute("aria-live", "polite");
-
-					panel.append(
-						descriptionLabel,
-						tierLabel,
-						stateLabel,
-						instructionLabel,
-						previewLabel,
-						preview,
-						actions,
-						status,
-					);
-					output.insertAdjacentElement("afterend", editContainer);
-					editContainer.insertAdjacentElement("afterend", candidate);
-					candidate.insertAdjacentElement("afterend", panel);
-
-					const editor: EditorElements = {
-						editButton,
-						panel,
-						textarea,
-						tierSelect,
-						stateSelect,
-						instruction,
-						preview,
-						status,
-						candidate,
-						evidence: candidateEvidence,
-						acknowledgment,
-						saveButton,
-						busy: false,
-						actionButtons: [
-							generateButton,
-							saveButton,
-							resetButton,
-							cancelButton,
-							useCandidateButton,
-							dismissCandidateButton,
-						],
-					};
-					editors.set(key, editor);
-
-					acknowledgment.addEventListener("change", () => {
-						syncSaveGate(editor);
-					});
-
-					editButton.addEventListener("click", () => {
-						const opening = panel.hidden;
-						panel.hidden = !opening;
-						editButton.setAttribute("aria-expanded", opening ? "true" : "false");
-						const current = activeDescriptions.get(key) ?? record.sourceDescription;
-						restoreEditorSelections(record, editor);
-						if (opening) {
-							textarea.value = current;
-							preview.textContent = current;
-							status.textContent = "";
-							status.dataset.error = "false";
-							textarea.focus();
-						} else {
-							output.textContent = current;
-							textarea.value = current;
-							preview.textContent = current;
-							instruction.value = "";
-							status.textContent = "";
-						}
-					});
-
-					textarea.addEventListener("input", () => {
-						preview.textContent = textarea.value;
-						output.textContent = textarea.value;
+				editButton.addEventListener("click", () => {
+					const opening = panel.hidden;
+					panel.hidden = !opening;
+					editButton.setAttribute("aria-expanded", opening ? "true" : "false");
+					const current = activeDescriptions.get(key) ?? record.sourceDescription;
+					restoreEditorSelections(record, editor);
+					if (opening) {
+						textarea.value = current;
+						preview.textContent = current;
+						status.textContent = "";
 						status.dataset.error = "false";
-						status.textContent = "Local preview only — not saved.";
-					});
-
-					generateButton.addEventListener("click", async () => {
-						setEditorBusy(editor, true, "Generating preview…");
-						try {
-							const payload = await apiRequest("POST", {
-								...record,
-								draft: textarea.value,
-								instruction: instruction.value,
-							});
-							if (typeof payload.preview !== "string" || !payload.preview.trim()) {
-								throw new Error("AI returned an invalid preview.");
-							}
-							textarea.value = payload.preview;
-							preview.textContent = payload.preview;
-							output.textContent = payload.preview;
-							setEditorBusy(editor, false, "AI preview ready — not saved.");
-						} catch (caught) {
-							reportEditorError(editor, caught);
-						}
-					});
-
-					saveButton.addEventListener("click", async () => {
-						if (!candidate.hidden && !acknowledgment.checked) return;
-						setEditorBusy(editor, true, "Saving…");
-						try {
-							const candidateVersion = useCandidateButton.dataset.version;
-							const payload = await putArchive(record.kind, record.id, {
-								description: textarea.value,
-								tier: tierSelect.value,
-								state: stateSelect.value,
-								clearCandidate: Boolean(candidateVersion),
-								candidateVersion,
-							});
-							if (typeof payload.description !== "string") {
-								throw new Error("Save returned an invalid description.");
-							}
-							applyDescription(record, payload.description);
-							if (typeof payload.tier === "string") {
-								applyTier(
-									record,
-									payload.tier,
-									typeof payload.order === "number" ? payload.order : undefined,
-								);
-							}
-							if (typeof payload.state === "string") {
-								applyState(record, payload.state);
-							}
-							textarea.value = payload.description;
-							preview.textContent = payload.description;
-							let saveMessage = "Saved. Public and dev pages now use this override.";
-							try {
-								const latest = await apiRequest("GET");
-								if (syncCandidate(latest, record, editor, useCandidateButton)) {
-									saveMessage =
-										"Saved. A newer or uncleared scheduled draft is ready for review.";
-								}
-							} catch {
-								if (candidateVersion) {
-									acknowledgment.checked = false;
-									candidate.hidden = false;
-									syncSaveGate(editor);
-								}
-								saveMessage =
-									"Saved. Refresh the page to confirm scheduled-draft status.";
-							}
-							setEditorBusy(editor, false, saveMessage);
-						} catch (caught) {
-							reportEditorError(editor, caught);
-						}
-					});
-
-					resetButton.addEventListener("click", async () => {
-						setEditorBusy(editor, true, "Resetting…");
-						try {
-							await deleteArchive(record.kind, record.id);
-							applyDescription(record, record.sourceDescription);
-							if (typeof record.tier === "string") {
-								applyTier(
-									record,
-									record.tier,
-									typeof record.order === "number" ? record.order : undefined,
-								);
-							}
-							if (typeof record.state === "string") {
-								applyState(record, record.state);
-							}
-							textarea.value = record.sourceDescription;
-							preview.textContent = record.sourceDescription;
-							setEditorBusy(editor, false, "Override removed; source description restored.");
-						} catch (caught) {
-							reportEditorError(editor, caught);
-						}
-					});
-
-					cancelButton.addEventListener("click", () => {
-						const current = activeDescriptions.get(key) ?? record.sourceDescription;
-						restoreEditorSelections(record, editor);
+						textarea.focus();
+					} else {
 						output.textContent = current;
+						showName(record, currentName());
 						textarea.value = current;
 						preview.textContent = current;
 						instruction.value = "";
 						status.textContent = "";
-						panel.hidden = true;
-						editButton.setAttribute("aria-expanded", "false");
-						editButton.focus();
-					});
-
-					useCandidateButton.addEventListener("click", () => {
-						const scheduled = useCandidateButton.dataset.description;
-						if (!scheduled) return;
-						panel.hidden = false;
-						editButton.setAttribute("aria-expanded", "true");
-						textarea.value = scheduled;
-						preview.textContent = scheduled;
-						status.dataset.error = "false";
-						status.textContent = "Scheduled draft loaded — review and Save to publish.";
-						textarea.focus();
-					});
-
-					dismissCandidateButton.addEventListener("click", async () => {
-						setEditorBusy(editor, true, "Dismissing scheduled draft…");
-						try {
-							const version = useCandidateButton.dataset.version;
-							if (!version) throw new Error("Scheduled draft version is unavailable.");
-							await apiRequest("PATCH", {
-								kind: record.kind,
-								id: record.id,
-								action: "dismiss",
-								version,
-							});
-							try {
-								const latest = await apiRequest("GET");
-								const hasCandidate = syncCandidate(
-									latest,
-									record,
-									editor,
-									useCandidateButton,
-								);
-								setEditorBusy(
-									editor,
-									false,
-									hasCandidate
-										? "Draft dismissed; a newer scheduled draft is ready."
-										: "Scheduled draft dismissed.",
-								);
-							} catch {
-								candidate.hidden = false;
-								setEditorBusy(
-									editor,
-									false,
-									"Draft dismissed. Refresh the page to confirm scheduled-draft status.",
-								);
-							}
-						} catch (caught) {
-							reportEditorError(editor, caught);
-						}
-					});
+					}
 				});
 
-				const persistListOrder = async (list: Element) => {
-					const items = Array.from(
-						list.querySelectorAll<HTMLElement>(":scope > article"),
-					);
-					const updates: Promise<unknown>[] = [];
-					items.forEach((item, index) => {
-						const tier = item.dataset.tier ?? "!!";
-						const prevOrder = item.dataset.order;
-						const changed = String(index) !== (prevOrder ?? "");
-						item.dataset.order = String(index);
-						if (!changed) return;
-						const kind = item.dataset.archiveKind as ArchiveKind | undefined;
-						const id = item.dataset.archiveId;
-						if (!kind || !id) return;
-						const key = itemKey(kind, id);
-						const description = activeDescriptions.get(key);
-						if (description === undefined) return;
-						updates.push(
-							putArchive(kind, id, () => {
-								const currentSiblings = item.parentElement
-									? Array.from(
-											item.parentElement.querySelectorAll<HTMLElement>(":scope > article"),
-										)
-									: [];
-								const currentOrder = currentSiblings.indexOf(item);
-								return {
-									description: activeDescriptions.get(key) ?? description,
-									tier: activeTiers.get(key) ?? tier,
-									state: activeStates.get(key) ?? item.dataset.state ?? "prototype",
-									order: currentOrder >= 0 ? currentOrder : index,
-								};
-							}).catch(() => {
-								// Best-effort; a failed reorder write leaves the DOM order
-								// as the source of truth until the next reload.
-							}),
+				nameInput.addEventListener("input", () => {
+					showName(record, nameInput.value.trim() || record.name);
+					status.dataset.error = "false";
+					status.textContent = "Local preview only — not saved.";
+				});
+
+				textarea.addEventListener("input", () => {
+					preview.textContent = textarea.value;
+					output.textContent = textarea.value;
+					status.dataset.error = "false";
+					status.textContent = "Local preview only — not saved.";
+				});
+
+				generateButton.addEventListener("click", async () => {
+					setEditorBusy(editor, true, "Generating preview…");
+					try {
+						const payload = await apiRequest("POST", {
+							...record,
+							name: nameInput.value.trim() || currentName(),
+							draft: textarea.value,
+							instruction: instruction.value,
+						});
+						if (typeof payload.preview !== "string" || !payload.preview.trim()) {
+							throw new Error("AI returned an invalid preview.");
+						}
+						textarea.value = payload.preview;
+						preview.textContent = payload.preview;
+						output.textContent = payload.preview;
+						setEditorBusy(editor, false, "AI preview ready — not saved.");
+					} catch (caught) {
+						reportEditorError(editor, caught);
+					}
+				});
+
+				saveButton.addEventListener("click", async () => {
+					if (!candidate.hidden && !acknowledgment.checked) return;
+					const name = nameInput.value.trim();
+					if (!name) {
+						status.dataset.error = "true";
+						status.textContent = "Name is required.";
+						return;
+					}
+					setEditorBusy(editor, true, "Saving…");
+					try {
+						const candidateVersion = useCandidateButton.dataset.version;
+						const payload = await putArchive(record.kind, record.id, {
+							// The source name needs no override; sending "" clears an earlier rename.
+							name: name === record.name ? "" : name,
+							description: textarea.value,
+							tier: tierSelect.value,
+							state: stateSelect.value,
+							clearCandidate: Boolean(candidateVersion),
+							candidateVersion,
+						});
+						if (typeof payload.description !== "string") {
+							throw new Error("Save returned an invalid description.");
+						}
+						applyDescription(record, payload.description);
+						applyName(record, typeof payload.name === "string" ? payload.name : record.name);
+						if (typeof payload.tier === "string") {
+							applyTier(
+								record,
+								payload.tier,
+								typeof payload.order === "number" ? payload.order : undefined,
+							);
+						}
+						if (typeof payload.state === "string") {
+							applyState(record, payload.state);
+						}
+						nameInput.value = currentName();
+						textarea.value = payload.description;
+						preview.textContent = payload.description;
+						let saveMessage = "Saved. Public and dev pages now use this override.";
+						try {
+							const latest = await apiRequest("GET");
+							if (syncCandidate(latest, record, editor, useCandidateButton)) {
+								saveMessage =
+									"Saved. A newer or uncleared scheduled draft is ready for review.";
+							}
+						} catch {
+							if (candidateVersion) {
+								acknowledgment.checked = false;
+								candidate.hidden = false;
+								syncSaveGate(editor);
+							}
+							saveMessage =
+								"Saved. Refresh the page to confirm scheduled-draft status.";
+						}
+						setEditorBusy(editor, false, saveMessage);
+					} catch (caught) {
+						reportEditorError(editor, caught);
+					}
+				});
+
+				resetButton.addEventListener("click", async () => {
+					setEditorBusy(editor, true, "Resetting…");
+					try {
+						await deleteArchive(record.kind, record.id);
+						applyDescription(record, record.sourceDescription);
+						applyName(record, record.name);
+						if (typeof record.tier === "string") {
+							applyTier(
+								record,
+								record.tier,
+								typeof record.order === "number" ? record.order : undefined,
+							);
+						}
+						if (typeof record.state === "string") {
+							applyState(record, record.state);
+						}
+						nameInput.value = record.name;
+						textarea.value = record.sourceDescription;
+						preview.textContent = record.sourceDescription;
+						setEditorBusy(editor, false, "Override removed; source description restored.");
+					} catch (caught) {
+						reportEditorError(editor, caught);
+					}
+				});
+
+				cancelButton.addEventListener("click", () => {
+					const current = activeDescriptions.get(key) ?? record.sourceDescription;
+					restoreEditorSelections(record, editor);
+					output.textContent = current;
+					showName(record, currentName());
+					textarea.value = current;
+					preview.textContent = current;
+					instruction.value = "";
+					status.textContent = "";
+					panel.hidden = true;
+					editButton.setAttribute("aria-expanded", "false");
+					editButton.focus();
+				});
+
+				deleteButton?.addEventListener("click", async () => {
+					if (
+						!window.confirm(
+							`Delete "${currentName()}" from the archive? It disappears from dev and public pages.`,
+						)
+					) {
+						return;
+					}
+					setEditorBusy(editor, true, "Deleting entry…");
+					try {
+						await queueArchiveMutation(record.kind, record.id, () =>
+							apiRequest("PATCH", { kind: record.kind, id: record.id, action: "remove" }),
 						);
-					});
-					await Promise.all(updates);
+						editor.busy = false;
+						removeEntry(record);
+					} catch (caught) {
+						reportEditorError(editor, caught);
+					}
+				});
+
+				useCandidateButton.addEventListener("click", () => {
+					const scheduled = useCandidateButton.dataset.description;
+					if (!scheduled) return;
+					panel.hidden = false;
+					editButton.setAttribute("aria-expanded", "true");
+					textarea.value = scheduled;
+					preview.textContent = scheduled;
+					status.dataset.error = "false";
+					status.textContent = "Scheduled draft loaded — review and Save to publish.";
+					textarea.focus();
+				});
+
+				dismissCandidateButton.addEventListener("click", async () => {
+					setEditorBusy(editor, true, "Dismissing scheduled draft…");
+					try {
+						const version = useCandidateButton.dataset.version;
+						if (!version) throw new Error("Scheduled draft version is unavailable.");
+						await apiRequest("PATCH", {
+							kind: record.kind,
+							id: record.id,
+							action: "dismiss",
+							version,
+						});
+						try {
+							const latest = await apiRequest("GET");
+							const hasCandidate = syncCandidate(
+								latest,
+								record,
+								editor,
+								useCandidateButton,
+							);
+							setEditorBusy(
+								editor,
+								false,
+								hasCandidate
+									? "Draft dismissed; a newer scheduled draft is ready."
+									: "Scheduled draft dismissed.",
+							);
+						} catch {
+							candidate.hidden = false;
+							setEditorBusy(
+								editor,
+								false,
+								"Draft dismissed. Refresh the page to confirm scheduled-draft status.",
+							);
+						}
+					} catch (caught) {
+						reportEditorError(editor, caught);
+					}
+				});
+			};
+
+			const persistListOrder = async (list: Element) => {
+				const items = Array.from(
+					list.querySelectorAll<HTMLElement>(":scope > article"),
+				);
+				const updates: Promise<unknown>[] = [];
+				items.forEach((item, index) => {
+					const tier = item.dataset.tier ?? "!!";
+					const prevOrder = item.dataset.order;
+					const changed = String(index) !== (prevOrder ?? "");
+					item.dataset.order = String(index);
+					if (!changed) return;
+					const kind = item.dataset.archiveKind as ArchiveKind | undefined;
+					const id = item.dataset.archiveId;
+					if (!kind || !id) return;
+					const key = itemKey(kind, id);
+					const description = activeDescriptions.get(key);
+					if (description === undefined) return;
+					updates.push(
+						putArchive(kind, id, () => {
+							const currentSiblings = item.parentElement
+								? Array.from(
+										item.parentElement.querySelectorAll<HTMLElement>(":scope > article"),
+									)
+								: [];
+							const currentOrder = currentSiblings.indexOf(item);
+							return {
+								description: activeDescriptions.get(key) ?? description,
+								tier: activeTiers.get(key) ?? tier,
+								state: activeStates.get(key) ?? item.dataset.state ?? "prototype",
+								order: currentOrder >= 0 ? currentOrder : index,
+							};
+						}).catch(() => {
+							// Best-effort; a failed reorder write leaves the DOM order
+							// as the source of truth until the next reload.
+						}),
+					);
+				});
+				await Promise.all(updates);
+			};
+
+			const attachMoveControls = (article: HTMLElement) => {
+				if (!article.querySelector(".proj-head")) return;
+				const moveControls = document.createElement("span");
+				moveControls.className = "proj-move-controls";
+				const upButton = makeButton("▲");
+				upButton.className = "proj-move-button";
+				upButton.title = "Move up";
+				upButton.setAttribute("aria-label", "Move up");
+				const downButton = makeButton("▼");
+				downButton.className = "proj-move-button";
+				downButton.title = "Move down";
+				downButton.setAttribute("aria-label", "Move down");
+				moveControls.append(upButton, downButton);
+				article.prepend(moveControls);
+
+				const stop = (event: Event) => event.stopPropagation();
+				upButton.addEventListener("click", stop);
+				downButton.addEventListener("click", stop);
+
+				// Resolve the list at click time: a tier change moves the article to another list.
+				upButton.addEventListener("click", async () => {
+					const list = article.parentElement;
+					const prev = article.previousElementSibling;
+					if (!list || !prev) return;
+					list.insertBefore(article, prev);
+					await persistListOrder(list);
+				});
+				downButton.addEventListener("click", async () => {
+					const list = article.parentElement;
+					const next = article.nextElementSibling;
+					if (!list || !next) return;
+					list.insertBefore(next, article);
+					await persistListOrder(list);
+				});
+			};
+
+			const sectionIdFor = (kind: ArchiveKind) =>
+				kind === "project" ? "projects" : "money-schemes";
+
+			const buildEntryArticle = (record: ArchiveDescriptionRecord, order: number) => {
+				const article = document.createElement("article");
+				article.className = record.kind === "project" ? "proj kbd-row" : "proj scheme kbd-row";
+				article.dataset.archiveKind = record.kind;
+				article.dataset.archiveId = record.id;
+				if (record.kind === "project") article.dataset.projectId = record.id;
+				else article.dataset.schemeId = record.id;
+				article.dataset.created = "true";
+				article.dataset.tier = record.tier ?? "!!";
+				article.dataset.order = String(order);
+
+				const bodyId = `${record.kind}-body-created-${record.id}`;
+				const head = document.createElement("button");
+				head.type = "button";
+				head.className = "proj-head row-item";
+				head.setAttribute("aria-expanded", "false");
+				head.setAttribute("aria-controls", bodyId);
+				const part = (className: string, text: string) => {
+					const span = document.createElement("span");
+					span.className = className;
+					span.textContent = text;
+					return span;
+				};
+				const caret = part("proj-caret", "›");
+				caret.setAttribute("aria-hidden", "true");
+				head.append(
+					caret,
+					part("proj-name", record.name),
+					part(`proj-state ${record.state ?? "prototype"}`, record.state ?? "prototype"),
+					part("proj-date", record.date ?? ""),
+				);
+
+				const body = document.createElement("div");
+				body.id = bodyId;
+				body.className = "proj-body";
+				body.hidden = true;
+				if (record.kind === "project") {
+					const description = document.createElement("p");
+					description.id = `project-description-${record.id}`;
+					description.className = "project-description";
+					description.dataset.archiveDescription = "";
+					description.textContent = record.sourceDescription;
+					body.append(description);
+				} else {
+					const fields = document.createElement("dl");
+					fields.className = "archive-fields scheme-summary";
+					const field = document.createElement("div");
+					field.className = "archive-field";
+					const term = document.createElement("dt");
+					term.textContent = "Model";
+					const description = document.createElement("dd");
+					description.id = `scheme-description-${record.id}`;
+					description.className = "scheme-description";
+					description.dataset.archiveDescription = "";
+					description.textContent = record.sourceDescription;
+					field.append(term, description);
+					fields.append(field);
+					body.append(fields);
+				}
+				article.append(head, body);
+				return article;
+			};
+
+			// Renders a dev-created entry; static items win any id collision.
+			const addEntry = (kind: ArchiveKind, id: string, entry: Record<string, any>) => {
+				const key = itemKey(kind, id);
+				if (
+					archiveRecords.some((record) => itemKey(record.kind, record.id) === key) ||
+					typeof entry.name !== "string" ||
+					!entry.name.trim() ||
+					typeof entry.description !== "string" ||
+					!entry.description.trim() ||
+					!archiveTiers.includes(entry.tier) ||
+					!archiveStates.includes(entry.state)
+				) {
+					return null;
+				}
+				const list = document.querySelector<HTMLElement>(
+					`#${sectionIdFor(kind)} [data-tier-list="${entry.tier}"]`,
+				);
+				if (!list) return null;
+				const record: ArchiveDescriptionRecord = {
+					kind,
+					id,
+					name: entry.name,
+					sourceDescription: entry.description,
+					tier: entry.tier,
+					state: entry.state,
+					date: typeof entry.date === "string" ? entry.date : "",
+					created: true,
+				};
+				// Until moved, created entries sort after every source item in whichever tier they sit;
+				// ties keep append (creation) order.
+				const article = buildEntryArticle(record, 10_000);
+				list.append(article);
+				archiveRecords.push(record);
+				activeDescriptions.set(key, record.sourceDescription);
+				activeTiers.set(key, entry.tier);
+				activeStates.set(key, entry.state);
+				const head = article.querySelector<HTMLButtonElement>(".proj-head");
+				if (head) bindToggle(head);
+				if (isDev) {
+					attachEditor(record);
+					attachMoveControls(article);
+					syncMoveButtons();
+				}
+				updateArchiveCounts();
+				return record;
+			};
+
+			const buildCreateForm = (kind: ArchiveKind) => {
+				const note = document
+					.getElementById(sectionIdFor(kind))
+					?.querySelector<HTMLElement>(".archive-section-note");
+				if (!note) return;
+				const noun = kind === "project" ? "project" : "money scheme";
+
+				const container = document.createElement("div");
+				container.className = "project-description-edit archive-create";
+				const toggle = makeButton(`+ new ${noun}`);
+				const panelId = `archive-create-${kind}`;
+				toggle.setAttribute("aria-controls", panelId);
+				toggle.setAttribute("aria-expanded", "false");
+				container.append(toggle);
+
+				const panel = document.createElement("section");
+				panel.className = "project-description-editor";
+				panel.id = panelId;
+				panel.hidden = true;
+				panel.setAttribute("aria-label", `New ${noun}`);
+
+				const field = (text: string, control: HTMLElement) => {
+					const label = document.createElement("label");
+					label.textContent = text;
+					label.append(control);
+					return label;
+				};
+				const makeSelect = (values: readonly string[], selected: string) => {
+					const select = document.createElement("select");
+					for (const value of values) {
+						const option = document.createElement("option");
+						option.value = value;
+						option.textContent = value;
+						select.append(option);
+					}
+					select.value = selected;
+					return select;
+				};
+				const now = new Date();
+				const defaultDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}–now`;
+				const nameInput = document.createElement("input");
+				nameInput.type = "text";
+				nameInput.maxLength = 120;
+				const dateInput = document.createElement("input");
+				dateInput.type = "text";
+				dateInput.maxLength = 40;
+				dateInput.value = defaultDate;
+				const tierSelect = makeSelect(archiveTiers, "!!");
+				const stateSelect = makeSelect(archiveStates, "prototype");
+				const textarea = document.createElement("textarea");
+				textarea.rows = 4;
+				textarea.maxLength = 2000;
+
+				const actions = document.createElement("div");
+				actions.className = "project-description-actions";
+				const createButton = makeButton("Create");
+				const cancelButton = makeButton("Cancel");
+				actions.append(createButton, cancelButton);
+				const status = document.createElement("p");
+				status.className = "project-description-status";
+				status.setAttribute("role", "status");
+				status.setAttribute("aria-live", "polite");
+
+				panel.append(
+					field("Name", nameInput),
+					field("Date", dateInput),
+					field("Importance tier", tierSelect),
+					field("Status", stateSelect),
+					field("Description", textarea),
+					actions,
+					status,
+				);
+				note.insertAdjacentElement("afterend", container);
+				container.insertAdjacentElement("afterend", panel);
+
+				const controls = [
+					nameInput,
+					dateInput,
+					tierSelect,
+					stateSelect,
+					textarea,
+					createButton,
+					cancelButton,
+				];
+				const setStatus = (message: string, isError = false) => {
+					status.dataset.error = isError ? "true" : "false";
+					status.textContent = message;
+				};
+				const close = () => {
+					panel.hidden = true;
+					toggle.setAttribute("aria-expanded", "false");
 				};
 
-				document.querySelectorAll<HTMLElement>(".proj-list").forEach((list) => {
-					list.querySelectorAll<HTMLElement>(":scope > article").forEach((article) => {
-						const head = article.querySelector<HTMLElement>(".proj-head");
-						if (!head) return;
-						const moveControls = document.createElement("span");
-						moveControls.className = "proj-move-controls";
-						const upButton = makeButton("▲");
-						upButton.className = "proj-move-button";
-						upButton.title = "Move up";
-						upButton.setAttribute("aria-label", "Move up");
-						const downButton = makeButton("▼");
-						downButton.className = "proj-move-button";
-						downButton.title = "Move down";
-						downButton.setAttribute("aria-label", "Move down");
-						moveControls.append(upButton, downButton);
-						article.prepend(moveControls);
-
-						const stop = (event: Event) => event.stopPropagation();
-						upButton.addEventListener("click", stop);
-						downButton.addEventListener("click", stop);
-
-						upButton.addEventListener("click", async () => {
-							const prev = article.previousElementSibling;
-							if (!prev) return;
-							list.insertBefore(article, prev);
-							await persistListOrder(list);
-						});
-						downButton.addEventListener("click", async () => {
-							const next = article.nextElementSibling;
-							if (!next) return;
-							list.insertBefore(next, article);
-							await persistListOrder(list);
-						});
-					});
+				toggle.addEventListener("click", () => {
+					const opening = panel.hidden;
+					panel.hidden = !opening;
+					toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+					if (opening) {
+						setStatus("");
+						nameInput.focus();
+					}
 				});
+
+				cancelButton.addEventListener("click", () => {
+					close();
+					toggle.focus();
+				});
+
+				createButton.addEventListener("click", async () => {
+					const name = nameInput.value.trim();
+					const description = textarea.value.trim();
+					if (!name || !description) {
+						setStatus("Name and description are required.", true);
+						return;
+					}
+					const id = archiveId(name);
+					if (!id) {
+						setStatus("The name needs at least one letter or digit.", true);
+						return;
+					}
+					if (archiveRecords.some((record) => record.kind === kind && record.id === id)) {
+						setStatus(`An existing ${noun} already uses this name.`, true);
+						return;
+					}
+					controls.forEach((control) => {
+						control.disabled = true;
+					});
+					setStatus("Creating…");
+					try {
+						const payload = await apiRequest("PATCH", {
+							kind,
+							action: "create",
+							name,
+							date: dateInput.value.trim(),
+							tier: tierSelect.value,
+							state: stateSelect.value,
+							description,
+						});
+						const record =
+							typeof payload.id === "string" && payload.entry
+								? addEntry(kind, payload.id, payload.entry)
+								: null;
+						if (!record) throw new Error("Create returned an invalid entry.");
+						nameInput.value = "";
+						textarea.value = "";
+						dateInput.value = defaultDate;
+						tierSelect.value = "!!";
+						stateSelect.value = "prototype";
+						setStatus("");
+						close();
+						const head = articleElement(record)?.querySelector<HTMLButtonElement>(".proj-head");
+						head?.click();
+						head?.focus();
+						head?.scrollIntoView({ block: "nearest" });
+					} catch (caught) {
+						setStatus(caught instanceof Error ? caught.message : "The request failed.", true);
+					} finally {
+						controls.forEach((control) => {
+							control.disabled = false;
+						});
+					}
+				});
+			};
+
+			if (isDev) {
+				archiveRecords.forEach(attachEditor);
+				document
+					.querySelectorAll<HTMLElement>(".proj-list > article")
+					.forEach(attachMoveControls);
+				buildCreateForm("project");
+				buildCreateForm("scheme");
 			}
 
 			editors.forEach((editor) => {
@@ -1259,6 +1658,16 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 
 			void apiRequest("GET")
 				.then((payload) => {
+					for (const kind of ["project", "scheme"] as const) {
+						const entries: Record<string, Record<string, any>> = payload.entries?.[kind] ?? {};
+						Object.entries(entries)
+							.sort(([, left], [, right]) =>
+								String(left?.createdAt ?? "").localeCompare(String(right?.createdAt ?? "")),
+							)
+							.forEach(([id, entry]) => {
+								if (entry && typeof entry === "object") addEntry(kind, id, entry);
+							});
+					}
 					archiveRecords.forEach((record) => {
 						const overrides =
 							record.kind === "project" ? payload.overrides : payload.schemeOverrides;
@@ -1279,6 +1688,9 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 						}
 						if (override && typeof override.state === "string") {
 							applyState(record, override.state);
+						}
+						if (override && typeof override.name === "string" && override.name.trim()) {
+							applyName(record, override.name);
 						}
 						const editor = editors.get(itemKey(record.kind, record.id));
 						if (editor) {
@@ -1341,18 +1753,7 @@ const serializedArchiveDescriptionContext = JSON.stringify(
 				{ signal },
 			);
 
-			document.querySelectorAll<HTMLButtonElement>(".proj-head").forEach((head) => {
-				const bodyId = head.getAttribute("aria-controls");
-				const body = bodyId ? document.getElementById(bodyId) : null;
-				if (!body) return;
-
-				head.addEventListener("click", () => {
-					const project = head.closest(".proj")!;
-					const open = project.classList.toggle("open");
-					head.setAttribute("aria-expanded", open ? "true" : "false");
-					body.hidden = !open;
-				});
-			});
+			document.querySelectorAll<HTMLButtonElement>(".proj-head").forEach(bindToggle);
 		}
 		document.addEventListener("astro:page-load", initProjects);
 	</script>

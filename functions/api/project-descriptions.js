@@ -1,13 +1,17 @@
+import { archiveId } from "../../src/lib/archive-id.mjs";
+
 const PUBLIC_HOSTS = new Set(["merulox.com", "www.merulox.com"]);
 const DEV_HOST = "dev.merulox.com";
 const PROJECT_PREFIX = "project-description:";
 const SCHEME_PREFIX = "scheme-description:";
 const CANDIDATE_PREFIX = "archive-description-candidate:";
 const CANDIDATE_DISMISSAL_PREFIX = "archive-description-candidate-dismissal:";
+const ENTRY_PREFIX = "archive-entry:";
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
 const MAX_BODY_BYTES = 32_768;
 const MAX_ITEM_ID = 80;
 const MAX_NAME = 120;
+const MAX_DATE = 40;
 const MAX_DESCRIPTION = 2_000;
 const MAX_INSTRUCTION = 1_000;
 const MAX_EVIDENCE = 6_000;
@@ -73,6 +77,10 @@ function prefixFor(kind) {
 	return kind === "project" ? PROJECT_PREFIX : SCHEME_PREFIX;
 }
 
+function entryPrefix(kind) {
+	return `${ENTRY_PREFIX}${kind}:`;
+}
+
 function candidateKey(kind, id, version) {
 	return `${CANDIDATE_PREFIX}${kind}:${id}:${version}`;
 }
@@ -83,6 +91,14 @@ function dismissalKey(kind, id, version) {
 
 function validCandidateVersion(value) {
 	return typeof value === "string" && CANDIDATE_VERSION_PATTERN.test(value);
+}
+
+function validState(value) {
+	return typeof value === "string" && VALID_STATES.has(value);
+}
+
+function validName(value) {
+	return typeof value === "string" && value.trim().length > 0 && value.length <= MAX_NAME;
 }
 
 class RequestError extends Error {
@@ -195,10 +211,36 @@ function normalizedDescription(stored) {
 	if (typeof stored.order === "number" && Number.isFinite(stored.order)) {
 		result.order = stored.order;
 	}
-	if (typeof stored.state === "string" && VALID_STATES.has(stored.state)) {
+	if (validState(stored.state)) {
 		result.state = stored.state;
 	}
+	if (validName(stored.name)) {
+		result.name = stored.name;
+	}
 	return result;
+}
+
+function normalizedEntry(stored) {
+	if (
+		!stored ||
+		!validName(stored.name) ||
+		typeof stored.description !== "string" ||
+		!stored.description.trim() ||
+		stored.description.length > MAX_DESCRIPTION ||
+		typeof stored.tier !== "string" ||
+		!VALID_TIERS.has(stored.tier) ||
+		!validState(stored.state)
+	) {
+		return null;
+	}
+	return {
+		name: stored.name,
+		date: typeof stored.date === "string" && stored.date.length <= MAX_DATE ? stored.date : "",
+		description: stored.description,
+		tier: stored.tier,
+		state: stored.state,
+		createdAt: typeof stored.createdAt === "string" ? stored.createdAt : null,
+	};
 }
 
 function normalizedCandidate(stored) {
@@ -283,11 +325,17 @@ async function listVisibleCandidates(kv, kind) {
 async function handleGet(context) {
 	const hostname = requireReadableHost(context.request);
 	const kv = requireKv(context.env);
-	const [overrides, schemeOverrides] = await Promise.all([
+	const [overrides, schemeOverrides, projectEntries, schemeEntries] = await Promise.all([
 		listStored(kv, PROJECT_PREFIX, normalizedDescription),
 		listStored(kv, SCHEME_PREFIX, normalizedDescription),
+		listStored(kv, entryPrefix("project"), normalizedEntry),
+		listStored(kv, entryPrefix("scheme"), normalizedEntry),
 	]);
-	const response = { overrides, schemeOverrides };
+	const response = {
+		overrides,
+		schemeOverrides,
+		entries: { project: projectEntries, scheme: schemeEntries },
+	};
 	if (hostname === DEV_HOST && context.data?.devAuthenticated === true) {
 		const [project, scheme] = await Promise.all([
 			listVisibleCandidates(kv, "project"),
@@ -298,6 +346,12 @@ async function handleGet(context) {
 	return json(response);
 }
 
+function optionalFact(body, field, label, maximum) {
+	if (body[field] === undefined) return [];
+	const value = boundedString(body[field], field, maximum, { allowEmpty: true });
+	return value ? [`${label}: ${value}`] : [];
+}
+
 function previewFacts(body, kind) {
 	const common = [
 		`Archive kind: ${kind}`,
@@ -306,21 +360,21 @@ function previewFacts(body, kind) {
 		`Static source description: ${boundedString(body.sourceDescription, "sourceDescription", MAX_DESCRIPTION)}`,
 	];
 	if (kind === "project") {
-		return common.concat([
-			`Canonical short description: ${boundedString(body.description, "description", MAX_DESCRIPTION)}`,
-			`Role in the system: ${boundedString(body.role, "role", MAX_DESCRIPTION)}`,
-			`Observed impact: ${boundedString(body.impact, "impact", MAX_DESCRIPTION)}`,
-			`Present state and blockers: ${boundedString(body.present, "present", MAX_DESCRIPTION)}`,
-			`Vision: ${boundedString(body.vision, "vision", MAX_DESCRIPTION)}`,
-			`Frontier: ${boundedString(body.frontier, "frontier", MAX_DESCRIPTION)}`,
-		]);
+		return common.concat(
+			optionalFact(body, "description", "Canonical short description", MAX_DESCRIPTION),
+			optionalFact(body, "role", "Role in the system", MAX_DESCRIPTION),
+			optionalFact(body, "impact", "Observed impact", MAX_DESCRIPTION),
+			optionalFact(body, "present", "Present state and blockers", MAX_DESCRIPTION),
+			optionalFact(body, "vision", "Vision", MAX_DESCRIPTION),
+			optionalFact(body, "frontier", "Frontier", MAX_DESCRIPTION),
+		);
 	}
-	return common.concat([
-		`Current state: ${boundedString(body.currentState, "currentState", MAX_DESCRIPTION)}`,
-		`Decision: ${boundedString(body.decision, "decision", 20)}`,
-		`Bottleneck: ${boundedString(body.bottleneck, "bottleneck", MAX_DESCRIPTION)}`,
-		`Attempt history: ${boundedString(body.history, "history", MAX_EVIDENCE)}`,
-	]);
+	return common.concat(
+		optionalFact(body, "currentState", "Current state", MAX_DESCRIPTION),
+		optionalFact(body, "decision", "Decision", 20),
+		optionalFact(body, "bottleneck", "Bottleneck", MAX_DESCRIPTION),
+		optionalFact(body, "history", "Attempt history", MAX_EVIDENCE),
+	);
 }
 
 async function handlePost(context) {
@@ -392,8 +446,14 @@ async function handlePut(context) {
 	let tier;
 	let order;
 	let state;
+	let name;
 	let existing;
-	if (body.tier === undefined || body.order === undefined || body.state === undefined) {
+	if (
+		body.tier === undefined ||
+		body.order === undefined ||
+		body.state === undefined ||
+		body.name === undefined
+	) {
 		existing = await kv.get(`${prefixFor(kind)}${body.id}`, "json");
 	}
 	if (body.tier !== undefined) {
@@ -413,25 +473,28 @@ async function handlePut(context) {
 		order = existing.order;
 	}
 	if (body.state !== undefined) {
-		if (typeof body.state !== "string" || !VALID_STATES.has(body.state)) {
+		if (!validState(body.state)) {
 			throw new RequestError(
 				"state must be one of active, prototype, research, paused, dead, failed, archived",
 				400,
 			);
 		}
 		state = body.state;
-	} else if (
-		existing &&
-		typeof existing.state === "string" &&
-		VALID_STATES.has(existing.state)
-	) {
+	} else if (existing && validState(existing.state)) {
 		state = existing.state;
+	}
+	// An empty name clears the override so the source name shows again.
+	if (body.name !== undefined) {
+		name = boundedString(body.name, "name", MAX_NAME, { allowEmpty: true }) || undefined;
+	} else if (existing && validName(existing.name)) {
+		name = existing.name;
 	}
 	const updatedAt = new Date().toISOString();
 	const record = { description, updatedAt };
 	if (tier) record.tier = tier;
 	if (order !== undefined) record.order = order;
 	if (state) record.state = state;
+	if (name) record.name = name;
 	await kv.put(`${prefixFor(kind)}${body.id}`, JSON.stringify(record));
 	let candidateCleared = null;
 	if (body.clearCandidate === true && candidateVersion) {
@@ -451,6 +514,7 @@ async function handlePut(context) {
 		tier: tier ?? null,
 		order: order ?? null,
 		state: state ?? null,
+		name: name ?? null,
 		updatedAt,
 		candidateCleared,
 	});
@@ -466,13 +530,55 @@ async function handleDelete(context) {
 	return json({ kind, id: body.id, reset: true });
 }
 
+async function createEntry(kv, kind, body) {
+	const name = boundedString(body.name, "name", MAX_NAME);
+	const description = boundedString(body.description, "description", MAX_DESCRIPTION);
+	const date = boundedString(body.date ?? "", "date", MAX_DATE, { allowEmpty: true });
+	if (typeof body.tier !== "string" || !VALID_TIERS.has(body.tier)) {
+		throw new RequestError("tier must be one of !!!, !!, !", 400);
+	}
+	if (!validState(body.state)) {
+		throw new RequestError(
+			"state must be one of active, prototype, research, paused, dead, failed, archived",
+			400,
+		);
+	}
+	const id = archiveId(name);
+	if (!validItemId(id)) throw new RequestError("name must contain letters or digits", 400);
+	const key = `${entryPrefix(kind)}${id}`;
+	if ((await kv.get(key)) !== null || (await kv.get(`${prefixFor(kind)}${id}`)) !== null) {
+		throw new RequestError("an archive entry with this name already exists", 409);
+	}
+	const entry = {
+		name,
+		date,
+		description,
+		tier: body.tier,
+		state: body.state,
+		createdAt: new Date().toISOString(),
+	};
+	await kv.put(key, JSON.stringify(entry));
+	return json({ kind, id, entry, created: true });
+}
+
 async function handlePatch(context) {
 	requireMutationAccess(context);
 	const kv = requireKv(context.env);
 	const body = await readJson(context.request);
 	const kind = parseKind(body);
-	if (!validItemId(body.id)) throw new RequestError("invalid archive item id", 400);
 	const action = boundedString(body.action, "action", 20);
+	if (action === "create") return createEntry(kv, kind, body);
+	if (!validItemId(body.id)) throw new RequestError("invalid archive item id", 400);
+	if (action === "remove") {
+		const key = `${entryPrefix(kind)}${body.id}`;
+		if ((await kv.get(key)) === null) {
+			throw new RequestError("only created archive entries can be removed", 404);
+		}
+		// Override first: a half-finished removal leaves a retryable entry, never an orphan override.
+		await kv.delete(`${prefixFor(kind)}${body.id}`);
+		await kv.delete(key);
+		return json({ kind, id: body.id, removed: true });
+	}
 	if (action === "dismiss") {
 		const version = boundedString(body.version, "version", 100);
 		if (!validCandidateVersion(version)) {
@@ -481,7 +587,9 @@ async function handlePatch(context) {
 		await kv.put(dismissalKey(kind, body.id, version), new Date().toISOString());
 		return json({ kind, id: body.id, version, dismissed: true });
 	}
-	if (action !== "stage") throw new RequestError("action must be stage or dismiss", 400);
+	if (action !== "stage") {
+		throw new RequestError("action must be stage, dismiss, create, or remove", 400);
+	}
 	const description = boundedString(body.description, "description", MAX_DESCRIPTION);
 	const evidence = boundedString(body.evidence ?? "", "evidence", MAX_EVIDENCE, {
 		allowEmpty: true,
