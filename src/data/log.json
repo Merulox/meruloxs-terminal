@@ -1,6 +1,11 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-04",
   "entries": [
+    {
+      "date": "2026-12-03",
+      "kind": "ship",
+      "text": "Unified Genesis in mx-os so the voice that occasionally speaks through headphones and the Bridge chat now share one conversation history. Each turn is tagged by where it came from, so either side can pick up where the other left off, and the Bridge was repinned to a new model after it stopped responding. Separately, the project archive on the terminal site gained the ability to edit project names and create new entries from the dev side, and one project was renamed to Pelvix."
+    },
     {
       "date": "2026-11-29",
       "kind": "ship",
