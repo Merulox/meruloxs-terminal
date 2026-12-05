@@ -138,7 +138,7 @@ const periodButtons = `
 			document.addEventListener("astro:before-swap", () => musicAbort?.abort(), { once: true, signal });
 
 		// Rankings: /api/listening (rolling windows precomputed on navi by
-		// ~/scripts/listenbrainz-sync). Recent + now playing: ListenBrainz directly.
+		// ~/scripts/listenbrainz-sync). Recent: ListenBrainz directly. Now playing: Spotify.
 		const LB_USER_API = "https://api.listenbrainz.org/1/user/merulox";
 		const EASTERN_TIME_ZONE = "America/New_York";
 		const trackTimeFormatter = new Intl.DateTimeFormat("en-US", {
@@ -376,14 +376,14 @@ const periodButtons = `
 			if (!trackEl) return;
 			try {
 				const [nowRes, recentRes] = await Promise.all([
-					fetch(`${LB_USER_API}/playing-now`, { signal }),
+					fetch("/api/now-playing", { signal }),
 					fetch(`${LB_USER_API}/listens?count=30`, { signal }),
 				]);
 				if (!recentRes.ok) throw new Error(`listens ${recentRes.status}`);
-				const playing: any[] = nowRes.ok ? (await nowRes.json()).payload?.listens || [] : [];
+				const now = nowRes.ok ? await nowRes.json() : null;
 				const recent: any[] = (await recentRes.json()).payload?.listens || [];
 				const tracks = [
-					...playing.slice(0, 1).map((l) => ({ ...l.track_metadata, nowPlaying: true })),
+					...(now?.playing ? [{ artist_name: now.track.artists.join(", "), track_name: now.track.name, nowPlaying: true }] : []),
 					...recent.map((l) => ({ ...l.track_metadata, at: l.listened_at })),
 				];
 				if (!tracks.length) {
