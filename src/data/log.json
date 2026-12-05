@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "entries": [
+    {
+      "date": "2026-12-04",
+      "kind": "ship",
+      "text": "Most of the day went into Genesis OS, which became a desk of draggable glass panels. Each panel shows the current state and next step of one operation. A Window Maker-style dock opens any Commander tab as its own resizable floating window, and Ctrl+click inside Commander now opens another one. Over in Boréal, the signals updater now broadcasts CRM signal changes to the shared brain bus and tracks how recent replies are, so stale items stop repeating. Last.fm has closed read access for free API keys, so I also started moving my listening-data reads over to ListenBrainz."
+    },
     {
       "date": "2026-12-03",
       "kind": "ship",
