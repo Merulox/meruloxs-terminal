@@ -115,8 +115,8 @@ const periodButtons = `
 		<div id="top-tracks" class="track-scroll top-tracks-scroll">
 			<p class="muted">Loading...</p>
 		</div>
-		<a class="email" href="https://www.last.fm/user/merulox" target="_blank" rel="noopener">
-			→ last.fm/user/merulox
+		<a class="email" href="https://listenbrainz.org/user/merulox/" target="_blank" rel="noopener">
+			→ listenbrainz.org/user/merulox
 		</a>
 	</section>
 	</div>
@@ -137,10 +137,9 @@ const periodButtons = `
 			if (!document.getElementById("music-root")) return;
 			document.addEventListener("astro:before-swap", () => musicAbort?.abort(), { once: true, signal });
 
-		const API_KEY = "9fdb2ae95fb0b95470334c260149c3cb";
-		const USER = "merulox";
-		const LFM = "https://ws.audioscrobbler.com/2.0/";
-		const NO_IMG = "2a96cbd8b46e442fc41c2b86b821562f.png";
+		// Rankings: /api/listening (rolling windows precomputed on navi by
+		// ~/scripts/listenbrainz-sync). Recent + now playing: ListenBrainz directly.
+		const LB_USER_API = "https://api.listenbrainz.org/1/user/merulox";
 		const EASTERN_TIME_ZONE = "America/New_York";
 		const trackTimeFormatter = new Intl.DateTimeFormat("en-US", {
 			timeZone: EASTERN_TIME_ZONE,
@@ -154,10 +153,23 @@ const periodButtons = `
 			day: "2-digit",
 		});
 
-		function lfmImg(images: any[]): string {
-			const img = images?.find((i) => i.size === "extralarge");
-			const url = img?.["#text"] || "";
-			return url.includes(NO_IMG) || !url ? "" : url;
+		let listeningData: Promise<any> | null = null;
+		function getListening(): Promise<any> {
+			listeningData ??= fetch("/api/listening", { signal }).then((res) => {
+				if (!res.ok) throw new Error(`listening ${res.status}`);
+				return res.json();
+			});
+			return listeningData;
+		}
+
+		function esc(value: unknown): string {
+			return String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+		}
+
+		function mbLink(kind: "artist" | "release", mbid: string | null, query: string): string {
+			return mbid
+				? `https://musicbrainz.org/${kind}/${mbid}`
+				: `https://musicbrainz.org/search?type=${kind}&query=${encodeURIComponent(query)}`;
 		}
 
 		function nameColor(name: string): string {
@@ -177,14 +189,9 @@ const periodButtons = `
 			return Number(n).toLocaleString();
 		}
 
-		function formatDate(str: string): string {
-			return str ? str.split(", ")[0] : "";
-		}
-
-		function formatTrackDate(date: { uts: string } | undefined): string {
-			if (!date?.uts) return "";
-			const timestamp = Number(date.uts) * 1000;
-			if (!timestamp) return "";
+		function formatTrackDate(uts: number | undefined): string {
+			if (!uts) return "";
+			const timestamp = uts * 1000;
 			const ageHrs = (Date.now() - timestamp) / 3_600_000;
 			const time = trackTimeFormatter.format(new Date(timestamp));
 			const dayMonth = trackDateFormatter.format(new Date(timestamp));
@@ -283,16 +290,13 @@ const periodButtons = `
 
 		async function loadUserInfo() {
 			try {
-				const res = await fetch(`${LFM}?method=user.getinfo&user=${USER}&api_key=${API_KEY}&format=json`);
-				const data = await res.json();
-				const count = data.user?.playcount;
-				if (count) {
+				const data = await getListening();
+				if (data.total) {
 					const el = document.getElementById("scrobble-total");
-					if (el) el.textContent = `${fmt(count)} scrobbles`;
+					if (el) el.textContent = `${fmt(data.total)} scrobbles`;
 				}
-				const unix = data.user?.registered?.unixtime;
-				if (unix) {
-					const d = new Date(Number(unix) * 1000);
+				if (data.since) {
+					const d = new Date(data.since * 1000);
 					const since = d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 					const el = document.getElementById("scrobble-since");
 					if (el) el.textContent = `since ${since}`;
@@ -305,9 +309,7 @@ const periodButtons = `
 			if (!el) return;
 			el.innerHTML = '<p class="muted">Loading...</p>';
 			try {
-				const res = await fetch(`${LFM}?method=user.gettopartists&user=${USER}&api_key=${API_KEY}&period=${period}&limit=16&format=json`);
-				const data = await res.json();
-				const artists: any[] = data.topartists?.artist || [];
+				const artists: any[] = (await getListening()).periods?.[period]?.artists || [];
 				if (!artists.length) {
 					el.innerHTML = '<p class="muted">No data.</p>';
 					return;
@@ -315,10 +317,10 @@ const periodButtons = `
 				const imgs = await Promise.all(artists.map((a) => getArtistImg(a.name)));
 				el.innerHTML = artists.map((a, i) => {
 					const img = imgs[i];
-					return `<a class="grid-item" href="${a.url}" target="_blank" rel="noopener">
-						${img ? `<img src="${img}" alt="" loading="lazy">` : `<div class="grid-fallback" style="background:${nameColor(a.name)}">${initial(a.name)}</div>`}
-						<span class="grid-label">${a.name}</span>
-						<span class="grid-sublabel">${fmt(a.playcount)} plays</span>
+					return `<a class="grid-item" href="${esc(mbLink("artist", a.mbid, a.name))}" target="_blank" rel="noopener">
+						${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<div class="grid-fallback" style="background:${nameColor(a.name)}">${esc(initial(a.name))}</div>`}
+						<span class="grid-label">${esc(a.name)}</span>
+						<span class="grid-sublabel">${fmt(a.count)} plays</span>
 					</a>`;
 				}).join("");
 			} catch {
@@ -331,24 +333,19 @@ const periodButtons = `
 			if (!el) return;
 			el.innerHTML = '<p class="muted">Loading...</p>';
 			try {
-				const res = await fetch(`${LFM}?method=user.gettoptracks&user=${USER}&api_key=${API_KEY}&period=${period}&limit=30&format=json`);
-				const data = await res.json();
-				const tracks: any[] = data.toptracks?.track || [];
+				const tracks: any[] = (await getListening()).periods?.[period]?.tracks || [];
 				if (!tracks.length) {
 					el.innerHTML = '<p class="muted">No data.</p>';
 					return;
 				}
-				el.innerHTML = tracks.map((t, i) => {
-					const artist = t.artist?.name || t.artist?.["#text"] || "";
-					return `<div class="track-item top-track-item">
+				el.innerHTML = tracks.map((t, i) => `<div class="track-item top-track-item">
 						<span class="track-rank">${String(i + 1).padStart(2, "0")}</span>
 						<span class="track-copy">
-							<span class="track-title">${t.name}</span>
-							<span class="track-artist">${artist}</span>
+							<span class="track-title">${esc(t.name)}</span>
+							<span class="track-artist">${esc(t.artist)}</span>
 						</span>
-						<span class="track-date">${fmt(t.playcount)} plays</span>
-					</div>`;
-				}).join("");
+						<span class="track-date">${fmt(t.count)} plays</span>
+					</div>`).join("");
 			} catch {
 				el.innerHTML = '<p class="muted">Failed to load.</p>';
 			}
@@ -359,21 +356,16 @@ const periodButtons = `
 			if (!el) return;
 			el.innerHTML = '<p class="muted">Loading...</p>';
 			try {
-				const res = await fetch(`${LFM}?method=user.gettopalbums&user=${USER}&api_key=${API_KEY}&period=${period}&limit=16&format=json`);
-				const data = await res.json();
-				const albums: any[] = data.topalbums?.album || [];
+				const albums: any[] = (await getListening()).periods?.[period]?.albums || [];
 				if (!albums.length) {
 					el.innerHTML = '<p class="muted">No data.</p>';
 					return;
 				}
-				el.innerHTML = albums.map((a) => {
-					const img = lfmImg(a.image);
-					return `<a class="grid-item" href="${a.url}" target="_blank" rel="noopener">
-						${img ? `<img src="${img}" alt="" loading="lazy">` : `<div class="grid-fallback" style="background:${nameColor(a.name)}">${initial(a.name)}</div>`}
-						<span class="grid-label">${a.name}</span>
-						<span class="grid-sublabel">${a.artist.name} · ${fmt(a.playcount)} plays</span>
-					</a>`;
-				}).join("");
+				el.innerHTML = albums.map((a) => `<a class="grid-item" href="${esc(mbLink("release", a.mbid, `${a.name} ${a.artist}`))}" target="_blank" rel="noopener">
+						${a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy">` : `<div class="grid-fallback" style="background:${nameColor(a.name)}">${esc(initial(a.name))}</div>`}
+						<span class="grid-label">${esc(a.name)}</span>
+						<span class="grid-sublabel">${esc(a.artist)} · ${fmt(a.count)} plays</span>
+					</a>`).join("");
 			} catch {
 				el.innerHTML = '<p class="muted">Failed to load.</p>';
 			}
@@ -383,27 +375,35 @@ const periodButtons = `
 			const trackEl = document.getElementById("recent-tracks");
 			if (!trackEl) return;
 			try {
-				const res = await fetch(`${LFM}?method=user.getrecenttracks&user=${USER}&api_key=${API_KEY}&limit=30&format=json`);
-				const data = await res.json();
-				const tracks: any[] = data.recenttracks?.track || [];
+				const [nowRes, recentRes] = await Promise.all([
+					fetch(`${LB_USER_API}/playing-now`, { signal }),
+					fetch(`${LB_USER_API}/listens?count=30`, { signal }),
+				]);
+				if (!recentRes.ok) throw new Error(`listens ${recentRes.status}`);
+				const playing: any[] = nowRes.ok ? (await nowRes.json()).payload?.listens || [] : [];
+				const recent: any[] = (await recentRes.json()).payload?.listens || [];
+				const tracks = [
+					...playing.slice(0, 1).map((l) => ({ ...l.track_metadata, nowPlaying: true })),
+					...recent.map((l) => ({ ...l.track_metadata, at: l.listened_at })),
+				];
 				if (!tracks.length) {
 					trackEl.innerHTML = '<p class="muted">No recent tracks.</p>';
 					return;
 				}
 				trackEl.innerHTML = tracks.map((t) => {
-					const nowPlaying = t["@attr"]?.nowplaying === "true";
-					const dateStr = nowPlaying ? "now playing" : formatTrackDate(t.date);
-					return `<div class="track-item${nowPlaying ? " track-now" : ""}">
+					const dateStr = t.nowPlaying ? "now playing" : formatTrackDate(t.at);
+					return `<div class="track-item${t.nowPlaying ? " track-now" : ""}">
 						<span class="track-name">
-							${nowPlaying ? '<span class="np-dot" title="now playing"></span>' : ""}
-							<span class="track-artist">${t.artist["#text"]}</span>
+							${t.nowPlaying ? '<span class="np-dot" title="now playing"></span>' : ""}
+							<span class="track-artist">${esc(t.artist_name)}</span>
 							<span class="track-sep">—</span>
-							<span class="track-title">${t.name}</span>
+							<span class="track-title">${esc(t.track_name)}</span>
 						</span>
 						<span class="track-date">${dateStr}</span>
 					</div>`;
 				}).join("");
 			} catch {
+				if (signal.aborted) return;
 				trackEl.innerHTML = '<p class="muted">Failed to load.</p>';
 			}
 		}

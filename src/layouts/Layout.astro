@@ -418,7 +418,7 @@ const navItems = customNavItems ?? defaultNavItems;
 						const target = document.querySelector<HTMLElement>(scrollTarget);
 						if (target) scrollIntoFullView(target);
 					} else if (r === rows.length - 1) {
-						// Last row → reveal everything below it (e.g. the last.fm link)
+						// Last row → reveal everything below it (e.g. the listenbrainz link)
 						window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
 					} else {
 						(bar || rows[r][c]).scrollIntoView({ block: "center", behavior: "smooth" });
@@ -904,8 +904,6 @@ const navItems = customNavItems ?? defaultNavItems;
 				headerAbort = new AbortController();
 				const { signal } = headerAbort;
 
-				const LFM_API_KEY = "9fdb2ae95fb0b95470334c260149c3cb";
-				const LFM_USER = "merulox";
 				const EASTERN = "America/New_York";
 
 				// ── Clock ──
@@ -926,7 +924,7 @@ const navItems = customNavItems ?? defaultNavItems;
 				clearInterval(clockInterval);
 				clockInterval = setInterval(tickClock, 1_000);
 
-				// ── Now playing (last.fm), cached across page navigations ──
+				// ── Now playing (ListenBrainz), cached across page navigations ──
 				const nowPlayingEl = document.getElementById("now-playing");
 				const NP_CACHE_KEY = "merulox-np-cache";
 				const NP_CACHE_MS = 120_000; // 2 minutes
@@ -968,16 +966,14 @@ const navItems = customNavItems ?? defaultNavItems;
 						}
 					}
 					try {
-						const res = await fetch(
-							`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LFM_USER}&api_key=${LFM_API_KEY}&limit=1&format=json`,
-						);
+						const res = await fetch("https://api.listenbrainz.org/1/user/merulox/playing-now");
 						const data = await res.json();
-						const track = data.recenttracks?.track?.[0];
-						const isNowPlaying = track?.["@attr"]?.nowplaying === "true";
-						const entry = isNowPlaying && track
+						const track = data.payload?.listens?.[0]?.track_metadata;
+						const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+						const entry = track
 							? {
 									hidden: false,
-									html: `<span class="np-note">♪</span> ${track.artist?.["#text"] || ""} — ${track.name || ""}`,
+									html: `<span class="np-note">♪</span> ${esc(track.artist_name)} — ${esc(track.track_name)}`,
 								}
 							: { hidden: true };
 						writeNpCache(entry);
