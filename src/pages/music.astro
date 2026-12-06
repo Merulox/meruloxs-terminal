@@ -314,7 +314,8 @@ const periodButtons = `
 					el.innerHTML = '<p class="muted">No data.</p>';
 					return;
 				}
-				const imgs = await Promise.all(artists.map((a) => getArtistImg(a.name)));
+				// Spotify/Deezer picture from listenbrainz-sync first; the site's Deezer lookup only when it found none.
+				const imgs = await Promise.all(artists.map((a) => a.image || getArtistImg(a.name)));
 				el.innerHTML = artists.map((a, i) => {
 					const img = imgs[i];
 					return `<a class="grid-item" href="${esc(mbLink("artist", a.mbid, a.name))}" target="_blank" rel="noopener">
