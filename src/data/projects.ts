@@ -216,6 +216,51 @@ export const archiveProjects: Project[] = [
 		tags: ["Expo", "React Native", "TypeScript", "Ed25519", "SQLCipher"],
 	},
 	{
+		name: "Merulox OS",
+		tier: "!!!",
+		state: "active",
+		date: "2026-11–now",
+		description:
+			"An operating system for a holding organization: one object graph, hash-chained event log, and action API shared by the founder and AI agents, where authority decides whether an action commits or becomes a proposal.",
+		role: "Built the core object model, actors and scopes, proposal inbox, scheduled work engine with leased runners and a monthly agent budget, an effects outbox with delivery receipts, and adapters that run live operations inside it.",
+		impact:
+			"Turns agents from chat sessions into accountable workers: every task, cost, side effect, and approval is an inspectable object instead of a log line.",
+		archiveDescription:
+			"The company as software. Agents are employees with real authority limits, work is tasks on a schedule, anything risky waits for my approval, and every message or email it sends leaves a receipt.",
+		present:
+			"It runs real work now. Signaler's content loop moved inside it, there's a daily operating review agents write on their own, and they can message me directly when something keeps failing. One operation so far, not the whole company.",
+		vision:
+			"A holding company where agents do most of the work and I mostly approve — measured by how much finished work came from someone other than me.",
+		frontier:
+			"Two weeks of Signaler running on its own schedule with me only approving, then the next operation, then extract the parts that worked into reusable infrastructure.",
+		proof: [
+			{ label: "Live work engine and effects outbox" },
+			{ label: "Signaler cycle running under the OS" },
+		],
+		tags: ["Python", "SQLite", "Event sourcing", "Agents", "Governance"],
+	},
+	{
+		name: "Genesis OS",
+		tier: "!!",
+		state: "active",
+		date: "2026-12–now",
+		description:
+			"The desktop surface of Merulox OS: a glass desk of live operation panels, a dock of Commander windows, and Genesis as a voice and text presence that reads every past work session.",
+		role: "Built the desk shell, draggable and foldable panels and windows, the Bridge conversation with Genesis, a full-text index of omp, Claude Code, Codex, claude.ai and ChatGPT history, and a browser extension that syncs web chats into it.",
+		impact:
+			"Puts what's happening, what I've already worked on, and an agent that remembers both in one window instead of scattered tabs and chat histories.",
+		archiveDescription:
+			"Where I actually sit to run everything. My operations on a desk, my old tools in windows, and Genesis next to me — it can see what every project is doing and everything I've talked through with any AI before.",
+		present:
+			"Runs as its own app window on my machine and behind login on the web. Genesis can talk, search my whole work history, and hand work to agents. The panels still lean on adapters rather than each operation living fully inside the OS.",
+		vision:
+			"The one screen I open in the morning: Genesis tells me what changed, what's waiting on me, and what it already handled.",
+		frontier:
+			"Make Genesis act on what it sees — propose and run work from the desk — instead of only answering when asked.",
+		proof: [{ label: "Running private deployment" }],
+		tags: ["JavaScript", "Python", "Voice", "Full-text search", "Browser extension"],
+	},
+	{
 		name: "Genesis",
 		tier: "!!!",
 		state: "active",
