@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "entries": [
+    {
+      "date": "2026-12-05",
+      "kind": "ship",
+      "text": "A long day on Merulox OS that pushed the roadmap from M2 through the first slice of M5. Agent actions now go through authority-bound effects with an outbox and exactly-once delivery, the Signaler content cycle runs under the work engine and escalates after repeated failures, and agents get scorecards, replayable eval sets and a deploy gate. The first M5 slice adds a system registry, and The Trader is registered as a second system alongside the first. The Bridge also gained a persistent inbox, a read-only feed of background work, and image paste, and the Boréal email-reply watcher got quieter alerts and a heartbeat."
+    },
     {
       "date": "2026-12-04",
       "kind": "ship",
