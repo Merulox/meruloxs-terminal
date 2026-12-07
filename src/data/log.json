@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "entries": [
+    {
+      "date": "2026-12-06",
+      "kind": "ship",
+      "text": "A long day on Merulox OS. Every document, report and draft Genesis produces now records which model built it, and a new Processing layer splits compute into capped lanes with model switching, metering and visible fallbacks when a cap is hit. The Bridge gained live panes that update in place, plus conversation search, and every timestamp in the OS now shows in Toronto time. I also set up a read-only screenshot capture of every Commander tab and Bridge panel that runs daily and after each deploy."
+    },
     {
       "date": "2026-12-05",
       "kind": "ship",
