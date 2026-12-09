@@ -1,6 +1,16 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-09",
   "entries": [
+    {
+      "date": "2026-12-08",
+      "kind": "ship",
+      "text": "Worked mostly in Commander. I added a Market Lab tab, a read-only view of the stage-gated niche-card probes, and loaded the cards so a stalled Market Lab task could move forward. The Trends tab got a rework: findings come first, evidence archives sit behind drilldowns, and testable offers are separated from general market leads. I also finished a read-only Signal Ops console that shows Signaler's real activity, channel readiness and measured outcomes rather than a simulated fleet of agents."
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "ship",
+      "text": "Genesis OS builders were quietly using up the Anthropic usage allowance, so new builders are paused and Merulox OS now enforces usage budgets on them. The caps can be adjusted by hand from the processing panel. Builders can see their own limits and ask for more through the inbox, and Genesis was replayed with explicit per-builder budgets to test it. The release is still on hold until the weekly usage window resets and the required eval can pass, while a separate orchestration guide agent moved through its next milestones."
+    },
     {
       "date": "2026-12-06",
       "kind": "ship",
