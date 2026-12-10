@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "entries": [
+    {
+      "date": "2026-12-09",
+      "kind": "ship",
+      "text": "In Commander, the Trends view became a ranked opportunity database with plain-language explanations. It now compares bid and delivery economics, shows price ranges, and flags opportunities whose high end runs over budget. Merulox OS gained a usage breakdown in its Processing panel, a treemap with percentages showing where model tokens go, along with controls to pause and resume lane caps from the same place. Signaler got an opt-in renderer that builds video scenes written by a model, with a probe to check that renders come out the same each time."
+    },
     {
       "date": "2026-12-08",
       "kind": "ship",
