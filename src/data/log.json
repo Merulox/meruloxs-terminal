@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "entries": [
+    {
+      "date": "2026-12-10",
+      "kind": "ship",
+      "text": "Worked on Signaler's publishing credentials today. YouTube now uses a PKCE authorization flow, stores each token against the channel it belongs to, and runs a live check that reports whether Google rejected the token or the client. Threads, Instagram and TikTok tokens now get renewed automatically. On the rendering side, interrupted YouTube renders now resume and reuse outputs that are already done, and a new read-only view of renderer state shows up as its own tab in the operator console, where finished videos wait for review."
+    },
     {
       "date": "2026-12-09",
       "kind": "ship",
