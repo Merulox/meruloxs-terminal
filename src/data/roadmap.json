@@ -1,62 +1,92 @@
 [
   {
     "title": "The Goal",
-    "why": "Name the one constraint in each operation first; everything else is ranked against it."
+    "serves": ["Edelweiss", "Boréal", "Merulox OS", "focus"],
+    "why": "Every other book here assumes you know where the constraint is. With several ventures running at once, effort drifts to whatever is most interesting instead of whatever limits output.",
+    "breaks": "Too many parallel projects. Name the one constraint per operation; everything else waits."
   },
   {
     "title": "Never Split the Difference",
-    "why": "Price is negotiated face to face. Directly usable from the first meeting."
+    "serves": ["Edelweiss", "Boréal"],
+    "why": "Edelweiss prices are negotiated face to face, in people's homes, every week. Usable on the next visit, and a bad negotiation lands straight in the margin.",
+    "breaks": "Routing around face-to-face negotiation; splitting the difference or losing the deal to a defensive seller."
   },
   {
     "title": "The Mom Test",
-    "why": "Stops building ahead of demand. Short, and every customer conversation after it is worth more."
+    "serves": ["Boréal", "Mon Artisan", "Market Lab", "Trace Supply"],
+    "why": "Several ventures got built ahead of evidence that anyone would pay. Short, and it changes the very next customer conversation.",
+    "breaks": "Building before validating demand; reading compliments as buying signals."
   },
   {
     "title": "How to Read a Book",
-    "why": "Raises the return on every book below it: skim the structure, then decide how deep to go."
+    "serves": ["this curriculum", "research"],
+    "why": "A multiplier on the other fourteen: decide in an hour whether a book deserves a week. Speed-reading does not hold up; structured skimming does. Part two only.",
+    "breaks": "Reading every book cover to cover at the same depth and keeping little of the argument."
   },
   {
     "title": "100M Offers",
-    "why": "Fix the offer before paying for attention. Short."
+    "serves": ["Edelweiss", "Boréal", "Mon Artisan"],
+    "why": "Lead generation amplifies whatever the offer already is. A weak offer makes every flyer, ad and cold message more expensive, so fix it first.",
+    "breaks": "Offers that compete on price and need heavy persuasion to close."
   },
   {
     "title": "Influence",
-    "why": "The mechanics of trust, and where persuasion tips into pressure."
+    "serves": ["Edelweiss", "Boréal", "Signaler"],
+    "why": "Edelweiss is positioned as the most trusted option, and strangers decide face to face whether to let you in. This is the mechanics of trust, and where persuasion tips into pressure when buying from the public.",
+    "breaks": "Trust that happens by accident instead of by design."
   },
   {
     "title": "100M Leads",
-    "why": "Flyers, ads, outreach and referrals as one system with math behind it."
+    "serves": ["Edelweiss", "Boréal", "Signaler"],
+    "why": "Flyers, paid ads, warm outreach and referrals as one system with numbers behind it, which is also the form an agent can eventually run.",
+    "breaks": "Inconsistent, unmeasured lead flow."
   },
   {
     "title": "Good Strategy/Bad Strategy",
-    "why": "Concentrate on one crux instead of a portfolio of ambitions."
+    "serves": ["Merulox holding", "every venture"],
+    "why": "A holding-company model invites grand plans on many fronts. Rumelt's test (diagnosis, guiding policy, coherent action) forces one crux per venture.",
+    "breaks": "Ambition and elaborate infrastructure mistaken for strategy; force spread too thin."
   },
   {
     "title": "Financial Intelligence for Entrepreneurs",
-    "why": "A corporation, a loan application and investor meetings all run on cash flow and margins."
+    "serves": ["Edelweiss", "Commander Finance"],
+    "why": "A corporation, a financing application and investor meetings are all on the calendar this quarter, and every one of them is conducted in cash flow and margins.",
+    "breaks": "Financial statements read as paperwork instead of instruments; weak footing with lenders and investors."
   },
   {
     "title": "Deep Work",
-    "why": "Sustained attention is the input to everything else on this list."
+    "serves": ["attention", "every project"],
+    "why": "Sustained attention is the input to everything else on this list, and the digital environment keeps breaking focus cycles.",
+    "breaks": "Fragmented focus and constant context switching between projects."
   },
   {
     "title": "High Output Management",
-    "why": "Run a mixed team of human and AI operators as an engineering system."
+    "serves": ["Merulox OS", "Commander"],
+    "why": "Merulox OS is an organization where agents do the work under explicit authority. Grove's managerial-output model is close to a design brief for it.",
+    "breaks": "Agents and people managed ad hoc, without outputs, indicators or leverage."
   },
   {
     "title": "The E-Myth Revisited",
-    "why": "The legitimate outlet for the systems itch: document the business that already exists."
+    "serves": ["Edelweiss", "Merulox OS"],
+    "why": "Edelweiss is a two-person operation; expanding city by city needs documented processes that staff can run. It is also the legitimate outlet for the systems itch: systematize the business that exists, not a new one.",
+    "breaks": "A business that only runs when the founders are in the room."
   },
   {
     "title": "Fooled by Randomness",
-    "why": "Before any leveraged trading: how variance and small samples disguise luck as skill."
+    "serves": ["The Trader", "perps"],
+    "why": "Before more leveraged trading. Much cheaper than learning from a liquidation that short winning streaks were variance, not skill.",
+    "breaks": "Judging strategies and traders by short, leveraged track records."
   },
   {
     "title": "7 Powers",
-    "why": "Test which ventures could ever earn durable returns before scaling them."
+    "serves": ["Merulox holding", "Signaler", "SYNTRA"],
+    "why": "Ranked late because it pays off once something works: the checklist for which ventures can ever earn durable returns before scaling them.",
+    "breaks": "Scaling businesses that have no structural advantage."
   },
   {
     "title": "Thinking in Systems",
-    "why": "Feedback loops and leverage points; the foundation for the rest of the Systems path."
+    "serves": ["Merulox OS", "Realm"],
+    "why": "Feedback loops, delays and leverage points under the agent infrastructure and the rest of the Systems path. Ranked last because it compounds over years, not this quarter.",
+    "breaks": "Interventions that fight the system's own feedback loops."
   }
 ]

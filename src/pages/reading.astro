@@ -23,7 +23,8 @@ type GoodreadsBook = {
 };
 
 const data = paths as Path[];
-const roadmap = (roadmapEntries as { title: string; why: string }[]).map((entry) => {
+type RoadmapEntry = { title: string; serves: string[]; why: string; breaks: string };
+const roadmap = (roadmapEntries as RoadmapEntry[]).map((entry) => {
 	const pathIndex = data.findIndex((path) => path.books.some((book) => book.title === entry.title));
 	if (pathIndex < 0) throw new Error(`roadmap.json: "${entry.title}" is not in any path of books.json`);
 	const book = data[pathIndex].books.find((candidate) => candidate.title === entry.title)!;
@@ -176,18 +177,37 @@ function ratingLabel(rating?: number): string {
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 11px;
 	}
-	.roadmap-list .book-note {
+	.roadmap-detail {
 		margin-left: 32px;
 	}
-	.roadmap-path {
+	.roadmap-meta {
 		color: var(--muted);
+		display: flex;
+		flex-wrap: wrap;
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 10px;
-		text-decoration: none;
+		gap: 4px 6px;
+		margin: 4px 0 2px;
 		text-transform: lowercase;
 	}
-	.roadmap-path:hover {
+	.roadmap-meta > * + *::before {
+		color: var(--faint, var(--muted));
+		content: "·";
+		margin-right: 6px;
+	}
+	.roadmap-path {
 		color: var(--accent);
+		text-decoration: none;
+	}
+	.roadmap-path:hover {
+		text-decoration: underline;
+	}
+	.roadmap-label {
+		color: var(--faint, var(--muted));
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 10px;
+		margin-right: 6px;
+		text-transform: uppercase;
 	}
 	.path-summary:focus-visible {
 		box-shadow: inset 0 0 0 1px var(--accent);
@@ -467,10 +487,14 @@ function ratingLabel(rating?: number): string {
 									<span class="book-author">{entry.book.author}</span>
 									{entry.book.read && <span class="book-state read">read</span>}
 								</div>
-								<p class="book-note">
-									<a class="roadmap-path" href={`#path-${entry.pathIndex + 1}`} data-path-link={entry.pathIndex + 1}>{entry.pathName}</a>
-									{" · "}{entry.why}
-								</p>
+								<div class="roadmap-detail">
+									<div class="roadmap-meta">
+										<a class="roadmap-path" href={`#path-${entry.pathIndex + 1}`} data-path-link={entry.pathIndex + 1}>{entry.pathName}</a>
+										{entry.serves.map((area) => <span>{area}</span>)}
+									</div>
+									<p class="book-note"><span class="roadmap-label">why now</span>{entry.why}</p>
+									<p class="book-note"><span class="roadmap-label">breaks</span>{entry.breaks}</p>
+								</div>
 							</li>
 						))}
 					</ol>
