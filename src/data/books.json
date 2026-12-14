@@ -103,7 +103,7 @@
         "title": "The Goal",
         "author": "Eliyahu M. Goldratt",
         "stars": 1,
-        "note": ""
+        "note": "Theory of constraints as a novel. Work anywhere but the bottleneck is fake progress."
       },
       {
         "title": "The Design of Everyday Things",
@@ -130,6 +130,18 @@
         "note": "Entry into systems/complexity before GEB."
       },
       {
+        "title": "Systems Thinking",
+        "author": "Jamshid Gharajedaghi",
+        "stars": 2,
+        "note": "Bridges systems theory and business architecture."
+      },
+      {
+        "title": "The Model Thinker",
+        "author": "Scott E. Page",
+        "stars": 2,
+        "note": "Many models over one: multidisciplinary mathematical modeling."
+      },
+      {
         "title": "Scale",
         "author": "Geoffrey West",
         "stars": 3,
@@ -139,7 +151,19 @@
         "title": "High Output Management",
         "author": "Andrew Grove",
         "stars": 3,
-        "note": ""
+        "note": "Management as an engineering discipline. Applies to teams of human and AI operators."
+      },
+      {
+        "title": "An Introduction to Cybernetics",
+        "author": "W. Ross Ashby",
+        "stars": 3,
+        "note": "Regulation, control and requisite variety. Groundwork for Brain of the Firm."
+      },
+      {
+        "title": "The Sciences of the Artificial",
+        "author": "Herbert A. Simon",
+        "stars": 3,
+        "note": "How complex artificial systems are architected, and how bounded agents decide."
       },
       {
         "title": "Poor Charlie's Almanack",
@@ -158,6 +182,12 @@
         "author": "Stephen Wolfram",
         "stars": 4,
         "note": "After: GEB + Thinking in Systems. Dense. Skim strategically."
+      },
+      {
+        "title": "Brain of the Firm",
+        "author": "Stafford Beer",
+        "stars": 4,
+        "note": "After: An Introduction to Cybernetics. Cybernetic architecture for an autonomously managed organization."
       },
       {
         "title": "Steps to an Ecology of Mind",
@@ -208,6 +238,12 @@
         "note": ""
       },
       {
+        "title": "The Happiness Trap",
+        "author": "Russ Harris",
+        "stars": 1,
+        "note": "Acting on values regardless of fluctuating emotional states."
+      },
+      {
         "title": "The Laws of Human Nature",
         "author": "Robert Greene",
         "stars": 2,
@@ -230,6 +266,24 @@
         "author": "Ernest Becker",
         "stars": 2,
         "note": ""
+      },
+      {
+        "title": "Superforecasting",
+        "author": "Philip E. Tetlock & Dan Gardner",
+        "stars": 2,
+        "note": "Probabilistic judgment and belief calibration."
+      },
+      {
+        "title": "The Elephant in the Brain",
+        "author": "Kevin Simler & Robin Hanson",
+        "stars": 2,
+        "note": "Hidden motives, signaling and status behind everyday behavior."
+      },
+      {
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "stars": 2,
+        "note": "How leverage, small samples and variance make luck look like skill. Read before trusting any trading record."
       },
       {
         "title": "Man and His Symbols",
@@ -436,6 +490,18 @@
         "note": ""
       },
       {
+        "title": "The Mom Test",
+        "author": "Rob Fitzpatrick",
+        "stars": 1,
+        "note": "Customer conversations that produce facts instead of compliments. Validate demand before building."
+      },
+      {
+        "title": "Financial Intelligence for Entrepreneurs",
+        "author": "Karen Berman & Joe Knight",
+        "stars": 1,
+        "note": "Read cash flow, margins and the balance sheet fluently before loan and investor meetings."
+      },
+      {
         "title": "The Lean Startup",
         "author": "Eric Ries",
         "stars": 2,
@@ -469,7 +535,13 @@
         "title": "Never Split the Difference",
         "author": "Chris Voss & Tahl Raz",
         "stars": 2,
-        "note": ""
+        "note": "Calibrated questions, labelling, anchoring. Practise one technique per negotiation."
+      },
+      {
+        "title": "The Innovator's Dilemma",
+        "author": "Clayton M. Christensen",
+        "stars": 2,
+        "note": "How technological shifts destabilize established institutions."
       },
       {
         "title": "100M Offers",
@@ -481,7 +553,13 @@
         "title": "The E-Myth Revisited",
         "author": "Michael E. Gerber",
         "stars": 3,
-        "note": ""
+        "note": "Document the business you have so staff can run it, city by city."
+      },
+      {
+        "title": "The Outsiders",
+        "author": "William N. Thorndike Jr.",
+        "stars": 3,
+        "note": "Capital allocation and unconventional CEOs; the holding-company model."
       },
       {
         "title": "Blue Ocean Strategy",
@@ -500,6 +578,12 @@
         "author": "Milton Friedman",
         "stars": 4,
         "note": ""
+      },
+      {
+        "title": "Capital Returns",
+        "author": "Edward Chancellor",
+        "stars": 4,
+        "note": "Capital cycles: high returns attract the supply that destroys them."
       },
       {
         "title": "The Art of Strategy",
@@ -548,6 +632,12 @@
         "author": "Jonathan Haidt",
         "stars": 2,
         "note": ""
+      },
+      {
+        "title": "The Status Game",
+        "author": "Will Storr",
+        "stars": 2,
+        "note": "Social hierarchies and the pursuit of recognition."
       },
       {
         "title": "Beyond Good and Evil",
@@ -766,6 +856,12 @@
         "note": ""
       },
       {
+        "title": "The Art of Doing Science and Engineering",
+        "author": "Richard Hamming",
+        "stars": 3,
+        "note": "Choosing consequential problems and becoming an effective researcher."
+      },
+      {
         "title": "Code Complete",
         "author": "Steve McConnell",
         "stars": 4,
@@ -802,6 +898,12 @@
         "note": ""
       },
       {
+        "title": "Introduction to Linear Algebra",
+        "author": "Gilbert Strang",
+        "stars": 1,
+        "note": "Applied first course; the mathematics under machine learning. Axler adds the proofs."
+      },
+      {
         "title": "Calculus Made Easy",
         "author": "Silvanus P. Thompson",
         "stars": 2,
@@ -824,6 +926,18 @@
         "author": "Daniel J. Velleman",
         "stars": 2,
         "note": ""
+      },
+      {
+        "title": "Book of Proof",
+        "author": "Richard Hammack",
+        "stars": 2,
+        "note": "Mathematical rigor. Free online."
+      },
+      {
+        "title": "The Book of Why",
+        "author": "Judea Pearl & Dana Mackenzie",
+        "stars": 2,
+        "note": "Causal reasoning beyond correlation."
       },
       {
         "title": "An Introduction to Probability Theory",
@@ -859,7 +973,7 @@
         "title": "Deep Work",
         "author": "Cal Newport",
         "stars": 1,
-        "note": ""
+        "note": "Build the capacity for sustained, cognitively demanding work. The returns cross every other path."
       },
       {
         "title": "365 Days with Self-Discipline",
@@ -880,10 +994,22 @@
         "note": ""
       },
       {
+        "title": "How to Read a Book",
+        "author": "Mortimer J. Adler & Charles Van Doren",
+        "stars": 1,
+        "note": "Comprehension over speed. Inspectional reading (map the structure, then choose depth) is the speed-up that holds up; part two is enough."
+      },
+      {
+        "title": "Make It Stick",
+        "author": "Peter C. Brown, Henry L. Roediger III & Mark A. McDaniel",
+        "stars": 1,
+        "note": "Retrieval practice and spacing: keep what you read."
+      },
+      {
         "title": "Power Reading",
         "author": "Rick Ostrov",
         "stars": 1,
-        "note": ""
+        "note": "Speed-reading. Research finds comprehension falls as speed rises (Rayner et al., 2016); prefer How to Read a Book."
       },
       {
         "title": "The Survival Handbook",
@@ -1162,10 +1288,22 @@
         "note": ""
       },
       {
+        "title": "The Power Broker",
+        "author": "Robert A. Caro",
+        "stars": 3,
+        "note": "How institutional power is accumulated and exercised in practice. Long."
+      },
+      {
         "title": "Debt: The First 5,000 Years",
         "author": "David Graeber",
         "stars": 4,
         "note": ""
+      },
+      {
+        "title": "The Visible Hand",
+        "author": "Alfred D. Chandler Jr.",
+        "stars": 4,
+        "note": "How managerial enterprises emerged and displaced fragmented markets."
       },
       {
         "title": "The Origins of Political Order",
@@ -1258,10 +1396,16 @@
         "note": ""
       },
       {
+        "title": "7 Powers",
+        "author": "Hamilton Helmer",
+        "stars": 2,
+        "note": "The structural conditions behind durable superior returns."
+      },
+      {
         "title": "Good Strategy/Bad Strategy",
         "author": "Richard Rumelt",
         "stars": 3,
-        "note": ""
+        "note": "Tells real strategy from ambition and elaborate plans: find the crux, concentrate force on it."
       },
       {
         "title": "Playing to Win",

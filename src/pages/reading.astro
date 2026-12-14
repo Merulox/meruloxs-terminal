@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import paths from "../data/books.json";
 import goodreads from "../data/goodreads.json";
+import roadmapEntries from "../data/roadmap.json";
 
 type Book = { title: string; author: string; stars: number; read?: boolean; note: string };
 type Path = { path: string; desc: string; books: Book[] };
@@ -22,6 +23,13 @@ type GoodreadsBook = {
 };
 
 const data = paths as Path[];
+const roadmap = (roadmapEntries as { title: string; why: string }[]).map((entry) => {
+	const pathIndex = data.findIndex((path) => path.books.some((book) => book.title === entry.title));
+	if (pathIndex < 0) throw new Error(`roadmap.json: "${entry.title}" is not in any path of books.json`);
+	const book = data[pathIndex].books.find((candidate) => candidate.title === entry.title)!;
+	return { ...entry, book, pathIndex, pathName: data[pathIndex].path };
+});
+const roadmapRead = roadmap.filter((entry) => entry.book.read).length;
 const liveShelves = goodreads.shelves as Record<string, GoodreadsBook[]>;
 const shelfStack = [
 	{ key: "favorites", label: "Favorites", empty: "No favorites marked.", books: liveShelves.favorites ?? [] },
@@ -159,6 +167,27 @@ function ratingLabel(rating?: number): string {
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 10px;
 		text-transform: uppercase;
+	}
+	.roadmap-list .book-line {
+		grid-template-columns: 22px minmax(0, 1fr) auto;
+	}
+	.roadmap-rank {
+		color: var(--accent);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 11px;
+	}
+	.roadmap-list .book-note {
+		margin-left: 32px;
+	}
+	.roadmap-path {
+		color: var(--muted);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 10px;
+		text-decoration: none;
+		text-transform: lowercase;
+	}
+	.roadmap-path:hover {
+		color: var(--accent);
 	}
 	.path-summary:focus-visible {
 		box-shadow: inset 0 0 0 1px var(--accent);
@@ -333,8 +362,10 @@ function ratingLabel(rating?: number): string {
 
 	<p class="reading-intro">
 		The first shelf is history: books that already shaped how I think. The
-		curriculum below is a set of paths I have not read through yet. Within each
-		path, stars mark progression: foundation, models, mastery, then frontiers.
+		curriculum below is a set of paths I have not read through yet. The roadmap
+		ranks what to read next by expected return over the next 90 days, drawn from
+		every path. Within each path, stars mark progression: foundation, models,
+		mastery, then frontiers.
 		</p>
 
 	{
@@ -410,14 +441,41 @@ function ratingLabel(rating?: number): string {
 			<span class="date">{read}/{totalBooks} read</span>
 		</div>
 		<nav class="path-index" aria-label="Reading paths">
+			<a href="#roadmap" data-path-link="0">00 roadmap</a>
 			{data.map((path, index) => (
-				<a href={`#path-${index + 1}`} data-path-link={index}>
+				<a href={`#path-${index + 1}`} data-path-link={index + 1}>
 					{String(index + 1).padStart(2, "0")}{" "}{path.path.toLowerCase()}
 				</a>
 			))}
 		</nav>
 
 		<div class="reading-paths">
+			<details class="reading-path" id="roadmap" open>
+				<summary class="path-summary">
+					<span class="path-marker" aria-hidden="true"></span>
+					<span class="path-name">Roadmap</span>
+					<span class="path-count">{roadmapRead}/{roadmap.length}</span>
+				</summary>
+				<div class="path-body">
+					<p class="path-desc">Next reads ranked by return over the next 90 days, not by interest. Picked from all paths.</p>
+					<ol class="book-list roadmap-list">
+						{roadmap.map((entry, rank) => (
+							<li class="book">
+								<div class="book-line">
+									<span class="roadmap-rank">{String(rank + 1).padStart(2, "0")}</span>
+									<span class="book-title">{entry.title}</span>
+									<span class="book-author">{entry.book.author}</span>
+									{entry.book.read && <span class="book-state read">read</span>}
+								</div>
+								<p class="book-note">
+									<a class="roadmap-path" href={`#path-${entry.pathIndex + 1}`} data-path-link={entry.pathIndex + 1}>{entry.pathName}</a>
+									{" · "}{entry.why}
+								</p>
+							</li>
+						))}
+					</ol>
+				</div>
+			</details>
 			{data.map((path, index) => (
 				<details class="reading-path" id={`path-${index + 1}`}>
 					<summary class="path-summary">
