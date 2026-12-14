@@ -50,8 +50,8 @@
   {
     "title": "Financial Intelligence for Entrepreneurs",
     "serves": ["Edelweiss", "Commander Finance"],
-    "why": "A corporation, a financing application and investor meetings are all on the calendar this quarter, and every one of them is conducted in cash flow and margins.",
-    "breaks": "Financial statements read as paperwork instead of instruments; weak footing with lenders and investors."
+    "why": "Running a corporation means reading cash flow, margins and the balance sheet fluently; every financing and investor conversation is conducted in them.",
+    "breaks": "Financial statements read as paperwork instead of instruments."
   },
   {
     "title": "Deep Work",
@@ -74,7 +74,7 @@
   {
     "title": "Fooled by Randomness",
     "serves": ["The Trader", "perps"],
-    "why": "Before more leveraged trading. Much cheaper than learning from a liquidation that short winning streaks were variance, not skill.",
+    "why": "Leverage, small samples and variance make luck look like skill. Cheaper to learn that from a book than from the market.",
     "breaks": "Judging strategies and traders by short, leveraged track records."
   },
   {
