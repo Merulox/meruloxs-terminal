@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "entries": [
+    {
+      "date": "2026-12-14",
+      "kind": "ship",
+      "text": "Expanded the reading page with a roadmap ranked by return, plus new entries in the curriculum. Each roadmap entry now says why it's worth reading this quarter and which project or bottleneck it addresses. A later pass made the finance and trading lines more general. Also started memory-hub, a private vault that gathers notes, project context and agent memory into one place, with a runbook and sync setup so it can stay current across tools."
+    },
     {
       "date": "2026-12-13",
       "kind": "learn",
