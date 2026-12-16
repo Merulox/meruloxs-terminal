@@ -57,6 +57,80 @@ const levels = [
 	{ stars: 4, name: "frontiers" },
 ];
 
+function searchText(value: string): string {
+	return value
+		.normalize("NFD")
+		.replace(/\p{M}+/gu, "")
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}]+/gu, " ")
+		.trim();
+}
+
+// Curriculum and Goodreads list the same book with and without a subtitle or series suffix.
+function titleKey(title: string): string {
+	return searchText(title.split(/:| \(/)[0]);
+}
+
+function bookAnchor(pathIndex: number, bookIndex: number): string {
+	return `book-${pathIndex + 1}-${bookIndex + 1}`;
+}
+
+type SearchEntry = { title: string; author: string; read: boolean; href: string; bookId?: string; places: string[] };
+const roadmapRank = new Map(roadmap.map((entry, rank) => [entry.title, rank + 1]));
+const searchIndex = new Map<string, SearchEntry>();
+data.forEach((path, pathIndex) => {
+	path.books.forEach((book, bookIndex) => {
+		const key = titleKey(book.title);
+		const level = levels.find((candidate) => candidate.stars === book.stars);
+		const place = level ? `${path.path} / ${level.name}` : path.path;
+		const existing = searchIndex.get(key);
+		if (existing) {
+			existing.places.push(place);
+			existing.read ||= Boolean(book.read);
+			return;
+		}
+		const bookId = bookAnchor(pathIndex, bookIndex);
+		const rank = roadmapRank.get(book.title);
+		searchIndex.set(key, {
+			title: book.title,
+			author: book.author,
+			read: Boolean(book.read),
+			href: `#${bookId}`,
+			bookId,
+			places: rank ? [`roadmap #${rank}`, place] : [place],
+		});
+	});
+});
+for (const stack of shelfStack) {
+	for (const book of stack.books) {
+		const key = titleKey(book.title);
+		const place = `goodreads ${stack.label}`;
+		const existing = searchIndex.get(key);
+		if (existing) {
+			if (!existing.places.includes(place)) existing.places.push(place);
+			existing.read ||= stack.key === "completed";
+			continue;
+		}
+		searchIndex.set(key, {
+			title: book.title,
+			author: book.author.replace(/\s+/g, " "),
+			read: stack.key === "completed",
+			href: book.url,
+			places: [place],
+		});
+	}
+}
+// The compact title lets "nhk" find "N.H.K." and "godelescher" find "Gödel, Escher".
+const searchEntries = Array.from(searchIndex.values(), (entry) => {
+	const titleText = searchText(entry.title);
+	const compactTitle = titleText.replaceAll(" ", "");
+	return {
+		...entry,
+		titleText: `${titleText} ${compactTitle}`,
+		haystack: `${searchText([entry.title, entry.author, ...entry.places].join(" "))} ${compactTitle}`,
+	};
+});
+
 function formatDate(value?: string): string {
 	if (!value) return "";
 	const date = new Date(`${value}T00:00:00`);
@@ -212,6 +286,86 @@ function ratingLabel(rating?: number): string {
 	.path-summary:focus-visible {
 		box-shadow: inset 0 0 0 1px var(--accent);
 		outline: 0;
+	}
+	.book-search {
+		margin: -16px 0 44px;
+	}
+	.book-search-field {
+		align-items: center;
+		border-bottom: 1px solid var(--line);
+		display: grid;
+		gap: 10px;
+		grid-template-columns: 12px minmax(0, 1fr);
+		padding: 4px 0;
+	}
+	.book-search-field:focus-within {
+		border-bottom-color: var(--accent);
+	}
+	.book-search-prompt {
+		color: var(--accent);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 12px;
+	}
+	#book-search {
+		appearance: none;
+		background: transparent;
+		border: 0;
+		color: var(--text);
+		font: inherit;
+		font-size: 13px;
+		min-width: 0;
+		outline: 0;
+		padding: 6px 0;
+		width: 100%;
+	}
+	#book-search::placeholder {
+		color: var(--faint);
+	}
+	#book-search::-webkit-search-cancel-button {
+		display: none;
+	}
+	.book-search-status {
+		color: var(--muted);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 10px;
+		margin: 10px 0 0;
+	}
+	.book-search-results {
+		margin-top: 16px;
+		max-height: 380px;
+		overflow-y: auto;
+		padding: 2px 4px 2px 2px;
+	}
+	.book-search-results[hidden],
+	.book-search-status[hidden],
+	.search-result[hidden] {
+		display: none;
+	}
+	.book-search-results .book-line {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.search-link {
+		text-decoration: none;
+	}
+	.search-link:hover,
+	.search-link:focus-visible {
+		color: var(--accent);
+	}
+	.search-link:focus-visible {
+		outline: 1px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.book.search-hit .book-title {
+		animation: search-hit 2.4s ease-out;
+	}
+	@keyframes search-hit {
+		0%,
+		40% {
+			color: var(--accent);
+		}
+		100% {
+			color: var(--text);
+		}
 	}
 	.goodreads-link {
 		margin: 22px 0 34px;
@@ -371,6 +525,16 @@ function ratingLabel(rating?: number): string {
 		.live-book-date {
 			white-space: normal;
 		}
+		.book-search-results .book-line {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2px;
+		}
+		.book-search-results .book-author {
+			white-space: normal;
+		}
+		.book-search-results .book-state {
+			grid-column: 1;
+		}
 	}
 </style>
 
@@ -387,6 +551,42 @@ function ratingLabel(rating?: number): string {
 		every path. Within each path, stars mark progression: foundation, models,
 		mastery, then frontiers.
 		</p>
+
+	<section class="book-search" aria-label="Search books">
+		<label class="book-search-field">
+			<span class="book-search-prompt" aria-hidden="true">/</span>
+			<input
+				id="book-search"
+				type="search"
+				autocomplete="off"
+				spellcheck="false"
+				aria-label="Search books"
+				aria-controls="book-search-results"
+				placeholder={`search ${searchEntries.length} books by title, author, path or shelf`}
+			/>
+		</label>
+		<p class="book-search-status" id="book-search-status" aria-live="polite" hidden></p>
+		<ol class="book-list book-search-results" id="book-search-results" hidden>
+			{searchEntries.map((entry) => (
+				<li class="book search-result" data-search={entry.haystack} data-title={entry.titleText} hidden>
+					<div class="book-line">
+						<a
+							class="book-title search-link"
+							href={entry.href}
+							{...(entry.bookId ? { "data-book-target": entry.bookId } : { target: "_blank", rel: "noopener" })}
+						>
+							{entry.title}
+						</a>
+						<span class="book-author">{entry.author}</span>
+						{entry.read && <span class="book-state read">read</span>}
+					</div>
+					<div class="roadmap-meta">
+						{entry.places.map((place) => <span>{place}</span>)}
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
 
 	{
 		hasLiveShelves && (
@@ -520,7 +720,7 @@ function ratingLabel(rating?: number): string {
 									</div>
 									<ul class="book-list">
 										{books.map((book) => (
-											<li class="book">
+											<li class="book" id={bookAnchor(index, path.books.indexOf(book))}>
 												<div class="book-line">
 													<span class="book-title">{book.title}</span>
 													<span class="book-author">{book.author}</span>
@@ -552,6 +752,53 @@ function ratingLabel(rating?: number): string {
 			const pathSummaries = Array.from(document.querySelectorAll<HTMLElement>(".path-summary"));
 			const pathDetails = pathSummaries.map((summary) => summary.closest("details")!);
 			const headerItems = Array.from(document.querySelectorAll<HTMLElement>(".site-name, .site-nav a"));
+			const searchInput = document.querySelector<HTMLInputElement>("#book-search");
+			const searchResults = document.querySelector<HTMLElement>("#book-search-results");
+			const searchStatus = document.querySelector<HTMLElement>("#book-search-status");
+			const resultItems = searchResults
+				? Array.from(searchResults.querySelectorAll<HTMLElement>(".search-result"))
+				: [];
+			let skipRevealFor: HTMLDetailsElement | null = null;
+
+			function searchText(value: string): string {
+				return value
+					.normalize("NFD")
+					.replace(/\p{M}+/gu, "")
+					.toLowerCase()
+					.replace(/[^\p{L}\p{N}]+/gu, " ")
+					.trim();
+			}
+
+			function runSearch() {
+				if (!searchInput || !searchResults || !searchStatus) return;
+				const tokens = searchText(searchInput.value).split(" ").filter(Boolean);
+				if (!tokens.length) {
+					searchResults.hidden = true;
+					searchStatus.hidden = true;
+					return;
+				}
+				const matches: { item: HTMLElement; titleHit: boolean }[] = [];
+				for (const item of resultItems) {
+					const hit = tokens.every((token) => item.dataset.search!.includes(token));
+					item.hidden = !hit;
+					if (hit) matches.push({ item, titleHit: tokens.every((token) => item.dataset.title!.includes(token)) });
+				}
+				// Title matches first; the stable sort keeps curriculum order within each group.
+				matches.sort((a, b) => Number(b.titleHit) - Number(a.titleHit));
+				searchResults.append(...matches.map((match) => match.item));
+				searchResults.scrollTop = 0;
+				searchResults.hidden = matches.length === 0;
+				searchStatus.hidden = false;
+				searchStatus.textContent = matches.length
+					? `${matches.length} ${matches.length === 1 ? "match" : "matches"}`
+					: "no books match";
+			}
+
+			function visibleResultLinks(): HTMLAnchorElement[] {
+				return searchResults
+					? Array.from(searchResults.querySelectorAll<HTMLAnchorElement>(".search-result:not([hidden]) .search-link"))
+					: [];
+			}
 
 			function isPathSummary(summary: HTMLElement): boolean {
 				return summary.classList.contains("path-summary");
@@ -605,10 +852,43 @@ function ratingLabel(rating?: number): string {
 				requestAnimationFrame(() => requestAnimationFrame(() => revealItemContext(index)));
 			}
 
+			function revealBook(bookId: string) {
+				const book = document.getElementById(bookId);
+				const targetDetails = book?.closest<HTMLDetailsElement>("details.reading-path");
+				if (!book || !targetDetails) return;
+				if (!targetDetails.open) {
+					// Close the others now so the layout is final before scrolling to the book.
+					closeOtherPaths(targetDetails);
+					skipRevealFor = targetDetails;
+					targetDetails.open = true;
+				}
+				targetDetails.querySelector<HTMLElement>(".path-summary")?.focus({ preventScroll: true });
+				requestAnimationFrame(() => {
+					book.scrollIntoView({ block: "center", behavior: "smooth" });
+					book.classList.remove("search-hit");
+					void book.offsetWidth;
+					book.classList.add("search-hit");
+				});
+				book.addEventListener("animationend", () => book.classList.remove("search-hit"), { once: true });
+			}
+
+			searchInput?.addEventListener("input", runSearch, { signal });
+			searchResults?.addEventListener("click", (event) => {
+				const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("[data-book-target]");
+				if (!link) return;
+				event.preventDefault();
+				revealBook(link.dataset.bookTarget!);
+			}, { signal });
+			runSearch();
+
 			pathDetails.forEach((details, index) => {
 				details.addEventListener("toggle", () => {
 					if (!details.open) return;
 					closeOtherPaths(details);
+					if (skipRevealFor === details) {
+						skipRevealFor = null;
+						return;
+					}
 					const summaryIndex = summaries.indexOf(pathSummaries[index]);
 					if (summaryIndex >= 0) requestAnimationFrame(() => revealItemContext(summaryIndex));
 				});
@@ -626,6 +906,49 @@ function ratingLabel(rating?: number): string {
 
 			document.addEventListener("keydown", (event) => {
 				if (event.ctrlKey || event.metaKey || event.altKey) return;
+				const target = event.target as HTMLElement;
+				if (event.key === "/" && searchInput && !target.closest('input, textarea, select, [contenteditable="true"]')) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					searchInput.focus();
+					searchInput.select();
+					return;
+				}
+				if (searchInput && target === searchInput) {
+					const first = visibleResultLinks()[0];
+					if (event.key === "ArrowDown" && first) {
+						event.preventDefault();
+						first.focus();
+					} else if (event.key === "Enter" && first) {
+						event.preventDefault();
+						first.click();
+					} else if (event.key === "Escape") {
+						event.preventDefault();
+						if (searchInput.value) {
+							searchInput.value = "";
+							runSearch();
+						} else {
+							searchInput.blur();
+						}
+					}
+					return;
+				}
+				const resultLinks = visibleResultLinks();
+				const resultIndex = resultLinks.indexOf(target as HTMLAnchorElement);
+				if (resultIndex >= 0) {
+					if (event.key === "j" || event.key === "ArrowDown") {
+						event.preventDefault();
+						resultLinks[Math.min(resultIndex + 1, resultLinks.length - 1)].focus();
+					} else if (event.key === "k" || event.key === "ArrowUp") {
+						event.preventDefault();
+						if (resultIndex === 0) searchInput?.focus();
+						else resultLinks[resultIndex - 1].focus();
+					} else if (event.key === "Escape") {
+						event.preventDefault();
+						searchInput?.focus();
+					}
+					return;
+				}
 				const active = document.activeElement as HTMLElement;
 				const current = summaries.indexOf(active);
 				const isNavKey = ["j", "k", "h", "l", "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Enter", " "].includes(event.key);
