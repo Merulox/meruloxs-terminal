@@ -1,26 +1,32 @@
 {
-  "generatedAt": "2026-07-03T00:53:13.846Z",
+  "generatedAt": "2026-12-17T00:51:54.168Z",
   "source": "goodreads",
   "profileUrl": "https://www.goodreads.com/user/show/158374147-merulox",
   "shelves": {
     "reading": [
       {
-        "id": "120776251",
-        "title": "Hacking: The Art of Exploitation",
+        "id": "61619",
+        "title": "Hacking: The Art of Exploitation w/CD",
         "author": "Jon Erickson",
         "url": "https://www.goodreads.com/review/show/8737101829",
-        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1681554052l/120776251._SX98_.jpg",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386745526l/61619._SX98_.jpg",
         "rating": 0,
         "averageRating": "3.89",
-        "readAt": "",
-        "addedAt": "2026-07-03",
         "updatedAt": "2026-07-03",
         "published": "2003",
-        "pages": 482,
-        "shelves": [
-          "currently-reading"
-        ],
-        "sourceShelf": "currently-reading"
+        "pages": 482
+      },
+      {
+        "id": "219949",
+        "title": "Motivational Interviewing: Preparing People for Change",
+        "author": "William R. Miller",
+        "url": "https://www.goodreads.com/review/show/8783781228",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386925411l/219949._SX98_.jpg",
+        "rating": 0,
+        "averageRating": "4.27",
+        "updatedAt": "",
+        "published": "1991",
+        "pages": 428
       },
       {
         "id": "18886405",
@@ -30,15 +36,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385141384l/18886405._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.47",
-        "readAt": "",
-        "addedAt": "2026-06-28",
         "updatedAt": "2026-06-28",
         "published": "1928",
-        "pages": 578,
-        "shelves": [
-          "currently-reading"
-        ],
-        "sourceShelf": "currently-reading"
+        "pages": 578
       },
       {
         "id": "213731760",
@@ -48,15 +48,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1716319425l/213731760._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.07",
-        "readAt": "",
-        "addedAt": "2026-06-28",
         "updatedAt": "2026-06-28",
         "published": "",
-        "pages": 463,
-        "shelves": [
-          "currently-reading"
-        ],
-        "sourceShelf": "currently-reading"
+        "pages": 463
       },
       {
         "id": "41444903",
@@ -65,16 +59,10 @@
         "url": "https://www.goodreads.com/review/show/6911371145",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1669345230l/41444903._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.75",
-        "readAt": "",
-        "addedAt": "2025-09-22",
+        "averageRating": "4.76",
         "updatedAt": "2025-09-22",
-        "published": "",
-        "pages": null,
-        "shelves": [
-          "currently-reading"
-        ],
-        "sourceShelf": "currently-reading"
+        "published": "2018",
+        "pages": null
       }
     ],
     "completed": [
@@ -87,30 +75,20 @@
         "rating": 5,
         "averageRating": "4.08",
         "readAt": "2026-01-01",
-        "addedAt": "2026-06-28",
-        "updatedAt": "2026-06-28",
         "published": "2002",
-        "pages": 248,
-        "shelves": [
-          "favorites"
-        ],
-        "sourceShelf": "read"
+        "pages": 248
       },
       {
         "id": "63260494",
-        "title": "Azarinth Healer: Book One (Azarinth Healer, #1)",
+        "title": "Azarinth Healer: Book One",
         "author": "Rhaegar",
         "url": "https://www.goodreads.com/review/show/7145864215",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1667961181l/63260494._SX98_.jpg",
         "rating": 5,
         "averageRating": "4.45",
         "readAt": "2024-12-30",
-        "addedAt": "2024-12-31",
-        "updatedAt": "2024-12-31",
         "published": "2022",
-        "pages": 708,
-        "shelves": [],
-        "sourceShelf": "read"
+        "pages": 708
       },
       {
         "id": "27687576",
@@ -121,12 +99,212 @@
         "rating": 4,
         "averageRating": "3.83",
         "readAt": "2024-10-08",
-        "addedAt": "2024-10-08",
-        "updatedAt": "2024-10-08",
         "published": "2008",
-        "pages": 259,
-        "shelves": [],
-        "sourceShelf": "read"
+        "pages": 259
+      },
+      {
+        "id": "34661626",
+        "title": "恋する寄生虫",
+        "author": "Sugaru Miaki",
+        "url": "https://www.goodreads.com/review/show/7719879690",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1490189320l/34661626._SX98_.jpg",
+        "rating": 4,
+        "averageRating": "3.83",
+        "readAt": "",
+        "published": "2016",
+        "pages": 322
+      },
+      {
+        "id": "39892810",
+        "title": "Reverend Insanity",
+        "author": "Gu Zhen Re",
+        "url": "https://www.goodreads.com/review/show/5167341084",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524131925l/39892810._SX98_.jpg",
+        "rating": 5,
+        "averageRating": "4.56",
+        "readAt": "",
+        "published": "",
+        "pages": 1568
+      },
+      {
+        "id": "2732069",
+        "title": "Le Passager",
+        "author": "Patrick Senécal",
+        "url": "https://www.goodreads.com/review/show/5840794129",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327878414l/2732069._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "3.92",
+        "readAt": "",
+        "published": "1995",
+        "pages": 214
+      },
+      {
+        "id": "24877460",
+        "title": "Le plus beau des mensonges (Produits virtuels t. 12290)",
+        "author": "Belva Plain",
+        "url": "https://www.goodreads.com/review/show/5106884010",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423428523l/24877460._SX98_.jpg",
+        "rating": 4,
+        "averageRating": "3.86",
+        "readAt": "",
+        "published": "2002",
+        "pages": 480
+      },
+      {
+        "id": "1805498",
+        "title": "L'homme qui voulait vivre sa vie",
+        "author": "Douglas Kennedy",
+        "url": "https://www.goodreads.com/review/show/5106882315",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1188593207l/1805498._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "3.93",
+        "readAt": "",
+        "published": "1997",
+        "pages": 498
+      },
+      {
+        "id": "2179276",
+        "title": "The Time Paradox",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106903211",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522190483l/2179276._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.08",
+        "readAt": "",
+        "published": "2008",
+        "pages": 391
+      },
+      {
+        "id": "7005865",
+        "title": "The Atlantis Complex",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106903606",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522213238l/7005865._SX98_.jpg",
+        "rating": 4,
+        "averageRating": "3.97",
+        "readAt": "",
+        "published": "2010",
+        "pages": 357
+      },
+      {
+        "id": "9307674",
+        "title": "The Last Guardian",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106904166",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522745526l/9307674._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.16",
+        "readAt": "",
+        "published": "2012",
+        "pages": 328
+      },
+      {
+        "id": "784911",
+        "title": "Rise of the Evening Star",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908298879",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386633982l/784911._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.19",
+        "readAt": "",
+        "published": "2007",
+        "pages": 456
+      },
+      {
+        "id": "44652",
+        "title": "Fablehaven",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908297611",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1460309528l/44652._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.14",
+        "readAt": "",
+        "published": "2006",
+        "pages": 351
+      },
+      {
+        "id": "2146957",
+        "title": "Grip of the Shadow Plague",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908299354",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388607686l/2146957._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.31",
+        "readAt": "",
+        "published": "2008",
+        "pages": 477
+      },
+      {
+        "id": "5217282",
+        "title": "Secrets of the Dragon Sanctuary",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908299647",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388284893l/5217282._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.39",
+        "readAt": "",
+        "published": "2009",
+        "pages": 535
+      },
+      {
+        "id": "7243142",
+        "title": "Keys to the Demon Prison",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908299902",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1298081448l/7243142._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.46",
+        "readAt": "",
+        "published": "2010",
+        "pages": 593
+      },
+      {
+        "id": "15802268",
+        "title": "Brandon Mull's Beyonders Trilogy: A World Without Heroes; Seeds of Rebellion; Chasing the Prophecy",
+        "author": "Brandon Mull",
+        "url": "https://www.goodreads.com/review/show/5908301703",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1398192312l/15802268._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.49",
+        "readAt": "",
+        "published": "2013",
+        "pages": 1456
+      },
+      {
+        "id": "114955",
+        "title": "The Arctic Incident",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106901181",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388294381l/114955._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "3.96",
+        "readAt": "",
+        "published": "2002",
+        "pages": 278
+      },
+      {
+        "id": "227865",
+        "title": "The Eternity Code",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106901979",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327945417l/227865._SX98_.jpg",
+        "rating": 3,
+        "averageRating": "4.05",
+        "readAt": "",
+        "published": "2003",
+        "pages": 329
+      },
+      {
+        "id": "249747",
+        "title": "Artemis Fowl",
+        "author": "Eoin Colfer",
+        "url": "https://www.goodreads.com/review/show/5106900569",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630661894l/249747._SX98_.jpg",
+        "rating": 4,
+        "averageRating": "3.86",
+        "readAt": "",
+        "published": "2001",
+        "pages": 396
       }
     ],
     "dropped": [
@@ -138,51 +316,33 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759634797l/242413603._SX98_.jpg",
         "rating": 0,
         "averageRating": "5.00",
-        "readAt": "",
-        "addedAt": "2026-06-28",
         "updatedAt": "2026-06-28",
         "published": "",
-        "pages": 239,
-        "shelves": [
-          "did-not-finish"
-        ],
-        "sourceShelf": "didnotfinish"
+        "pages": 239
       },
       {
         "id": "1404609",
-        "title": "The Problem of the Puer Aeternus (Studies in Jungian Psychology by Jungian Analysts, 87)",
+        "title": "The Problem of the Puer Aeternus",
         "author": "Marie-Louise von Franz",
         "url": "https://www.goodreads.com/review/show/8245553754",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389237037l/1404609._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.24",
-        "readAt": "",
-        "addedAt": "2026-06-28",
         "updatedAt": "2026-06-28",
         "published": "1970",
-        "pages": 286,
-        "shelves": [
-          "did-not-finish"
-        ],
-        "sourceShelf": "didnotfinish"
+        "pages": 286
       },
       {
         "id": "27362503",
-        "title": "It Ends with Us (It Ends with Us, #1)",
+        "title": "It Ends with Us",
         "author": "Colleen Hoover",
         "url": "https://www.goodreads.com/review/show/6293338230",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1688011813l/27362503._SX98_.jpg",
         "rating": 2,
         "averageRating": "4.10",
-        "readAt": "2024-06-29",
-        "addedAt": "2024-06-29",
         "updatedAt": "2024-06-29",
         "published": "2016",
-        "pages": 386,
-        "shelves": [
-          "dropped"
-        ],
-        "sourceShelf": "dropped"
+        "pages": 386
       },
       {
         "id": "57883892",
@@ -192,18 +352,24 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1619620482l/57883892._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.07",
-        "readAt": "2021-01-08",
-        "addedAt": "2023-10-08",
         "updatedAt": "2023-10-08",
         "published": "",
-        "pages": 450,
-        "shelves": [
-          "dropped"
-        ],
-        "sourceShelf": "dropped"
+        "pages": 450
       }
     ],
     "planToRead": [
+      {
+        "id": "28862",
+        "title": "The Prince",
+        "author": "Niccolò Machiavelli",
+        "url": "https://www.goodreads.com/review/show/8770996157",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390055828l/28862._SX98_.jpg",
+        "rating": 0,
+        "averageRating": "3.84",
+        "addedAt": "",
+        "published": "1513",
+        "pages": 144
+      },
       {
         "id": "62586003",
         "title": "Ultra-Processed People: The Science Behind Food That Isn't Food",
@@ -212,15 +378,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1679715862l/62586003._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.39",
-        "readAt": "",
         "addedAt": "2024-04-11",
-        "updatedAt": "2024-04-11",
         "published": "2023",
-        "pages": 384,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 384
       },
       {
         "id": "55447191",
@@ -230,33 +390,21 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1600988757l/55447191._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.42",
-        "readAt": "",
         "addedAt": "2024-04-11",
-        "updatedAt": "2024-04-11",
         "published": "1914",
-        "pages": 336,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 336
       },
       {
         "id": "166997",
         "title": "Stoner",
-        "author": "John  Williams",
+        "author": "John Williams",
         "url": "https://www.goodreads.com/review/show/6293342128",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1742326950l/166997._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.36",
-        "readAt": "",
         "addedAt": "2024-02-25",
-        "updatedAt": "2024-02-25",
         "published": "1965",
-        "pages": 292,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 292
       },
       {
         "id": "4865",
@@ -266,15 +414,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442726934l/4865._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.21",
-        "readAt": "",
         "addedAt": "2024-02-25",
-        "updatedAt": "2024-02-25",
         "published": "1936",
-        "pages": 288,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 288
       },
       {
         "id": "7604",
@@ -284,15 +426,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1377756377l/7604._SX98_.jpg",
         "rating": 0,
         "averageRating": "3.87",
-        "readAt": "",
         "addedAt": "2024-02-25",
-        "updatedAt": "2024-02-25",
         "published": "1955",
-        "pages": 368,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 368
       },
       {
         "id": "11297",
@@ -302,51 +438,33 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713542603l/11297._SX98_.jpg",
         "rating": 0,
         "averageRating": "3.99",
-        "readAt": "",
         "addedAt": "2024-02-25",
-        "updatedAt": "2024-02-25",
         "published": "1987",
-        "pages": 296,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 296
       },
       {
         "id": "43566091",
         "title": "Lessons in Stoicism: What Ancient Philosophers Teach Us About How to Live",
-        "author": "John   Sellars",
+        "author": "John Sellars",
         "url": "https://www.goodreads.com/review/show/5943524986",
-        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1567186405l/43566091._SY160_.jpg",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1567186405l/43566091._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.19",
-        "readAt": "",
         "addedAt": "2023-10-30",
-        "updatedAt": "2023-10-30",
         "published": "2019",
-        "pages": 96,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 96
       },
       {
         "id": "6748375",
-        "title": "Winter's Awakening (Seasons of Sugarcreek, #1)",
+        "title": "Winter's Awakening",
         "author": "Shelley Shepard Gray",
         "url": "https://www.goodreads.com/review/show/5906638771",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1439777067l/6748375._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.18",
-        "readAt": "",
         "addedAt": "2023-10-13",
-        "updatedAt": "2023-10-13",
         "published": "2010",
-        "pages": 294,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 294
       },
       {
         "id": "33597976",
@@ -356,87 +474,57 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1482781736l/33597976._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.10",
-        "readAt": "",
         "addedAt": "2023-10-09",
-        "updatedAt": "2023-10-09",
         "published": "2012",
-        "pages": 423,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 423
       },
       {
         "id": "119322",
-        "title": "The Golden Compass (His Dark Materials, #1)",
+        "title": "The Golden Compass",
         "author": "Philip Pullman",
         "url": "https://www.goodreads.com/review/show/5896886988",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1505766203l/119322._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.02",
-        "readAt": "",
         "addedAt": "2023-10-09",
-        "updatedAt": "2023-10-09",
         "published": "1995",
-        "pages": 399,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 399
       },
       {
         "id": "100915",
-        "title": "The Lion, the Witch and the Wardrobe (Chronicles of Narnia, #1)",
+        "title": "The Lion, the Witch and the Wardrobe",
         "author": "C.S. Lewis",
         "url": "https://www.goodreads.com/review/show/5896883592",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1353029077l/100915._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.24",
-        "readAt": "",
         "addedAt": "2023-10-09",
-        "updatedAt": "2023-10-09",
         "published": "1950",
-        "pages": 206,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 206
       },
       {
         "id": "25489134",
-        "title": "The Bear and the Nightingale (The Winternight Trilogy, #1)",
+        "title": "The Bear and the Nightingale",
         "author": "Katherine Arden",
         "url": "https://www.goodreads.com/review/show/5896866101",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1611440212l/25489134._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.06",
-        "readAt": "",
         "addedAt": "2023-10-09",
-        "updatedAt": "2023-10-09",
         "published": "2017",
-        "pages": 319,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 319
       },
       {
         "id": "40969531",
-        "title": "A Winter's Promise (The Mirror Visitor, #1)",
+        "title": "A Winter's Promise",
         "author": "Christelle Dabos",
         "url": "https://www.goodreads.com/review/show/5896862698",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1532807526l/40969531._SX98_.jpg",
         "rating": 0,
         "averageRating": "3.89",
-        "readAt": "",
         "addedAt": "2023-10-09",
-        "updatedAt": "2023-10-09",
         "published": "2013",
-        "pages": 446,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 446
       },
       {
         "id": "122765395",
@@ -446,15 +534,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692288251l/122765395._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.25",
-        "readAt": "",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "2023",
-        "pages": 688,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 688
       },
       {
         "id": "54112943",
@@ -463,16 +545,10 @@
         "url": "https://www.goodreads.com/review/show/5895090935",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1592282508l/54112943._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.73",
-        "readAt": "",
+        "averageRating": "",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
-        "published": "2020",
-        "pages": null,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "published": "",
+        "pages": null
       },
       {
         "id": "52990973",
@@ -482,15 +558,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586227860l/52990973._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.32",
-        "readAt": "",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "",
-        "pages": 213,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 213
       },
       {
         "id": "34671430",
@@ -500,33 +570,21 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1490308240l/34671430._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.27",
-        "readAt": "",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "2016",
-        "pages": 480,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 480
       },
       {
         "id": "32595771",
-        "title": "World of Cultivation (World of Cultivation, #1)",
+        "title": "World of Cultivation",
         "author": "Fang Xiang",
         "url": "https://www.goodreads.com/review/show/5895079145",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1476277300l/32595771._SX98_.jpg",
         "rating": 0,
-        "averageRating": "3.98",
-        "readAt": "",
+        "averageRating": "3.94",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "",
-        "pages": null,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": null
       },
       {
         "id": "53972440",
@@ -536,33 +594,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1591954433l/53972440._SX98_.jpg",
         "rating": 0,
         "averageRating": "4.39",
-        "readAt": "",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "2013",
-        "pages": 223,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
-      },
-      {
-        "id": "10016013",
-        "title": "Harry Potter and the Methods of Rationality",
-        "author": "Eliezer Yudkowsky",
-        "url": "https://www.goodreads.com/review/show/5895059652",
-        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659761696l/10016013._SX98_.jpg",
-        "rating": 0,
-        "averageRating": "4.38",
-        "readAt": "",
-        "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
-        "published": "2015",
-        "pages": 2184,
-        "shelves": [
-          "to-read"
-        ],
-        "sourceShelf": "to-read"
+        "pages": 223
       }
     ],
     "favorites": [
@@ -574,15 +608,9 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347750612l/710499._SX98_.jpg",
         "rating": 5,
         "averageRating": "4.08",
-        "readAt": "2026-01-01",
         "addedAt": "2026-06-28",
-        "updatedAt": "2026-06-28",
         "published": "2002",
-        "pages": 248,
-        "shelves": [
-          "favorites"
-        ],
-        "sourceShelf": "favorites"
+        "pages": 248
       },
       {
         "id": "39892810",
@@ -592,17 +620,714 @@
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524131925l/39892810._SX98_.jpg",
         "rating": 5,
         "averageRating": "4.56",
-        "readAt": "2023-10-08",
         "addedAt": "2023-10-08",
-        "updatedAt": "2023-10-08",
         "published": "",
-        "pages": 1568,
-        "shelves": [
-          "favorites"
-        ],
-        "sourceShelf": "favorites"
+        "pages": 1568
       }
     ]
   },
-  "errors": []
+  "seen": {
+    "8737101829": {
+      "bookId": "61619",
+      "groups": {
+        "reading": "2026-07-03"
+      },
+      "details": {
+        "pages": 482,
+        "averageRating": "3.89",
+        "published": "2003"
+      }
+    },
+    "8783781228": {
+      "bookId": "219949",
+      "groups": {
+        "reading": ""
+      },
+      "details": {
+        "pages": 428,
+        "averageRating": "4.27",
+        "published": "1991"
+      }
+    },
+    "8724444696": {
+      "bookId": "18886405",
+      "groups": {
+        "reading": "2026-06-28"
+      },
+      "details": {
+        "pages": 578,
+        "averageRating": "4.47",
+        "published": "1928"
+      }
+    },
+    "8723903501": {
+      "bookId": "213731760",
+      "groups": {
+        "reading": "2026-06-28"
+      },
+      "details": {
+        "pages": 463,
+        "averageRating": "4.07",
+        "published": ""
+      }
+    },
+    "6911371145": {
+      "bookId": "41444903",
+      "groups": {
+        "reading": "2025-09-22"
+      },
+      "details": {
+        "pages": null,
+        "averageRating": "4.76",
+        "published": "2018"
+      }
+    },
+    "8723892778": {
+      "bookId": "710499",
+      "groups": {
+        "completed": "2026-01-01",
+        "favorites": "2026-06-28"
+      },
+      "details": {
+        "pages": 248,
+        "averageRating": "4.08",
+        "published": "2002"
+      }
+    },
+    "7145864215": {
+      "bookId": "63260494",
+      "groups": {
+        "completed": "2024-12-30"
+      },
+      "details": {
+        "pages": 708,
+        "averageRating": "4.45",
+        "published": "2022"
+      }
+    },
+    "6911297211": {
+      "bookId": "27687576",
+      "groups": {
+        "completed": "2024-10-08"
+      },
+      "details": {
+        "pages": 259,
+        "averageRating": "3.83",
+        "published": "2008"
+      }
+    },
+    "7719879690": {
+      "bookId": "34661626",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 322,
+        "averageRating": "3.83",
+        "published": "2016"
+      }
+    },
+    "5167341084": {
+      "bookId": "39892810",
+      "groups": {
+        "completed": "",
+        "favorites": "2023-10-08"
+      },
+      "details": {
+        "pages": 1568,
+        "averageRating": "4.56",
+        "published": ""
+      }
+    },
+    "5840794129": {
+      "bookId": "2732069",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 214,
+        "averageRating": "3.92",
+        "published": "1995"
+      }
+    },
+    "5106884010": {
+      "bookId": "24877460",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 480,
+        "averageRating": "3.86",
+        "published": "2002"
+      }
+    },
+    "5106882315": {
+      "bookId": "1805498",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 498,
+        "averageRating": "3.93",
+        "published": "1997"
+      }
+    },
+    "5106903211": {
+      "bookId": "2179276",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 391,
+        "averageRating": "4.08",
+        "published": "2008"
+      }
+    },
+    "5106903606": {
+      "bookId": "7005865",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 357,
+        "averageRating": "3.97",
+        "published": "2010"
+      }
+    },
+    "5106904166": {
+      "bookId": "9307674",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 328,
+        "averageRating": "4.16",
+        "published": "2012"
+      }
+    },
+    "5908298879": {
+      "bookId": "784911",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 456,
+        "averageRating": "4.19",
+        "published": "2007"
+      }
+    },
+    "5908297611": {
+      "bookId": "44652",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 351,
+        "averageRating": "4.14",
+        "published": "2006"
+      }
+    },
+    "5908299354": {
+      "bookId": "2146957",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 477,
+        "averageRating": "4.31",
+        "published": "2008"
+      }
+    },
+    "5908299647": {
+      "bookId": "5217282",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 535,
+        "averageRating": "4.39",
+        "published": "2009"
+      }
+    },
+    "5908299902": {
+      "bookId": "7243142",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 593,
+        "averageRating": "4.46",
+        "published": "2010"
+      }
+    },
+    "5908301703": {
+      "bookId": "15802268",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 1456,
+        "averageRating": "4.49",
+        "published": "2013"
+      }
+    },
+    "5106901181": {
+      "bookId": "114955",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 278,
+        "averageRating": "3.96",
+        "published": "2002"
+      }
+    },
+    "5106901979": {
+      "bookId": "227865",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 329,
+        "averageRating": "4.05",
+        "published": "2003"
+      }
+    },
+    "5106900569": {
+      "bookId": "249747",
+      "groups": {
+        "completed": ""
+      },
+      "details": {
+        "pages": 396,
+        "averageRating": "3.86",
+        "published": "2001"
+      }
+    },
+    "5106902388": {
+      "bookId": "114954",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106902814": {
+      "bookId": "37586",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106896067": {
+      "bookId": "2",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106895193": {
+      "bookId": "6",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106907250": {
+      "bookId": "7141158",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106907928": {
+      "bookId": "8682743",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106909211": {
+      "bookId": "9648777",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106887015": {
+      "bookId": "13228487",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106888179": {
+      "bookId": "15809617",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106888567": {
+      "bookId": "16100976",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106909889": {
+      "bookId": "17183942",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106909551": {
+      "bookId": "17183944",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106888946": {
+      "bookId": "17675467",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106889343": {
+      "bookId": "18527497",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106896390": {
+      "bookId": "1",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106889743": {
+      "bookId": "22323659",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106890328": {
+      "bookId": "23604435",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106890711": {
+      "bookId": "25711360",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106895660": {
+      "bookId": "5",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106894080": {
+      "bookId": "72193",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "5106894825": {
+      "bookId": "15881",
+      "groups": {
+        "completed": ""
+      }
+    },
+    "6293338230": {
+      "bookId": "27362503",
+      "groups": {
+        "dropped": "2024-06-29"
+      },
+      "details": {
+        "pages": 386,
+        "averageRating": "4.10",
+        "published": "2016"
+      }
+    },
+    "5895135586": {
+      "bookId": "57883892",
+      "groups": {
+        "dropped": "2023-10-08"
+      },
+      "details": {
+        "pages": 450,
+        "averageRating": "4.07",
+        "published": ""
+      }
+    },
+    "8407044238": {
+      "bookId": "242413603",
+      "groups": {
+        "dropped": "2026-06-28"
+      },
+      "details": {
+        "pages": 239,
+        "averageRating": "5.00",
+        "published": ""
+      }
+    },
+    "8245553754": {
+      "bookId": "1404609",
+      "groups": {
+        "dropped": "2026-06-28"
+      },
+      "details": {
+        "pages": 286,
+        "averageRating": "4.24",
+        "published": "1970"
+      }
+    },
+    "8770996157": {
+      "bookId": "28862",
+      "groups": {
+        "planToRead": ""
+      },
+      "details": {
+        "pages": 144,
+        "averageRating": "3.84",
+        "published": "1513"
+      }
+    },
+    "6420468790": {
+      "bookId": "62586003",
+      "groups": {
+        "planToRead": "2024-04-11"
+      },
+      "details": {
+        "pages": 384,
+        "averageRating": "4.39",
+        "published": "2023"
+      }
+    },
+    "6420467612": {
+      "bookId": "55447191",
+      "groups": {
+        "planToRead": "2024-04-11"
+      },
+      "details": {
+        "pages": 336,
+        "averageRating": "4.42",
+        "published": "1914"
+      }
+    },
+    "6293342128": {
+      "bookId": "166997",
+      "groups": {
+        "planToRead": "2024-02-25"
+      },
+      "details": {
+        "pages": 292,
+        "averageRating": "4.36",
+        "published": "1965"
+      }
+    },
+    "6293322175": {
+      "bookId": "4865",
+      "groups": {
+        "planToRead": "2024-02-25"
+      },
+      "details": {
+        "pages": 288,
+        "averageRating": "4.21",
+        "published": "1936"
+      }
+    },
+    "6293320720": {
+      "bookId": "7604",
+      "groups": {
+        "planToRead": "2024-02-25"
+      },
+      "details": {
+        "pages": 368,
+        "averageRating": "3.87",
+        "published": "1955"
+      }
+    },
+    "6293294750": {
+      "bookId": "11297",
+      "groups": {
+        "planToRead": "2024-02-25"
+      },
+      "details": {
+        "pages": 296,
+        "averageRating": "3.99",
+        "published": "1987"
+      }
+    },
+    "5943524986": {
+      "bookId": "43566091",
+      "groups": {
+        "planToRead": "2023-10-30"
+      },
+      "details": {
+        "pages": 96,
+        "averageRating": "4.19",
+        "published": "2019"
+      }
+    },
+    "5906638771": {
+      "bookId": "6748375",
+      "groups": {
+        "planToRead": "2023-10-13"
+      },
+      "details": {
+        "pages": 294,
+        "averageRating": "4.18",
+        "published": "2010"
+      }
+    },
+    "5896890615": {
+      "bookId": "33597976",
+      "groups": {
+        "planToRead": "2023-10-09"
+      },
+      "details": {
+        "pages": 423,
+        "averageRating": "4.10",
+        "published": "2012"
+      }
+    },
+    "5896886988": {
+      "bookId": "119322",
+      "groups": {
+        "planToRead": "2023-10-09"
+      },
+      "details": {
+        "pages": 399,
+        "averageRating": "4.02",
+        "published": "1995"
+      }
+    },
+    "5896883592": {
+      "bookId": "100915",
+      "groups": {
+        "planToRead": "2023-10-09"
+      },
+      "details": {
+        "pages": 206,
+        "averageRating": "4.24",
+        "published": "1950"
+      }
+    },
+    "5896866101": {
+      "bookId": "25489134",
+      "groups": {
+        "planToRead": "2023-10-09"
+      },
+      "details": {
+        "pages": 319,
+        "averageRating": "4.06",
+        "published": "2017"
+      }
+    },
+    "5896862698": {
+      "bookId": "40969531",
+      "groups": {
+        "planToRead": "2023-10-09"
+      },
+      "details": {
+        "pages": 446,
+        "averageRating": "3.89",
+        "published": "2013"
+      }
+    },
+    "5895603692": {
+      "bookId": "122765395",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": 688,
+        "averageRating": "4.25",
+        "published": "2023"
+      }
+    },
+    "5895090935": {
+      "bookId": "54112943",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": null,
+        "averageRating": "",
+        "published": ""
+      }
+    },
+    "5895086018": {
+      "bookId": "52990973",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": 213,
+        "averageRating": "4.32",
+        "published": ""
+      }
+    },
+    "5895083845": {
+      "bookId": "34671430",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": 480,
+        "averageRating": "4.27",
+        "published": "2016"
+      }
+    },
+    "5895079145": {
+      "bookId": "32595771",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": null,
+        "averageRating": "3.94",
+        "published": ""
+      }
+    },
+    "5895065928": {
+      "bookId": "53972440",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": 223,
+        "averageRating": "4.39",
+        "published": "2013"
+      }
+    },
+    "5895059652": {
+      "bookId": "10016013",
+      "groups": {
+        "planToRead": "2023-10-08"
+      },
+      "details": {
+        "pages": 2184,
+        "averageRating": "4.38",
+        "published": "2015"
+      }
+    },
+    "5895045419": {
+      "bookId": "22034",
+      "groups": {
+        "planToRead": ""
+      }
+    },
+    "5874268992": {
+      "bookId": "61439040",
+      "groups": {
+        "planToRead": ""
+      }
+    },
+    "5840832673": {
+      "bookId": "54504177",
+      "groups": {
+        "planToRead": ""
+      }
+    },
+    "5840791637": {
+      "bookId": "19063",
+      "groups": {
+        "planToRead": ""
+      }
+    }
+  }
 }
