@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "entries": [
+    {
+      "date": "2026-12-16",
+      "kind": "ship",
+      "text": "Added a search bar to the reading tab on merulox.com, so curriculum books and Goodreads shelves can be searched in one place. Goodreads retired its RSS feeds, so the shelf sync now pulls from the public widget instead. It runs on a schedule now, won't blank a shelf if the widget comes back empty, and retries a failed deploy. On the Commander side, I wrote a UX and architecture audit ahead of a rebuild and started a database that breaks down startups seen on the timeline."
+    },
     {
       "date": "2026-12-15",
       "kind": "ship",
