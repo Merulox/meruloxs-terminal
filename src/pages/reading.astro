@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import paths from "../data/books.json";
 import goodreads from "../data/goodreads.json";
 import roadmapEntries from "../data/roadmap.json";
+import descriptions from "../data/book-descriptions.json";
 
 type Book = { title: string; author: string; stars: number; read?: boolean; note: string };
 type Path = { path: string; desc: string; books: Book[] };
@@ -23,6 +24,21 @@ type GoodreadsBook = {
 };
 
 const data = paths as Path[];
+const bookDescriptions = descriptions as Record<string, string>;
+for (const path of data) {
+	for (const book of path.books) {
+		if (!bookDescriptions[book.title]) throw new Error(`book-descriptions.json: no description for "${book.title}"`);
+	}
+}
+const goodreadsUrls = new Map(
+	Object.values(goodreads.shelves as Record<string, GoodreadsBook[]>)
+		.flat()
+		.map((book) => [book.title.split(/:| \(/)[0].trim().toLowerCase(), book.url]),
+);
+// Exact Goodreads page when the book is on a shelf, otherwise a title + author search.
+const goodreadsUrl = (book: { title: string; author: string }) =>
+	goodreadsUrls.get(book.title.split(/:| \(/)[0].trim().toLowerCase()) ??
+	`https://www.goodreads.com/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}`;
 type RoadmapEntry = { title: string; serves: string[]; why: string; breaks: string };
 const roadmap = (roadmapEntries as RoadmapEntry[]).map((entry) => {
 	const pathIndex = data.findIndex((path) => path.books.some((book) => book.title === entry.title));
@@ -190,9 +206,14 @@ function ratingLabel(rating?: number): string {
 		display: none;
 	}
 	.path-marker {
-		color: var(--accent);
+		color: var(--faint);
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 11px;
+	}
+	.reading-path[open] .path-marker,
+	.path-summary:hover .path-marker,
+	.path-summary:focus-visible .path-marker {
+		color: var(--accent);
 	}
 	.reading-path[open] .path-marker::before {
 		content: "−";
@@ -201,12 +222,41 @@ function ratingLabel(rating?: number): string {
 		content: "+";
 	}
 	.path-name {
-		color: var(--text);
+		color: var(--muted);
 		font-size: 14px;
+		font-weight: 500;
+	}
+	.path-summary:hover .path-name,
+	.path-summary:focus-visible .path-name {
+		color: var(--text);
+	}
+	.reading-path[open] .path-name {
+		color: var(--text);
 		font-weight: 600;
 	}
-	.path-count {
+	.path-body .book-title {
+		font-weight: 500;
+	}
+	.book-desc {
 		color: var(--muted);
+		font-size: 12px;
+		margin: 3px 0 0;
+		max-width: 62ch;
+	}
+	.gr-link {
+		color: var(--faint);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 10px;
+		margin-left: 4px;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.gr-link:hover,
+	.gr-link:focus-visible {
+		color: var(--accent);
+	}
+	.path-count {
+		color: var(--faint);
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 11px;
 		white-space: nowrap;
@@ -397,15 +447,32 @@ function ratingLabel(rating?: number): string {
 		margin: 0 -8px 14px;
 		padding: 12px 8px;
 	}
+	.shelf-head.section-title {
+		font-size: 15px;
+	}
 	.live-shelf-heading .shelf-head {
+		color: var(--muted);
 		margin-bottom: 0;
+	}
+	.live-shelf-heading .date {
+		color: var(--faint);
+	}
+	.live-shelf-section[open] .live-shelf-heading .shelf-head,
+	.live-shelf-heading:hover .shelf-head,
+	.live-shelf-heading:focus-visible .shelf-head {
+		color: var(--text);
+	}
+	.live-shelf-section[open] .live-shelf-marker,
+	.live-shelf-heading:hover .live-shelf-marker,
+	.live-shelf-heading:focus-visible .live-shelf-marker {
+		color: var(--accent);
 	}
 	.live-shelf-heading:focus-visible {
 		box-shadow: inset 0 0 0 1px var(--accent);
 		outline: 0;
 	}
 	.live-shelf-marker {
-		color: var(--accent);
+		color: var(--faint);
 		font-family: "SFMono-Regular", Consolas, monospace;
 		font-size: 11px;
 	}
@@ -464,7 +531,7 @@ function ratingLabel(rating?: number): string {
 	.live-book-title {
 		color: var(--text);
 		font-size: 14px;
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.35;
 		text-decoration: none;
 	}
@@ -592,7 +659,7 @@ function ratingLabel(rating?: number): string {
 		hasLiveShelves && (
 			<section class="shelf-section">
 				<div class="shelf-head-row">
-					<h2 class="shelf-head">Live shelf</h2>
+					<h2 class="shelf-head section-title">Live shelf</h2>
 					<span class="date">{liveBookCount} recent</span>
 				</div>
 				{liveSyncLabel && <p class="live-shelf-meta">synced from {liveSource.toLowerCase()} · {liveSyncLabel}</p>}
@@ -657,7 +724,7 @@ function ratingLabel(rating?: number): string {
 
 	<section class="shelf-section">
 		<div class="shelf-head-row">
-			<h2 class="shelf-head">Paths</h2>
+			<h2 class="shelf-head section-title">Paths</h2>
 			<span class="date">{read}/{totalBooks} read</span>
 		</div>
 		<nav class="path-index" aria-label="Reading paths">
@@ -692,6 +759,10 @@ function ratingLabel(rating?: number): string {
 										<a class="roadmap-path" href={`#path-${entry.pathIndex + 1}`} data-path-link={entry.pathIndex + 1}>{entry.pathName}</a>
 										{entry.serves.map((area) => <span>{area}</span>)}
 									</div>
+									<p class="book-desc">
+										{bookDescriptions[entry.title]}
+										<a class="gr-link" href={goodreadsUrl(entry.book)} target="_blank" rel="noopener">goodreads ↗</a>
+									</p>
 									<p class="book-note"><span class="roadmap-label">why now</span>{entry.why}</p>
 									<p class="book-note"><span class="roadmap-label">breaks</span>{entry.breaks}</p>
 								</div>
@@ -726,7 +797,11 @@ function ratingLabel(rating?: number): string {
 													<span class="book-author">{book.author}</span>
 													{book.read && <span class="book-state read">read</span>}
 												</div>
-												{book.note && <p class="book-note">{book.note}</p>}
+												<p class="book-desc">
+													{bookDescriptions[book.title]}
+													<a class="gr-link" href={goodreadsUrl(book)} target="_blank" rel="noopener">goodreads ↗</a>
+												</p>
+												{book.note && <p class="book-note"><span class="roadmap-label">note</span>{book.note}</p>}
 											</li>
 										))}
 									</ul>
