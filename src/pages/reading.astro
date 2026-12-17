@@ -4,6 +4,7 @@ import paths from "../data/books.json";
 import goodreads from "../data/goodreads.json";
 import roadmapEntries from "../data/roadmap.json";
 import descriptions from "../data/book-descriptions.json";
+import bookLinks from "../data/book-links.json";
 
 type Book = { title: string; author: string; stars: number; read?: boolean; note: string };
 type Path = { path: string; desc: string; books: Book[] };
@@ -20,25 +21,24 @@ type GoodreadsBook = {
 	updatedAt?: string;
 	published?: string;
 	pages?: number | null;
+	blurb?: string;
 	shelves?: string[];
 };
 
 const data = paths as Path[];
 const bookDescriptions = descriptions as Record<string, string>;
+// Goodreads book page per curriculum title, resolved by scripts/resolve-goodreads-books.mjs.
+// null marks a book Goodreads does not list; it shows no link.
+const goodreadsLinks = bookLinks as Record<string, string | null>;
 for (const path of data) {
 	for (const book of path.books) {
 		if (!bookDescriptions[book.title]) throw new Error(`book-descriptions.json: no description for "${book.title}"`);
+		if (!(book.title in goodreadsLinks)) throw new Error(`book-links.json: no Goodreads page for "${book.title}" (run scripts/resolve-goodreads-books.mjs)`);
 	}
 }
-const goodreadsUrls = new Map(
-	Object.values(goodreads.shelves as Record<string, GoodreadsBook[]>)
-		.flat()
-		.map((book) => [book.title.split(/:| \(/)[0].trim().toLowerCase(), book.url]),
-);
-// Exact Goodreads page when the book is on a shelf, otherwise a title + author search.
-const goodreadsUrl = (book: { title: string; author: string }) =>
-	goodreadsUrls.get(book.title.split(/:| \(/)[0].trim().toLowerCase()) ??
-	`https://www.goodreads.com/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}`;
+// Shelf books come from the sync; a curated line wins over the Goodreads blurb's opening.
+const shelfBookUrl = (book: GoodreadsBook) => (book.id ? `https://www.goodreads.com/book/show/${book.id}` : book.url);
+const shelfDescription = (book: GoodreadsBook) => bookDescriptions[book.title] ?? book.blurb ?? "";
 type RoadmapEntry = { title: string; serves: string[]; why: string; breaks: string };
 const roadmap = (roadmapEntries as RoadmapEntry[]).map((entry) => {
 	const pathIndex = data.findIndex((path) => path.books.some((book) => book.title === entry.title));
@@ -131,7 +131,7 @@ for (const stack of shelfStack) {
 			title: book.title,
 			author: book.author.replace(/\s+/g, " "),
 			read: stack.key === "completed",
-			href: book.url,
+			href: shelfBookUrl(book),
 			places: [place],
 		});
 	}
@@ -682,7 +682,7 @@ function ratingLabel(rating?: number): string {
 											)}
 											<div class="live-book-copy">
 												<div class="live-book-line">
-													<a class="live-book-title" href={book.url} target="_blank" rel="noopener">
+													<a class="live-book-title" href={shelfBookUrl(book)} target="_blank" rel="noopener">
 														{book.title}
 													</a>
 													<span class="live-book-date">{bookMeta(book, stack.key)}</span>
@@ -697,6 +697,7 @@ function ratingLabel(rating?: number): string {
 													{book.pages && <span class="live-book-pages">{book.pages}p</span>}
 													{book.averageRating && <span class="live-book-average">avg {book.averageRating}</span>}
 												</div>
+												{shelfDescription(book) && <p class="book-desc">{shelfDescription(book)}</p>}
 											</div>
 										</li>
 									))}
@@ -761,7 +762,7 @@ function ratingLabel(rating?: number): string {
 									</div>
 									<p class="book-desc">
 										{bookDescriptions[entry.title]}
-										<a class="gr-link" href={goodreadsUrl(entry.book)} target="_blank" rel="noopener">goodreads ↗</a>
+										{goodreadsLinks[entry.title] && <a class="gr-link" href={goodreadsLinks[entry.title]} target="_blank" rel="noopener">goodreads ↗</a>}
 									</p>
 									<p class="book-note"><span class="roadmap-label">why now</span>{entry.why}</p>
 									<p class="book-note"><span class="roadmap-label">breaks</span>{entry.breaks}</p>
@@ -799,7 +800,7 @@ function ratingLabel(rating?: number): string {
 												</div>
 												<p class="book-desc">
 													{bookDescriptions[book.title]}
-													<a class="gr-link" href={goodreadsUrl(book)} target="_blank" rel="noopener">goodreads ↗</a>
+													{goodreadsLinks[book.title] && <a class="gr-link" href={goodreadsLinks[book.title]} target="_blank" rel="noopener">goodreads ↗</a>}
 												</p>
 												{book.note && <p class="book-note"><span class="roadmap-label">note</span>{book.note}</p>}
 											</li>

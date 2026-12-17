@@ -108,14 +108,28 @@ async function fetchDetails(bookId) {
   const state = data ? JSON.parse(data).props?.pageProps?.apolloState : null;
   const book = state && Object.values(state).find((v) => v?.__typename === "Book" && String(v.legacyId) === bookId);
   // Merged editions can leave a stale id in the widget; record the lookup as done.
-  if (!book) return { pages: null, averageRating: "", published: "" };
+  if (!book) return { pages: null, averageRating: "", published: "", blurb: "" };
   const work = book.work?.__ref ? state[book.work.__ref] : null;
   const published = work?.details?.publicationTime ?? book.details?.publicationTime;
   return {
     pages: book.details?.numPages || null,
     averageRating: work?.stats?.averageRating ? work.stats.averageRating.toFixed(2) : "",
     published: published ? String(new Date(published).getUTCFullYear()) : "",
+    blurb: blurbOpening(book.description ?? ""),
   };
+}
+
+// First sentence of the publisher blurb: the fallback description for a shelf book
+// that has no curated line in src/data/book-descriptions.json.
+function blurbOpening(html) {
+  const text = html
+    .replace(/<br\s*\/?>|<\/p>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const sentence = text.match(/^.{20,}?[.!?](?=\s|$)/)?.[0] ?? text;
+  return sentence.length > 220 ? `${sentence.slice(0, 217).replace(/\s+\S*$/, "")}…` : sentence;
 }
 
 let previous = null;
@@ -194,10 +208,11 @@ let detailFetches = 0;
 for (const books of Object.values(shelves)) {
   for (const book of books) {
     const entry = seen[book.reviewId];
-    if (entry.details || !book.bookId || detailFetches >= MAX_DETAIL_FETCHES) continue;
+    // Details cached before blurbs existed are refetched once to pick one up.
+    if ((entry.details && entry.details.blurb !== undefined) || !book.bookId || detailFetches >= MAX_DETAIL_FETCHES) continue;
     detailFetches += 1;
     try {
-      entry.details = await fetchDetails(book.bookId);
+      entry.details = { ...entry.details, ...(await fetchDetails(book.bookId)) };
     } catch (error) {
       console.error(`details ${book.bookId}: ${error.message} (retrying next run)`);
     }
@@ -221,6 +236,7 @@ for (const [key, books] of Object.entries(shelves)) {
       [groups[key].dateField]: entry.groups[key],
       published: details.published ?? "",
       pages: details.pages ?? null,
+      blurb: details.blurb ?? "",
     };
   });
 }

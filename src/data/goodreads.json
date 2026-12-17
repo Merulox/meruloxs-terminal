@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T00:51:54.168Z",
+  "generatedAt": "2026-12-17T17:59:26.609Z",
   "source": "goodreads",
   "profileUrl": "https://www.goodreads.com/user/show/158374147-merulox",
   "shelves": {
@@ -11,10 +11,11 @@
         "url": "https://www.goodreads.com/review/show/8737101829",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386745526l/61619._SX98_.jpg",
         "rating": 0,
-        "averageRating": "3.89",
+        "averageRating": "4.17",
         "updatedAt": "2026-07-03",
         "published": "2003",
-        "pages": 482
+        "pages": 264,
+        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
       },
       {
         "id": "219949",
@@ -26,7 +27,8 @@
         "averageRating": "4.27",
         "updatedAt": "",
         "published": "1991",
-        "pages": 428
+        "pages": 428,
+        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
       },
       {
         "id": "18886405",
@@ -35,10 +37,11 @@
         "url": "https://www.goodreads.com/review/show/8724444696",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385141384l/18886405._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.47",
+        "averageRating": "4.36",
         "updatedAt": "2026-06-28",
         "published": "1928",
-        "pages": 578
+        "pages": 578,
+        "blurb": "Within the pages of Manly Palmer Hall's celebrated 20th century tome, readers delight in discussions about ancient symbolism, rituals, and mythology."
       },
       {
         "id": "213731760",
@@ -47,10 +50,11 @@
         "url": "https://www.goodreads.com/review/show/8723903501",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1716319425l/213731760._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.07",
+        "averageRating": "4.05",
         "updatedAt": "2026-06-28",
-        "published": "",
-        "pages": 463
+        "published": "2024",
+        "pages": 463,
+        "blurb": "“This is the most comprehensive textbook to date on building LLM applications - all essential topics in an AI Engineer's toolkit.\" - Jerry Liu, Co-founder and CEO of LlamaIndex TL;DR (UPDATED ON OCTOBER 2024) With…"
       },
       {
         "id": "41444903",
@@ -62,7 +66,8 @@
         "averageRating": "4.76",
         "updatedAt": "2025-09-22",
         "published": "2018",
-        "pages": null
+        "pages": null,
+        "blurb": "​[오직 나만이, 이 세계의 결말을 알고 있다.] '멸망한 세계에서 살아남는 세 가지 방법'이 현실이 되어버렸다."
       }
     ],
     "completed": [
@@ -73,10 +78,11 @@
         "url": "https://www.goodreads.com/review/show/8723892778",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347750612l/710499._SX98_.jpg",
         "rating": 5,
-        "averageRating": "4.08",
+        "averageRating": "4.02",
         "readAt": "2026-01-01",
         "published": "2002",
-        "pages": 248
+        "pages": 248,
+        "blurb": "Twenty-two-year-old Satou, an unemployed, reclusive conspiracy theorist living in Tokyo, meets a mysterious girl who tries to cure him of his antisocial, or \"hikikomori,\" ways."
       },
       {
         "id": "63260494",
@@ -85,10 +91,11 @@
         "url": "https://www.goodreads.com/review/show/7145864215",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1667961181l/63260494._SX98_.jpg",
         "rating": 5,
-        "averageRating": "4.45",
+        "averageRating": "4.43",
         "readAt": "2024-12-30",
         "published": "2022",
-        "pages": 708
+        "pages": 708,
+        "blurb": "Ilea likes punching things."
       },
       {
         "id": "27687576",
@@ -97,10 +104,11 @@
         "url": "https://www.goodreads.com/review/show/6911297211",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1446998893l/27687576._SX98_.jpg",
         "rating": 4,
-        "averageRating": "3.83",
+        "averageRating": "3.80",
         "readAt": "2024-10-08",
         "published": "2008",
-        "pages": 259
+        "pages": 259,
+        "blurb": "Pada suatu hari di musim gugur, seorang anak laki-laki yang hampir tak bernapas, Yuu Atou, dirawat di L7."
       },
       {
         "id": "34661626",
@@ -112,7 +120,8 @@
         "averageRating": "3.83",
         "readAt": "",
         "published": "2016",
-        "pages": 322
+        "pages": 322,
+        "blurb": "何から何までまともではなくて、 しかし、紛れもなくそれは恋だった。 「ねえ、高坂さんは、こんな風に考えたことはない?"
       },
       {
         "id": "39892810",
@@ -121,10 +130,11 @@
         "url": "https://www.goodreads.com/review/show/5167341084",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524131925l/39892810._SX98_.jpg",
         "rating": 5,
-        "averageRating": "4.56",
+        "averageRating": "4.55",
         "readAt": "",
         "published": "",
-        "pages": 1568
+        "pages": 1568,
+        "blurb": "Humans are the spirit of all living beings, Gu are the essence of Heaven and Earth."
       },
       {
         "id": "2732069",
@@ -136,7 +146,8 @@
         "averageRating": "3.92",
         "readAt": "",
         "published": "1995",
-        "pages": 214
+        "pages": 214,
+        "blurb": "Que celui qui s'aventure en compagnie de cet étrange Passager sache qu'il n'en sortira pas indemne."
       },
       {
         "id": "24877460",
@@ -148,7 +159,8 @@
         "averageRating": "3.86",
         "readAt": "",
         "published": "2002",
-        "pages": 480
+        "pages": 480,
+        "blurb": "En 1968, Donald Wolfe arrive seul à New York pour se lancer dans une brillante carrière d'avocat."
       },
       {
         "id": "1805498",
@@ -160,7 +172,8 @@
         "averageRating": "3.93",
         "readAt": "",
         "published": "1997",
-        "pages": 498
+        "pages": 498,
+        "blurb": "La vie de Ben Bradford n'est qu'une vaste comédie : en apparence c'est un père et un mari comblé, en réalité il souffre de la froideur de son épouse."
       },
       {
         "id": "2179276",
@@ -172,7 +185,8 @@
         "averageRating": "4.08",
         "readAt": "",
         "published": "2008",
-        "pages": 391
+        "pages": 391,
+        "blurb": "Alternate Cover Edition for ISBN: 9781423108368 After disappearing for three years, Artemis Fowl has returned to a life different from the one he left."
       },
       {
         "id": "7005865",
@@ -184,7 +198,8 @@
         "averageRating": "3.97",
         "readAt": "",
         "published": "2010",
-        "pages": 357
+        "pages": 357,
+        "blurb": "ARTEMIS FOWL'S CRIMINAL WAYS HAVE FINALLY GOT THE BETTER OF HIM ."
       },
       {
         "id": "9307674",
@@ -196,7 +211,8 @@
         "averageRating": "4.16",
         "readAt": "",
         "published": "2012",
-        "pages": 328
+        "pages": 328,
+        "blurb": "It's Armageddon Time for Artemis Fowl Opal Koboi, power-crazed pixie, is plotting to exterminate mankind and become fairy queen."
       },
       {
         "id": "784911",
@@ -208,7 +224,8 @@
         "averageRating": "4.19",
         "readAt": "",
         "published": "2007",
-        "pages": 456
+        "pages": 456,
+        "blurb": "At the end of the school year, Kendra and her brother, Seth, find themselves racing back to Fablehaven, a refuge for mythical and magical creatures."
       },
       {
         "id": "44652",
@@ -220,7 +237,8 @@
         "averageRating": "4.14",
         "readAt": "",
         "published": "2006",
-        "pages": 351
+        "pages": 351,
+        "blurb": "Return to Brandon Mull’s magical world of Fablehaven, now brimming with stunning illustrations by award-winning artist Brandon Dorman."
       },
       {
         "id": "2146957",
@@ -232,7 +250,8 @@
         "averageRating": "4.31",
         "readAt": "",
         "published": "2008",
-        "pages": 477
+        "pages": 477,
+        "blurb": "Strange things are afoot at Fablehaven."
       },
       {
         "id": "5217282",
@@ -244,7 +263,8 @@
         "averageRating": "4.39",
         "readAt": "",
         "published": "2009",
-        "pages": 535
+        "pages": 535,
+        "blurb": "Brace yourself for a shocking secret."
       },
       {
         "id": "7243142",
@@ -256,7 +276,8 @@
         "averageRating": "4.46",
         "readAt": "",
         "published": "2010",
-        "pages": 593
+        "pages": 593,
+        "blurb": "After many centuries of plotting, the Sphinx -- leader of the Society of the Evening Star -- is after the five artifacts needed to open the great demon prison, Zzyxx."
       },
       {
         "id": "15802268",
@@ -268,7 +289,8 @@
         "averageRating": "4.49",
         "readAt": "",
         "published": "2013",
-        "pages": 1456
+        "pages": 1456,
+        "blurb": "An eBook boxed set of the complete New York Times bestselling Beyonders fantasy trilogy.After falling into a new world called Lyrian, Jason must figure out the clues that piece together an ancient word that could…"
       },
       {
         "id": "114955",
@@ -280,7 +302,8 @@
         "averageRating": "3.96",
         "readAt": "",
         "published": "2002",
-        "pages": 278
+        "pages": 278,
+        "blurb": "Artemis Fowl wants to find his father, held hostage in Russia; Holly Short wants to find who’s supplying the goblins with human technology; Foaly wants to find out who’s disabled all the LEP Technology and pointed…"
       },
       {
         "id": "227865",
@@ -292,7 +315,8 @@
         "averageRating": "4.05",
         "readAt": "",
         "published": "2003",
-        "pages": 329
+        "pages": 329,
+        "blurb": "Thirteen-year-old criminal mastermind Artemis Fowl has constructed a supercomputer from stolen fairy technology."
       },
       {
         "id": "249747",
@@ -304,7 +328,8 @@
         "averageRating": "3.86",
         "readAt": "",
         "published": "2001",
-        "pages": 396
+        "pages": 396,
+        "blurb": "Twelve-year-old Artemis Fowl is a millionaire, a genius, and above all, a criminal mastermind."
       }
     ],
     "dropped": [
@@ -315,10 +340,11 @@
         "url": "https://www.goodreads.com/review/show/8407044238",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759634797l/242413603._SX98_.jpg",
         "rating": 0,
-        "averageRating": "5.00",
+        "averageRating": "",
         "updatedAt": "2026-06-28",
         "published": "",
-        "pages": 239
+        "pages": null,
+        "blurb": ""
       },
       {
         "id": "1404609",
@@ -327,10 +353,11 @@
         "url": "https://www.goodreads.com/review/show/8245553754",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389237037l/1404609._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.24",
+        "averageRating": "4.22",
         "updatedAt": "2026-06-28",
         "published": "1970",
-        "pages": 286
+        "pages": 286,
+        "blurb": "The Latin term puer aeternus means eternal youth."
       },
       {
         "id": "27362503",
@@ -339,10 +366,11 @@
         "url": "https://www.goodreads.com/review/show/6293338230",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1688011813l/27362503._SX98_.jpg",
         "rating": 2,
-        "averageRating": "4.10",
+        "averageRating": "4.06",
         "updatedAt": "2024-06-29",
         "published": "2016",
-        "pages": 386
+        "pages": 386,
+        "blurb": "Sometimes it is the one who loves you who hurts you the most."
       },
       {
         "id": "57883892",
@@ -354,7 +382,8 @@
         "averageRating": "4.07",
         "updatedAt": "2023-10-08",
         "published": "",
-        "pages": 450
+        "pages": 450,
+        "blurb": "chapters 1-100"
       }
     ],
     "planToRead": [
@@ -368,7 +397,8 @@
         "averageRating": "3.84",
         "addedAt": "",
         "published": "1513",
-        "pages": 144
+        "pages": 144,
+        "blurb": "Machiavelli needs to be looked at as he really was."
       },
       {
         "id": "62586003",
@@ -377,10 +407,11 @@
         "url": "https://www.goodreads.com/review/show/6420468790",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1679715862l/62586003._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.39",
+        "averageRating": "4.36",
         "addedAt": "2024-04-11",
         "published": "2023",
-        "pages": 384
+        "pages": 384,
+        "blurb": "A manifesto to change how you eat and how you think about the human body."
       },
       {
         "id": "55447191",
@@ -389,10 +420,11 @@
         "url": "https://www.goodreads.com/review/show/6420467612",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1600988757l/55447191._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.42",
+        "averageRating": "4.45",
         "addedAt": "2024-04-11",
         "published": "1914",
-        "pages": 336
+        "pages": 336,
+        "blurb": "Robert Tressell's groundbreaking socialist novel The Ragged Trousered Philanthropists tells the story of a group of working men in the fictional town of Mugsborough, and socialist journeyman-prophet Frank Owen who…"
       },
       {
         "id": "166997",
@@ -404,7 +436,8 @@
         "averageRating": "4.36",
         "addedAt": "2024-02-25",
         "published": "1965",
-        "pages": 292
+        "pages": 278,
+        "blurb": "William Stoner is born at the end of the nineteenth century into a dirt-poor Missouri farming family."
       },
       {
         "id": "4865",
@@ -416,7 +449,8 @@
         "averageRating": "4.21",
         "addedAt": "2024-02-25",
         "published": "1936",
-        "pages": 288
+        "pages": 288,
+        "blurb": "You can go after the job you want...and get it!"
       },
       {
         "id": "7604",
@@ -428,7 +462,8 @@
         "averageRating": "3.87",
         "addedAt": "2024-02-25",
         "published": "1955",
-        "pages": 368
+        "pages": 368,
+        "blurb": "Librarian's note: Alternate cover edition of ISBN 9780141182537."
       },
       {
         "id": "11297",
@@ -437,10 +472,11 @@
         "url": "https://www.goodreads.com/review/show/6293294750",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713542603l/11297._SX98_.jpg",
         "rating": 0,
-        "averageRating": "3.99",
+        "averageRating": "3.98",
         "addedAt": "2024-02-25",
         "published": "1987",
-        "pages": 296
+        "pages": 296,
+        "blurb": "Toru, a quiet and preternaturally serious young college student in Tokyo, is devoted to Naoko, a beautiful and introspective young woman, but their mutual passion is marked by the tragic death of their best friend…"
       },
       {
         "id": "43566091",
@@ -452,7 +488,8 @@
         "averageRating": "4.19",
         "addedAt": "2023-10-30",
         "published": "2019",
-        "pages": 96
+        "pages": 96,
+        "blurb": "A deeply comforting and enlightening book on how Stoicism can inspire us to lead more thoughtful lives What aspects of your life do you really control?"
       },
       {
         "id": "6748375",
@@ -461,10 +498,11 @@
         "url": "https://www.goodreads.com/review/show/5906638771",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1439777067l/6748375._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.18",
+        "averageRating": "4.20",
         "addedAt": "2023-10-13",
         "published": "2010",
-        "pages": 294
+        "pages": 294,
+        "blurb": "As the coldest winter on record blows into Sugarcreek, will three hearts have the courage to discover the life that God wants for them?"
       },
       {
         "id": "33597976",
@@ -473,10 +511,11 @@
         "url": "https://www.goodreads.com/review/show/5896890615",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1482781736l/33597976._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.10",
+        "averageRating": "4.02",
         "addedAt": "2023-10-09",
         "published": "2012",
-        "pages": 423
+        "pages": 423,
+        "blurb": "Alaska, 1920: a brutal place to homestead, and especially tough for recent arrivals Jack and Mabel."
       },
       {
         "id": "119322",
@@ -485,10 +524,11 @@
         "url": "https://www.goodreads.com/review/show/5896886988",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1505766203l/119322._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.02",
+        "averageRating": "4.04",
         "addedAt": "2023-10-09",
         "published": "1995",
-        "pages": 399
+        "pages": 399,
+        "blurb": "Lyra is rushing to the cold, far North, where witch clans and armored bears rule."
       },
       {
         "id": "100915",
@@ -500,7 +540,8 @@
         "averageRating": "4.24",
         "addedAt": "2023-10-09",
         "published": "1950",
-        "pages": 206
+        "pages": 206,
+        "blurb": "Narnia… the land beyond the wardrobe door, a secret place frozen in eternal winter, a magical country waiting to be set free."
       },
       {
         "id": "25489134",
@@ -509,10 +550,11 @@
         "url": "https://www.goodreads.com/review/show/5896866101",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1611440212l/25489134._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.06",
+        "averageRating": "4.07",
         "addedAt": "2023-10-09",
         "published": "2017",
-        "pages": 319
+        "pages": 322,
+        "blurb": "At the edge of the Russian wilderness, winter lasts most of the year and the snowdrifts grow taller than houses."
       },
       {
         "id": "40969531",
@@ -521,10 +563,11 @@
         "url": "https://www.goodreads.com/review/show/5896862698",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1532807526l/40969531._SX98_.jpg",
         "rating": 0,
-        "averageRating": "3.89",
+        "averageRating": "4.01",
         "addedAt": "2023-10-09",
         "published": "2013",
-        "pages": 446
+        "pages": 446,
+        "blurb": "Long ago, following a cataclysm called “The Rupture,” the world was shattered into many floating celestial islands."
       },
       {
         "id": "122765395",
@@ -533,10 +576,11 @@
         "url": "https://www.goodreads.com/review/show/5895603692",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1692288251l/122765395._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.25",
+        "averageRating": "4.31",
         "addedAt": "2023-10-08",
         "published": "2023",
-        "pages": 688
+        "pages": 688,
+        "blurb": "From the author of Steve Jobs and other bestselling biographies, this is the astonishingly intimate story of the most fascinating and controversial innovator of our era—a rule-breaking visionary who helped to lead…"
       },
       {
         "id": "54112943",
@@ -548,7 +592,8 @@
         "averageRating": "",
         "addedAt": "2023-10-08",
         "published": "",
-        "pages": null
+        "pages": null,
+        "blurb": ""
       },
       {
         "id": "52990973",
@@ -557,10 +602,11 @@
         "url": "https://www.goodreads.com/review/show/5895086018",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586227860l/52990973._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.32",
+        "averageRating": "4.35",
         "addedAt": "2023-10-08",
-        "published": "",
-        "pages": 213
+        "published": "2020",
+        "pages": 213,
+        "blurb": "The goal is to address the guilt that comes from a feeling of listlessness, the vague feeling of guilt that one might get when they play video games all day, or when they turn desperately towards drugs or parties, in…"
       },
       {
         "id": "34671430",
@@ -572,7 +618,8 @@
         "averageRating": "4.27",
         "addedAt": "2023-10-08",
         "published": "2016",
-        "pages": 480
+        "pages": 480,
+        "blurb": "Do you know how this world ends?"
       },
       {
         "id": "32595771",
@@ -584,7 +631,8 @@
         "averageRating": "3.94",
         "addedAt": "2023-10-08",
         "published": "",
-        "pages": null
+        "pages": null,
+        "blurb": "Chapters 1-78 Zuo Mo is a zombie faced low level cultivator in a minor sect of a little world."
       },
       {
         "id": "53972440",
@@ -593,10 +641,11 @@
         "url": "https://www.goodreads.com/review/show/5895065928",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1591954433l/53972440._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.39",
+        "averageRating": "4.33",
         "addedAt": "2023-10-08",
         "published": "2013",
-        "pages": 223
+        "pages": 223,
+        "blurb": "HOW MUCH IS LIFE TRULY WORTH?"
       }
     ],
     "favorites": [
@@ -607,10 +656,11 @@
         "url": "https://www.goodreads.com/review/show/8723892778",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347750612l/710499._SX98_.jpg",
         "rating": 5,
-        "averageRating": "4.08",
+        "averageRating": "4.02",
         "addedAt": "2026-06-28",
         "published": "2002",
-        "pages": 248
+        "pages": 248,
+        "blurb": "Twenty-two-year-old Satou, an unemployed, reclusive conspiracy theorist living in Tokyo, meets a mysterious girl who tries to cure him of his antisocial, or \"hikikomori,\" ways."
       },
       {
         "id": "39892810",
@@ -619,10 +669,11 @@
         "url": "https://www.goodreads.com/review/show/5167341084",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524131925l/39892810._SX98_.jpg",
         "rating": 5,
-        "averageRating": "4.56",
+        "averageRating": "4.55",
         "addedAt": "2023-10-08",
         "published": "",
-        "pages": 1568
+        "pages": 1568,
+        "blurb": "Humans are the spirit of all living beings, Gu are the essence of Heaven and Earth."
       }
     ]
   },
@@ -633,9 +684,10 @@
         "reading": "2026-07-03"
       },
       "details": {
-        "pages": 482,
-        "averageRating": "3.89",
-        "published": "2003"
+        "pages": 264,
+        "averageRating": "4.17",
+        "published": "2003",
+        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
       }
     },
     "8783781228": {
@@ -646,7 +698,8 @@
       "details": {
         "pages": 428,
         "averageRating": "4.27",
-        "published": "1991"
+        "published": "1991",
+        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
       }
     },
     "8724444696": {
@@ -656,8 +709,9 @@
       },
       "details": {
         "pages": 578,
-        "averageRating": "4.47",
-        "published": "1928"
+        "averageRating": "4.36",
+        "published": "1928",
+        "blurb": "Within the pages of Manly Palmer Hall's celebrated 20th century tome, readers delight in discussions about ancient symbolism, rituals, and mythology."
       }
     },
     "8723903501": {
@@ -667,8 +721,9 @@
       },
       "details": {
         "pages": 463,
-        "averageRating": "4.07",
-        "published": ""
+        "averageRating": "4.05",
+        "published": "2024",
+        "blurb": "“This is the most comprehensive textbook to date on building LLM applications - all essential topics in an AI Engineer's toolkit.\" - Jerry Liu, Co-founder and CEO of LlamaIndex TL;DR (UPDATED ON OCTOBER 2024) With…"
       }
     },
     "6911371145": {
@@ -679,7 +734,8 @@
       "details": {
         "pages": null,
         "averageRating": "4.76",
-        "published": "2018"
+        "published": "2018",
+        "blurb": "​[오직 나만이, 이 세계의 결말을 알고 있다.] '멸망한 세계에서 살아남는 세 가지 방법'이 현실이 되어버렸다."
       }
     },
     "8723892778": {
@@ -690,8 +746,9 @@
       },
       "details": {
         "pages": 248,
-        "averageRating": "4.08",
-        "published": "2002"
+        "averageRating": "4.02",
+        "published": "2002",
+        "blurb": "Twenty-two-year-old Satou, an unemployed, reclusive conspiracy theorist living in Tokyo, meets a mysterious girl who tries to cure him of his antisocial, or \"hikikomori,\" ways."
       }
     },
     "7145864215": {
@@ -701,8 +758,9 @@
       },
       "details": {
         "pages": 708,
-        "averageRating": "4.45",
-        "published": "2022"
+        "averageRating": "4.43",
+        "published": "2022",
+        "blurb": "Ilea likes punching things."
       }
     },
     "6911297211": {
@@ -712,8 +770,9 @@
       },
       "details": {
         "pages": 259,
-        "averageRating": "3.83",
-        "published": "2008"
+        "averageRating": "3.80",
+        "published": "2008",
+        "blurb": "Pada suatu hari di musim gugur, seorang anak laki-laki yang hampir tak bernapas, Yuu Atou, dirawat di L7."
       }
     },
     "7719879690": {
@@ -724,7 +783,8 @@
       "details": {
         "pages": 322,
         "averageRating": "3.83",
-        "published": "2016"
+        "published": "2016",
+        "blurb": "何から何までまともではなくて、 しかし、紛れもなくそれは恋だった。 「ねえ、高坂さんは、こんな風に考えたことはない?"
       }
     },
     "5167341084": {
@@ -735,8 +795,9 @@
       },
       "details": {
         "pages": 1568,
-        "averageRating": "4.56",
-        "published": ""
+        "averageRating": "4.55",
+        "published": "",
+        "blurb": "Humans are the spirit of all living beings, Gu are the essence of Heaven and Earth."
       }
     },
     "5840794129": {
@@ -747,7 +808,8 @@
       "details": {
         "pages": 214,
         "averageRating": "3.92",
-        "published": "1995"
+        "published": "1995",
+        "blurb": "Que celui qui s'aventure en compagnie de cet étrange Passager sache qu'il n'en sortira pas indemne."
       }
     },
     "5106884010": {
@@ -758,7 +820,8 @@
       "details": {
         "pages": 480,
         "averageRating": "3.86",
-        "published": "2002"
+        "published": "2002",
+        "blurb": "En 1968, Donald Wolfe arrive seul à New York pour se lancer dans une brillante carrière d'avocat."
       }
     },
     "5106882315": {
@@ -769,7 +832,8 @@
       "details": {
         "pages": 498,
         "averageRating": "3.93",
-        "published": "1997"
+        "published": "1997",
+        "blurb": "La vie de Ben Bradford n'est qu'une vaste comédie : en apparence c'est un père et un mari comblé, en réalité il souffre de la froideur de son épouse."
       }
     },
     "5106903211": {
@@ -780,7 +844,8 @@
       "details": {
         "pages": 391,
         "averageRating": "4.08",
-        "published": "2008"
+        "published": "2008",
+        "blurb": "Alternate Cover Edition for ISBN: 9781423108368 After disappearing for three years, Artemis Fowl has returned to a life different from the one he left."
       }
     },
     "5106903606": {
@@ -791,7 +856,8 @@
       "details": {
         "pages": 357,
         "averageRating": "3.97",
-        "published": "2010"
+        "published": "2010",
+        "blurb": "ARTEMIS FOWL'S CRIMINAL WAYS HAVE FINALLY GOT THE BETTER OF HIM ."
       }
     },
     "5106904166": {
@@ -802,7 +868,8 @@
       "details": {
         "pages": 328,
         "averageRating": "4.16",
-        "published": "2012"
+        "published": "2012",
+        "blurb": "It's Armageddon Time for Artemis Fowl Opal Koboi, power-crazed pixie, is plotting to exterminate mankind and become fairy queen."
       }
     },
     "5908298879": {
@@ -813,7 +880,8 @@
       "details": {
         "pages": 456,
         "averageRating": "4.19",
-        "published": "2007"
+        "published": "2007",
+        "blurb": "At the end of the school year, Kendra and her brother, Seth, find themselves racing back to Fablehaven, a refuge for mythical and magical creatures."
       }
     },
     "5908297611": {
@@ -824,7 +892,8 @@
       "details": {
         "pages": 351,
         "averageRating": "4.14",
-        "published": "2006"
+        "published": "2006",
+        "blurb": "Return to Brandon Mull’s magical world of Fablehaven, now brimming with stunning illustrations by award-winning artist Brandon Dorman."
       }
     },
     "5908299354": {
@@ -835,7 +904,8 @@
       "details": {
         "pages": 477,
         "averageRating": "4.31",
-        "published": "2008"
+        "published": "2008",
+        "blurb": "Strange things are afoot at Fablehaven."
       }
     },
     "5908299647": {
@@ -846,7 +916,8 @@
       "details": {
         "pages": 535,
         "averageRating": "4.39",
-        "published": "2009"
+        "published": "2009",
+        "blurb": "Brace yourself for a shocking secret."
       }
     },
     "5908299902": {
@@ -857,7 +928,8 @@
       "details": {
         "pages": 593,
         "averageRating": "4.46",
-        "published": "2010"
+        "published": "2010",
+        "blurb": "After many centuries of plotting, the Sphinx -- leader of the Society of the Evening Star -- is after the five artifacts needed to open the great demon prison, Zzyxx."
       }
     },
     "5908301703": {
@@ -868,7 +940,8 @@
       "details": {
         "pages": 1456,
         "averageRating": "4.49",
-        "published": "2013"
+        "published": "2013",
+        "blurb": "An eBook boxed set of the complete New York Times bestselling Beyonders fantasy trilogy.After falling into a new world called Lyrian, Jason must figure out the clues that piece together an ancient word that could…"
       }
     },
     "5106901181": {
@@ -879,7 +952,8 @@
       "details": {
         "pages": 278,
         "averageRating": "3.96",
-        "published": "2002"
+        "published": "2002",
+        "blurb": "Artemis Fowl wants to find his father, held hostage in Russia; Holly Short wants to find who’s supplying the goblins with human technology; Foaly wants to find out who’s disabled all the LEP Technology and pointed…"
       }
     },
     "5106901979": {
@@ -890,7 +964,8 @@
       "details": {
         "pages": 329,
         "averageRating": "4.05",
-        "published": "2003"
+        "published": "2003",
+        "blurb": "Thirteen-year-old criminal mastermind Artemis Fowl has constructed a supercomputer from stolen fairy technology."
       }
     },
     "5106900569": {
@@ -901,7 +976,8 @@
       "details": {
         "pages": 396,
         "averageRating": "3.86",
-        "published": "2001"
+        "published": "2001",
+        "blurb": "Twelve-year-old Artemis Fowl is a millionaire, a genius, and above all, a criminal mastermind."
       }
     },
     "5106902388": {
@@ -1037,8 +1113,9 @@
       },
       "details": {
         "pages": 386,
-        "averageRating": "4.10",
-        "published": "2016"
+        "averageRating": "4.06",
+        "published": "2016",
+        "blurb": "Sometimes it is the one who loves you who hurts you the most."
       }
     },
     "5895135586": {
@@ -1049,7 +1126,8 @@
       "details": {
         "pages": 450,
         "averageRating": "4.07",
-        "published": ""
+        "published": "",
+        "blurb": "chapters 1-100"
       }
     },
     "8407044238": {
@@ -1058,9 +1136,10 @@
         "dropped": "2026-06-28"
       },
       "details": {
-        "pages": 239,
-        "averageRating": "5.00",
-        "published": ""
+        "pages": null,
+        "averageRating": "",
+        "published": "",
+        "blurb": ""
       }
     },
     "8245553754": {
@@ -1070,8 +1149,9 @@
       },
       "details": {
         "pages": 286,
-        "averageRating": "4.24",
-        "published": "1970"
+        "averageRating": "4.22",
+        "published": "1970",
+        "blurb": "The Latin term puer aeternus means eternal youth."
       }
     },
     "8770996157": {
@@ -1082,7 +1162,8 @@
       "details": {
         "pages": 144,
         "averageRating": "3.84",
-        "published": "1513"
+        "published": "1513",
+        "blurb": "Machiavelli needs to be looked at as he really was."
       }
     },
     "6420468790": {
@@ -1092,8 +1173,9 @@
       },
       "details": {
         "pages": 384,
-        "averageRating": "4.39",
-        "published": "2023"
+        "averageRating": "4.36",
+        "published": "2023",
+        "blurb": "A manifesto to change how you eat and how you think about the human body."
       }
     },
     "6420467612": {
@@ -1103,8 +1185,9 @@
       },
       "details": {
         "pages": 336,
-        "averageRating": "4.42",
-        "published": "1914"
+        "averageRating": "4.45",
+        "published": "1914",
+        "blurb": "Robert Tressell's groundbreaking socialist novel The Ragged Trousered Philanthropists tells the story of a group of working men in the fictional town of Mugsborough, and socialist journeyman-prophet Frank Owen who…"
       }
     },
     "6293342128": {
@@ -1113,9 +1196,10 @@
         "planToRead": "2024-02-25"
       },
       "details": {
-        "pages": 292,
+        "pages": 278,
         "averageRating": "4.36",
-        "published": "1965"
+        "published": "1965",
+        "blurb": "William Stoner is born at the end of the nineteenth century into a dirt-poor Missouri farming family."
       }
     },
     "6293322175": {
@@ -1126,7 +1210,8 @@
       "details": {
         "pages": 288,
         "averageRating": "4.21",
-        "published": "1936"
+        "published": "1936",
+        "blurb": "You can go after the job you want...and get it!"
       }
     },
     "6293320720": {
@@ -1137,7 +1222,8 @@
       "details": {
         "pages": 368,
         "averageRating": "3.87",
-        "published": "1955"
+        "published": "1955",
+        "blurb": "Librarian's note: Alternate cover edition of ISBN 9780141182537."
       }
     },
     "6293294750": {
@@ -1147,8 +1233,9 @@
       },
       "details": {
         "pages": 296,
-        "averageRating": "3.99",
-        "published": "1987"
+        "averageRating": "3.98",
+        "published": "1987",
+        "blurb": "Toru, a quiet and preternaturally serious young college student in Tokyo, is devoted to Naoko, a beautiful and introspective young woman, but their mutual passion is marked by the tragic death of their best friend…"
       }
     },
     "5943524986": {
@@ -1159,7 +1246,8 @@
       "details": {
         "pages": 96,
         "averageRating": "4.19",
-        "published": "2019"
+        "published": "2019",
+        "blurb": "A deeply comforting and enlightening book on how Stoicism can inspire us to lead more thoughtful lives What aspects of your life do you really control?"
       }
     },
     "5906638771": {
@@ -1169,8 +1257,9 @@
       },
       "details": {
         "pages": 294,
-        "averageRating": "4.18",
-        "published": "2010"
+        "averageRating": "4.20",
+        "published": "2010",
+        "blurb": "As the coldest winter on record blows into Sugarcreek, will three hearts have the courage to discover the life that God wants for them?"
       }
     },
     "5896890615": {
@@ -1180,8 +1269,9 @@
       },
       "details": {
         "pages": 423,
-        "averageRating": "4.10",
-        "published": "2012"
+        "averageRating": "4.02",
+        "published": "2012",
+        "blurb": "Alaska, 1920: a brutal place to homestead, and especially tough for recent arrivals Jack and Mabel."
       }
     },
     "5896886988": {
@@ -1191,8 +1281,9 @@
       },
       "details": {
         "pages": 399,
-        "averageRating": "4.02",
-        "published": "1995"
+        "averageRating": "4.04",
+        "published": "1995",
+        "blurb": "Lyra is rushing to the cold, far North, where witch clans and armored bears rule."
       }
     },
     "5896883592": {
@@ -1203,7 +1294,8 @@
       "details": {
         "pages": 206,
         "averageRating": "4.24",
-        "published": "1950"
+        "published": "1950",
+        "blurb": "Narnia… the land beyond the wardrobe door, a secret place frozen in eternal winter, a magical country waiting to be set free."
       }
     },
     "5896866101": {
@@ -1212,9 +1304,10 @@
         "planToRead": "2023-10-09"
       },
       "details": {
-        "pages": 319,
-        "averageRating": "4.06",
-        "published": "2017"
+        "pages": 322,
+        "averageRating": "4.07",
+        "published": "2017",
+        "blurb": "At the edge of the Russian wilderness, winter lasts most of the year and the snowdrifts grow taller than houses."
       }
     },
     "5896862698": {
@@ -1224,8 +1317,9 @@
       },
       "details": {
         "pages": 446,
-        "averageRating": "3.89",
-        "published": "2013"
+        "averageRating": "4.01",
+        "published": "2013",
+        "blurb": "Long ago, following a cataclysm called “The Rupture,” the world was shattered into many floating celestial islands."
       }
     },
     "5895603692": {
@@ -1235,8 +1329,9 @@
       },
       "details": {
         "pages": 688,
-        "averageRating": "4.25",
-        "published": "2023"
+        "averageRating": "4.31",
+        "published": "2023",
+        "blurb": "From the author of Steve Jobs and other bestselling biographies, this is the astonishingly intimate story of the most fascinating and controversial innovator of our era—a rule-breaking visionary who helped to lead…"
       }
     },
     "5895090935": {
@@ -1247,7 +1342,8 @@
       "details": {
         "pages": null,
         "averageRating": "",
-        "published": ""
+        "published": "",
+        "blurb": ""
       }
     },
     "5895086018": {
@@ -1257,8 +1353,9 @@
       },
       "details": {
         "pages": 213,
-        "averageRating": "4.32",
-        "published": ""
+        "averageRating": "4.35",
+        "published": "2020",
+        "blurb": "The goal is to address the guilt that comes from a feeling of listlessness, the vague feeling of guilt that one might get when they play video games all day, or when they turn desperately towards drugs or parties, in…"
       }
     },
     "5895083845": {
@@ -1269,7 +1366,8 @@
       "details": {
         "pages": 480,
         "averageRating": "4.27",
-        "published": "2016"
+        "published": "2016",
+        "blurb": "Do you know how this world ends?"
       }
     },
     "5895079145": {
@@ -1280,7 +1378,8 @@
       "details": {
         "pages": null,
         "averageRating": "3.94",
-        "published": ""
+        "published": "",
+        "blurb": "Chapters 1-78 Zuo Mo is a zombie faced low level cultivator in a minor sect of a little world."
       }
     },
     "5895065928": {
@@ -1290,8 +1389,9 @@
       },
       "details": {
         "pages": 223,
-        "averageRating": "4.39",
-        "published": "2013"
+        "averageRating": "4.33",
+        "published": "2013",
+        "blurb": "HOW MUCH IS LIFE TRULY WORTH?"
       }
     },
     "5895059652": {
