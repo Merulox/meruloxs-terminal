@@ -18,6 +18,10 @@ const PROFILE_URL = `https://www.goodreads.com/user/show/${USER_SLUG}`;
 const USER_AGENT = "merulox-reading-sync/2.0 (+https://merulox.com/reading/)";
 const LIMIT = Number(arg("--limit", "20"));
 const MAX_DETAIL_FETCHES = Number(arg("--max-details", "40"));
+// A shelf that had books and now comes back empty is far likelier to be a changed or
+// degraded widget than a real emptying; writing it would drop the stored dates and
+// details for good. --allow-empty accepts it on purpose.
+const ALLOW_EMPTY = process.argv.includes("--allow-empty");
 const outPath = arg("--out", "src/data/goodreads.json");
 const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
 
@@ -151,6 +155,12 @@ for (const [key, group] of Object.entries(groups)) {
       failures.push(error.message);
     }
     await sleep(1500);
+  }
+}
+
+for (const key of Object.keys(groups)) {
+  if (!ALLOW_EMPTY && found[key].length === 0 && (previous?.shelves?.[key]?.length ?? 0) > 0) {
+    failures.push(`${key}: widget returned no books but ${previous.shelves[key].length} were shelved before (use --allow-empty if intended)`);
   }
 }
 
