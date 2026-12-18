@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "entries": [
+    {
+      "date": "2026-12-17",
+      "kind": "ship",
+      "text": "Reworked the Reading tab on this site. Every book now has a short description and a link to its Goodreads page, the roadmap section starts collapsed, and the header colours are quieter. Currently-reading entries can now show page progress pulled from Goodreads status updates, and the www address redirects to the main domain. Away from the site, I recorded decisions for a Commander rebuild, which stays separate from Merulox OS and keeps Mail, and moved Boréal's insights registry into Commander's shared plays registry."
+    },
     {
       "date": "2026-12-16",
       "kind": "ship",
