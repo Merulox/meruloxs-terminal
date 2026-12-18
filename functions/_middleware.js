@@ -1,6 +1,8 @@
 import { applyPublicMusic } from "../src/lib/music-switch.js";
 
 const DEV_HOST = "dev.merulox.com";
+const WWW_HOST = "www.merulox.com";
+const APEX_HOST = "merulox.com";
 const SITE_SWITCH_KEY = "site_enabled";
 
 const OFFLINE_HTML = `<!doctype html>
@@ -46,7 +48,12 @@ function safeEqual(left, right) {
 
 export async function onRequest(context) {
 	const { request, env } = context;
-	if (new URL(request.url).hostname !== DEV_HOST) {
+	const url = new URL(request.url);
+	if (url.hostname === WWW_HOST) {
+		url.hostname = APEX_HOST;
+		return Response.redirect(url.toString(), 301);
+	}
+	if (url.hostname !== DEV_HOST) {
 		if (!(await publicSiteEnabled(env))) return offlineResponse(request);
 		return applyPublicMusic(request, env, (req) => context.next(req));
 	}

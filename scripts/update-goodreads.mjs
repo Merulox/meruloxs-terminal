@@ -11,6 +11,7 @@
 // of the last real change and an unchanged run leaves nothing to commit or deploy.
 import fs from "node:fs";
 import path from "node:path";
+import { fetchProgress } from "./lib/goodreads-progress.mjs";
 
 const USER_ID = "158374147";
 const USER_SLUG = "158374147-merulox";
@@ -204,6 +205,20 @@ if (failures.length) {
   process.exit(1);
 }
 
+// Reading progress comes from public status updates. It is best-effort: a failed
+// fetch keeps each book's last known progress instead of failing the shelf sync.
+let progressById = null;
+try {
+  progressById = await fetchProgress(USER_SLUG);
+} catch (error) {
+  console.error(`progress: ${error.message} (keeping previous)`);
+}
+for (const book of shelves.reading) {
+  const entry = seen[book.reviewId];
+  const progress = progressById ? progressById.get(book.bookId) : prevSeen[book.reviewId]?.progress;
+  if (progress) entry.progress = progress;
+}
+
 let detailFetches = 0;
 for (const books of Object.values(shelves)) {
   for (const book of books) {
@@ -237,6 +252,7 @@ for (const [key, books] of Object.entries(shelves)) {
       published: details.published ?? "",
       pages: details.pages ?? null,
       blurb: details.blurb ?? "",
+      ...(key === "reading" && entry.progress ? { progress: entry.progress } : {}),
     };
   });
 }

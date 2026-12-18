@@ -23,7 +23,10 @@ type GoodreadsBook = {
 	pages?: number | null;
 	blurb?: string;
 	shelves?: string[];
+	progress?: ReadingProgress;
 };
+
+type ReadingProgress = { page: number | null; of: number | null; percent: number; at: string };
 
 const data = paths as Path[];
 const bookDescriptions = descriptions as Record<string, string>;
@@ -166,6 +169,10 @@ function bookMeta(book: GoodreadsBook, shelfKey: string): string {
 
 function ratingLabel(rating?: number): string {
 	return rating && rating > 0 ? "★".repeat(rating) : "";
+}
+
+function progressLabel(progress: ReadingProgress): string {
+	return progress.page != null ? `p. ${progress.page} / ${progress.of} · ${progress.percent}%` : `${progress.percent}%`;
 }
 ---
 
@@ -568,6 +575,29 @@ function ratingLabel(rating?: number): string {
 		content: "·";
 		margin-right: 6px;
 	}
+	.live-book-progress {
+		align-items: center;
+		display: flex;
+		gap: 8px;
+		margin-top: 6px;
+	}
+	.live-book-progress-track {
+		background: rgba(110, 100, 120, 0.35);
+		flex: 0 1 140px;
+		height: 3px;
+		overflow: hidden;
+	}
+	.live-book-progress-fill {
+		background: var(--accent);
+		display: block;
+		height: 100%;
+	}
+	.live-book-progress-label {
+		color: var(--muted);
+		font-family: "SFMono-Regular", Consolas, monospace;
+		font-size: 10px;
+		white-space: nowrap;
+	}
 	.live-shelf-empty {
 		color: var(--muted);
 		font-size: 12px;
@@ -697,6 +727,14 @@ function ratingLabel(rating?: number): string {
 													{book.pages && <span class="live-book-pages">{book.pages}p</span>}
 													{book.averageRating && <span class="live-book-average">avg {book.averageRating}</span>}
 												</div>
+												{stack.key === "reading" && book.progress && (
+													<div class="live-book-progress" title={book.progress.at ? `as of ${formatDate(book.progress.at)}` : undefined}>
+														<span class="live-book-progress-track" aria-hidden="true">
+															<span class="live-book-progress-fill" style={`width: ${book.progress.percent}%`}></span>
+														</span>
+														<span class="live-book-progress-label">{progressLabel(book.progress)}</span>
+													</div>
+												)}
 												{shelfDescription(book) && <p class="book-desc">{shelfDescription(book)}</p>}
 											</div>
 										</li>
