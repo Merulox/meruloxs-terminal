@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "entries": [
+    {
+      "date": "2026-12-18",
+      "kind": "ship",
+      "text": "In cyberops, the vulnerability pipeline now batches its NVD lookups, and a full trial run assessed all 108 known-exploited candidates; the trial docs were updated to match what actually ran. The iptv-marketing tool got its write routes, an operator approval queue, and budget reallocation between caps, plus fixes for several decide-and-verify holes found in review. Smaller work: two tabs that went missing in the commander dashboard redesign are back in the sidebar, and more outreach notes were sorted into playbook entries."
+    },
     {
       "date": "2026-12-17",
       "kind": "ship",
