@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "entries": [
+    {
+      "date": "2026-12-19",
+      "kind": "ship",
+      "text": "In commander, the first phase of a memory layer landed. It scrubs sensitive content before anything is chunked or stored, pulls from notes and institutional sources, and shows what it recalled during each turn. Separately, genesis-browser got its first slice: a headless browser that can only reach allowlisted sites, extended to redirects and websockets, with an audit log and an approval gate. The marketing console now runs tasks only through authorized accounts, records more consistent ledger state, and refuses dispatches it can't actually execute, while store-intel started finding Meta ad pages and tracking how long their ads run."
+    },
     {
       "date": "2026-12-18",
       "kind": "ship",
