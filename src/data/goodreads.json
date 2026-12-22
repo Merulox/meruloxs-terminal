@@ -1,34 +1,21 @@
 {
-  "generatedAt": "2026-12-17T17:59:26.609Z",
+  "generatedAt": "2026-12-22T06:39:49.761Z",
   "source": "goodreads",
   "profileUrl": "https://www.goodreads.com/user/show/158374147-merulox",
   "shelves": {
     "reading": [
       {
-        "id": "61619",
-        "title": "Hacking: The Art of Exploitation w/CD",
-        "author": "Jon Erickson",
-        "url": "https://www.goodreads.com/review/show/8737101829",
-        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386745526l/61619._SX98_.jpg",
+        "id": "1303",
+        "title": "The 48 Laws of Power",
+        "author": "Robert Greene",
+        "url": "https://www.goodreads.com/review/show/9200305681",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1694722764l/1303._SX98_.jpg",
         "rating": 0,
-        "averageRating": "4.17",
-        "updatedAt": "2026-07-03",
-        "published": "2003",
-        "pages": 264,
-        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
-      },
-      {
-        "id": "219949",
-        "title": "Motivational Interviewing: Preparing People for Change",
-        "author": "William R. Miller",
-        "url": "https://www.goodreads.com/review/show/8783781228",
-        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386925411l/219949._SX98_.jpg",
-        "rating": 0,
-        "averageRating": "4.27",
-        "updatedAt": "",
-        "published": "1991",
-        "pages": 428,
-        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
+        "averageRating": "",
+        "updatedAt": "2026-12-22",
+        "published": "",
+        "pages": null,
+        "blurb": ""
       },
       {
         "id": "18886405",
@@ -333,6 +320,32 @@
       }
     ],
     "dropped": [
+      {
+        "id": "219949",
+        "title": "Motivational Interviewing: Preparing People for Change",
+        "author": "William R. Miller",
+        "url": "https://www.goodreads.com/review/show/8783781228",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386925411l/219949._SX98_.jpg",
+        "rating": 0,
+        "averageRating": "4.27",
+        "updatedAt": "2026-12-22",
+        "published": "1991",
+        "pages": 428,
+        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
+      },
+      {
+        "id": "61619",
+        "title": "Hacking: The Art of Exploitation w/CD",
+        "author": "Jon Erickson",
+        "url": "https://www.goodreads.com/review/show/8737101829",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386745526l/61619._SX98_.jpg",
+        "rating": 0,
+        "averageRating": "4.17",
+        "updatedAt": "2026-12-22",
+        "published": "2003",
+        "pages": 264,
+        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
+      },
       {
         "id": "242413603",
         "title": "The Forbidden Laws of Reality",
@@ -678,28 +691,10 @@
     ]
   },
   "seen": {
-    "8737101829": {
-      "bookId": "61619",
+    "9200305681": {
+      "bookId": "1303",
       "groups": {
-        "reading": "2026-07-03"
-      },
-      "details": {
-        "pages": 264,
-        "averageRating": "4.17",
-        "published": "2003",
-        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
-      }
-    },
-    "8783781228": {
-      "bookId": "219949",
-      "groups": {
-        "reading": ""
-      },
-      "details": {
-        "pages": 428,
-        "averageRating": "4.27",
-        "published": "1991",
-        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
+        "reading": "2026-12-22"
       }
     },
     "8724444696": {
@@ -1128,6 +1123,30 @@
         "averageRating": "4.07",
         "published": "",
         "blurb": "chapters 1-100"
+      }
+    },
+    "8783781228": {
+      "bookId": "219949",
+      "groups": {
+        "dropped": "2026-12-22"
+      },
+      "details": {
+        "pages": 428,
+        "averageRating": "4.27",
+        "published": "1991",
+        "blurb": "This bestselling work has introduced hundreds of thousands of professionals and students to motivational interviewing (MI), a proven approach to helping people overcome ambivalence that gets in the way of change."
+      }
+    },
+    "8737101829": {
+      "bookId": "61619",
+      "groups": {
+        "dropped": "2026-12-22"
+      },
+      "details": {
+        "pages": 264,
+        "averageRating": "4.17",
+        "published": "2003",
+        "blurb": "Emphasizing a true understanding of the techniques as opposed to just breaking the rules, the author helps readers determine which areas are prone to attack and why."
       }
     },
     "8407044238": {
