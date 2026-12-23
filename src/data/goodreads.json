@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T06:39:49.761Z",
+  "generatedAt": "2026-12-23T00:38:06.960Z",
   "source": "goodreads",
   "profileUrl": "https://www.goodreads.com/user/show/158374147-merulox",
   "shelves": {
@@ -11,11 +11,11 @@
         "url": "https://www.goodreads.com/review/show/9200305681",
         "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1694722764l/1303._SX98_.jpg",
         "rating": 0,
-        "averageRating": "",
+        "averageRating": "4.07",
         "updatedAt": "2026-12-22",
-        "published": "",
-        "pages": null,
-        "blurb": ""
+        "published": "1999",
+        "pages": 452,
+        "blurb": "Amoral, cunning, ruthless, and instructive, this multi-million-copy New York Times bestseller is the definitive manual for anyone interested in gaining, observing, or defending against ultimate control – from the…"
       },
       {
         "id": "18886405",
@@ -695,6 +695,12 @@
       "bookId": "1303",
       "groups": {
         "reading": "2026-12-22"
+      },
+      "details": {
+        "pages": 452,
+        "averageRating": "4.07",
+        "published": "1999",
+        "blurb": "Amoral, cunning, ruthless, and instructive, this multi-million-copy New York Times bestseller is the definitive manual for anyone interested in gaining, observing, or defending against ultimate control – from the…"
       }
     },
     "8724444696": {
