@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "entries": [
+    {
+      "date": "2026-12-23",
+      "kind": "ship",
+      "text": "Small fix to Commander: the tab list now scrolls on desktop. Before, only the phone layout could scroll, so on a shorter window the bottom tabs and the footer were cut off. Now the logo and footer stay put and the tabs scroll between them. The first attempt shipped nothing because a cleanup step ran alongside the tests and deleted the working copy before the commit, so I redid it one step at a time."
+    },
     {
       "date": "2026-12-22",
       "kind": "ship",
