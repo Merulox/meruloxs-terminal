@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "entries": [
+    {
+      "date": "2026-12-24",
+      "kind": "ship",
+      "text": "Built the first piece of the Ad Studio engine: a schema, a repeatable seed import, a media store and a read API, along with a small pixel receiver for Paneroo. In store-intel, I added buyer-voice collection with a revised pain taxonomy and froze holdout sets with blind labels before scoring. A local-model funnel classifier lost to the existing rules on the new holdout, so it stays switched off, and Reddit collection is paused until there is written approval. Also fixed typing lag in the Genesis OS bridge, which came from heavy background redraws and not from the input code."
+    },
     {
       "date": "2026-12-23",
       "kind": "ship",
