@@ -1,0 +1,49 @@
+---
+import Policy from "../../layouts/Policy.astro";
+---
+
+<Policy
+	title="/signaler | MERULOX"
+	description="Signaler is a private publishing tool that uploads videos to YouTube channels its operator runs."
+	heading="Signaler"
+	label="About Signaler"
+>
+	<article class="work-item">
+		<header class="item-header">
+			<h2>What it is</h2>
+			<span class="date">private</span>
+		</header>
+		<p>
+			Signaler is a publishing tool built and run by Merulox. It prepares short videos and posts,
+			publishes them to social accounts, and records what happened to each one. It is not a
+			public product: it is used by its operator and by people the operator invites.
+		</p>
+	</article>
+
+	<article class="work-item">
+		<header class="item-header">
+			<h2>What it does with a Google account</h2>
+		</header>
+		<p>
+			When a YouTube channel is connected, its owner signs in with Google and approves two
+			permissions. Signaler then:
+		</p>
+		<ul>
+			<li>uploads videos to that channel, with the title, description and settings chosen in Signaler;</li>
+			<li>reads the channel's name and handle, to confirm the right channel was connected;</li>
+			<li>reads the status of the videos on that channel.</li>
+		</ul>
+		<p>It does not read email, contacts, files or anything else in the Google account.</p>
+	</article>
+
+	<article class="work-item">
+		<header class="item-header">
+			<h2>Policies</h2>
+		</header>
+		<ul>
+			<li><a href="/signaler/privacy/">Privacy policy</a>: what Signaler receives from Google, how it is used, and how to revoke or delete it.</li>
+			<li><a href="/signaler/terms/">Terms of service</a>: the conditions for connecting a channel.</li>
+		</ul>
+		<p>Contact: <a href="mailto:web@merulox.com">web@merulox.com</a>.</p>
+	</article>
+</Policy>

@@ -1,129 +1,53 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Policy from "../layouts/Policy.astro";
 ---
 
-<style>
-	.policy p,
-	.policy li {
-		max-width: 70ch;
-	}
-	.policy ul {
-		margin: 8px 0 0;
-		padding-left: 18px;
-	}
-	.policy li {
-		margin-bottom: 4px;
-	}
-</style>
+<Policy
+	title="/privacy | MERULOX"
+	description="Privacy policy for visits to merulox.com."
+	heading="Privacy"
+	label="Privacy policy"
+>
+	<article class="work-item">
+		<header class="item-header">
+			<h2>Who this covers</h2>
+			<span class="date">effective 2026-12-25</span>
+		</header>
+		<p>
+			This policy is published by Merulox, the operator of merulox.com, and covers visits to
+			this website. Signaler, the publishing tool that connects to Google and YouTube, has its
+			own <a href="/signaler/privacy/">privacy policy</a>. Questions and requests go to
+			<a href="mailto:web@merulox.com">web@merulox.com</a>.
+		</p>
+	</article>
 
-<Layout title="/privacy | MERULOX" description="Privacy policy for merulox.com and for Signaler, the publishing tool that connects to Google and YouTube.">
-	<h1>Privacy</h1>
+	<article class="work-item">
+		<header class="item-header">
+			<h2>This website</h2>
+		</header>
+		<p>merulox.com does not use cookies and has no advertising. To count visits and tell people from bots, it records:</p>
+		<ul>
+			<li>The page viewed, the time, the referring page, and the IP address with the approximate location derived from it.</li>
+			<li>Technical characteristics of the browser and device, with a random identifier that lasts for the browser tab's session.</li>
+			<li>Clicks on links that leave the site.</li>
+		</ul>
+		<p>
+			These records are stored with Cloudflare, which hosts the site, and are read only by the
+			operator. They are not sold or shared. There is no fixed deletion schedule yet; write to
+			the address above to ask what is held about you or to have it removed.
+		</p>
+		<p>
+			The site's own counter sends nothing if your browser sends a Do Not Track or Global
+			Privacy Control signal, or after you open any page with <code>?notrack=1</code> added to
+			its address. Cloudflare, like any web host, still logs the request itself (address, page
+			and time), and those logs can be read by the operator.
+		</p>
+	</article>
 
-	<section class="work-list policy" aria-label="Privacy policy">
-		<article class="work-item">
-			<header class="item-header">
-				<h2>Who this covers</h2>
-				<span class="date">effective 2026-12-25</span>
-			</header>
-			<p>
-				This policy is published by Merulox, the operator of merulox.com. It covers two things:
-				Signaler, a private publishing tool that connects to Google accounts to manage YouTube
-				channels, and this website. Questions and requests go to
-				<a href="mailto:web@merulox.com">web@merulox.com</a>.
-			</p>
-		</article>
-
-		<article class="work-item">
-			<header class="item-header">
-				<h2>Signaler and your Google account</h2>
-			</header>
-			<p>
-				Signaler uploads videos to YouTube channels and checks what happened to them. It is used
-				by its operator and by people the operator invites. It only connects to a Google account
-				after that account's owner signs in with Google and approves the request.
-			</p>
-			<p>Signaler asks Google for two permissions:</p>
-			<ul>
-				<li><strong>Manage your YouTube videos (upload).</strong> Used to upload videos to the channel you connect, with the title, description and settings chosen in Signaler.</li>
-				<li><strong>View your YouTube account (read-only).</strong> Used to confirm which channel was connected, and to read the status of videos on that channel.</li>
-			</ul>
-			<p>What Signaler receives from Google and keeps:</p>
-			<ul>
-				<li>The channel's ID, name and handle, so uploads go to the channel you meant and no other.</li>
-				<li>An authorisation token from Google that lets Signaler act within the two permissions above. Signaler never sees or stores your Google password.</li>
-				<li>For each video it uploads: the video's ID, its privacy setting, and its upload and processing status.</li>
-			</ul>
-			<p>
-				This information is stored on a private server run by the operator. The token is kept in
-				a file only the operator's account can read.
-			</p>
-		</article>
-
-		<article class="work-item">
-			<header class="item-header">
-				<h2>How Google data is used and shared</h2>
-			</header>
-			<ul>
-				<li>It is used only to upload videos to the connected channel and to report on those uploads.</li>
-				<li>It is not sold, not used for advertising, and not given to anyone else. Requests go to Google directly.</li>
-				<li>It is not used to build profiles of people, and no person reads it except to operate or fix Signaler, or where the law requires it.</li>
-			</ul>
-			<p>
-				Signaler's use of information received from Google APIs adheres to the
-				<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-				including the Limited Use requirements.
-			</p>
-			<p>
-				Signaler uses YouTube API Services. By connecting a channel you also agree to the
-				<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google handles
-				your data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
-			</p>
-		</article>
-
-		<article class="work-item">
-			<header class="item-header">
-				<h2>Keeping, removing and revoking</h2>
-			</header>
-			<ul>
-				<li>The token is kept until you revoke access or ask for it to be deleted.</li>
-				<li>To have the stored token, channel details and upload records deleted, write to <a href="mailto:web@merulox.com">web@merulox.com</a>. They are deleted as soon as possible, and within 7 calendar days.</li>
-				<li>You can also revoke Signaler's access at any time on Google's <a href="https://security.google.com/settings/security/permissions">security settings page</a>. Signaler can do nothing on your channel after that, and the data it stored for that channel is deleted within 30 calendar days of the revocation.</li>
-				<li>Deleting what Signaler stores does not change anything stored by YouTube or Google. Videos already uploaded stay on your channel until you remove them there.</li>
-			</ul>
-		</article>
-
-		<article class="work-item">
-			<header class="item-header">
-				<h2>This website</h2>
-			</header>
-			<p>merulox.com does not use cookies and has no advertising. To count visits and tell people from bots, it records:</p>
-			<ul>
-				<li>The page viewed, the time, the referring page, and the IP address with the approximate location derived from it.</li>
-				<li>Technical characteristics of the browser and device, with a random identifier that lasts for the browser tab's session.</li>
-				<li>Clicks on links that leave the site.</li>
-			</ul>
-			<p>
-				These records are stored with Cloudflare, which hosts the site, and are read only by the
-				operator. They are not sold or shared. There is no fixed deletion schedule yet; write to
-				the address above to ask what is held about you or to have it removed.
-			</p>
-			<p>
-				The site's own counter sends nothing if your browser sends a Do Not Track or Global
-				Privacy Control signal, or after you open any page with <code>?notrack=1</code> added to
-				its address. Cloudflare, like any web host, still logs the request itself (address, page
-				and time), and those logs can be read by the operator.
-			</p>
-		</article>
-
-		<article class="work-item">
-			<header class="item-header">
-				<h2>Changes</h2>
-			</header>
-			<p>
-				If this policy changes, the new version is published on this page with a new effective
-				date. If Signaler ever needs different Google permissions, you will be asked to approve
-				them again.
-			</p>
-		</article>
-	</section>
-</Layout>
+	<article class="work-item">
+		<header class="item-header">
+			<h2>Changes</h2>
+		</header>
+		<p>If this policy changes, the new version is published on this page with a new effective date.</p>
+	</article>
+</Policy>

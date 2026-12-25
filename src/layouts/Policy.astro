@@ -1,0 +1,27 @@
+---
+import Layout from "./Layout.astro";
+
+const { title, description, heading, label } = Astro.props;
+---
+
+<style>
+	.policy :global(p),
+	.policy :global(li) {
+		max-width: 70ch;
+	}
+	.policy :global(ul) {
+		margin: 8px 0 0;
+		padding-left: 18px;
+	}
+	.policy :global(li) {
+		margin-bottom: 4px;
+	}
+</style>
+
+<Layout title={title} description={description}>
+	<h1>{heading}</h1>
+
+	<section class="work-list policy" aria-label={label}>
+		<slot />
+	</section>
+</Layout>
