@@ -11,7 +11,7 @@ import Policy from "../../layouts/Policy.astro";
 	<article class="work-item">
 		<header class="item-header">
 			<h2>Who this covers</h2>
-			<span class="date">effective 2026-12-25</span>
+			<span class="date">effective 2026-12-26</span>
 		</header>
 		<p>
 			This policy is published by Merulox, the operator of <a href="/signaler/">Signaler</a>, a
@@ -31,16 +31,22 @@ import Policy from "../../layouts/Policy.astro";
 			by its operator and by people the operator invites. It only connects to a Google account
 			after that account's owner signs in with Google and approves the request.
 		</p>
-		<p>Signaler asks Google for two permissions:</p>
+		<p>Signaler needs two permissions from Google:</p>
 		<ul>
 			<li><strong>Manage your YouTube videos (upload).</strong> Used to upload videos to the channel you connect, with the title, description and settings chosen in Signaler.</li>
-			<li><strong>View your YouTube account (read-only).</strong> Used to confirm which channel was connected, and to read the status of videos on that channel.</li>
+			<li><strong>View your YouTube account (read-only).</strong> Used to confirm which channel was connected, and to read the status, title, description, tags and public counts of videos on that channel.</li>
+		</ul>
+		<p>It also asks for two more, which you can leave unticked on Google's screen:</p>
+		<ul>
+			<li><strong>View YouTube Analytics reports.</strong> Used to read, for videos on the connected channel, how long they were watched, which countries viewers were in, and how viewers found them.</li>
+			<li><strong>See, edit and delete your YouTube videos, ratings, comments and captions.</strong> Google offers no narrower permission for editing a video. Signaler uses it only to change the title, description and tags of videos it uploaded. It does not delete videos, and does not read or change ratings, comments or captions.</li>
 		</ul>
 		<p>What Signaler receives from Google and keeps:</p>
 		<ul>
 			<li>The channel's ID, name and handle, so uploads go to the channel you meant and no other.</li>
-			<li>An authorisation token from Google that lets Signaler act within the two permissions above. Signaler never sees or stores your Google password.</li>
-			<li>For each video it uploads: the video's ID, its privacy setting, and its upload and processing status.</li>
+			<li>An authorisation token from Google that lets Signaler act within the permissions you approved. Signaler never sees or stores your Google password.</li>
+			<li>For each video it uploads: the video's ID, its privacy setting, its upload and processing status, its title, description and tags as YouTube shows them, and its view, like and comment counts over time.</li>
+			<li>If you approved the analytics permission: for those videos, watch time, the average share watched, and views by country and by traffic source.</li>
 		</ul>
 		<p>
 			This information is stored on a private server run by the operator. The token is kept in
