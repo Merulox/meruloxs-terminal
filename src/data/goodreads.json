@@ -1,9 +1,22 @@
 {
-  "generatedAt": "2026-12-23T00:38:06.960Z",
+  "generatedAt": "2026-12-26T12:40:05.780Z",
   "source": "goodreads",
   "profileUrl": "https://www.goodreads.com/user/show/158374147-merulox",
   "shelves": {
     "reading": [
+      {
+        "id": "113934",
+        "title": "The Goal: A Process of Ongoing Improvement",
+        "author": "Eliyahu M. Goldratt",
+        "url": "https://www.goodreads.com/review/show/9210866261",
+        "image": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1475538019l/113934._SX98_.jpg",
+        "rating": 0,
+        "averageRating": "4.07",
+        "updatedAt": "2026-12-26",
+        "published": "1984",
+        "pages": 384,
+        "blurb": "Written in a fast-paced thriller style, The Goal, a gripping novel, is transforming management thinking throughout the world."
+      },
       {
         "id": "1303",
         "title": "The 48 Laws of Power",
@@ -691,6 +704,18 @@
     ]
   },
   "seen": {
+    "9210866261": {
+      "bookId": "113934",
+      "groups": {
+        "reading": "2026-12-26"
+      },
+      "details": {
+        "pages": 384,
+        "averageRating": "4.07",
+        "published": "1984",
+        "blurb": "Written in a fast-paced thriller style, The Goal, a gripping novel, is transforming management thinking throughout the world."
+      }
+    },
     "9200305681": {
       "bookId": "1303",
       "groups": {
