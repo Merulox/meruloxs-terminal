@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "entries": [
+    {
+      "date": "2026-12-25",
+      "kind": "ship",
+      "text": "Most of the day went into ad-studio. It now syncs Meta ad results and the store pixel every hour, reads Shopify store reports in full and marks any that come back cut short, and records each decision with the exact numbers its page showed. Budget, audience and placement changes are each sent to Meta once and then read back. In the Instagram Studio, reels can now be filmed, joined and checked from shot cards. Signaler also got its own home, privacy and terms pages on the site."
+    },
     {
       "date": "2026-12-24",
       "kind": "ship",
