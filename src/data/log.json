@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "entries": [
+    {
+      "date": "2026-12-26",
+      "kind": "ship",
+      "text": "Most of the day went into Store Intel: a compliance checker scored against blind holdout labels, a funnel generator that holds every draft for manual approval, competitor tracking that feeds Ad Studio, and prices now read in the currency each store actually shows. The checker still misses most real violations, so nothing it produces is approved automatically. Store Builder got its first design and a working engine with a cost model and a read API. Signaler's tag checks now ignore tag order when comparing what YouTube returns against the spec."
+    },
     {
       "date": "2026-12-25",
       "kind": "ship",
