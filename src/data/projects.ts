@@ -117,14 +117,14 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"A leads brokerage for contractors. One landing page, any home service: plumbing, electrical, renovation, whatever a homeowner needs done.",
 		present:
-			"Plumbing in Trois-Rivières and Shawinigan is the first market, used to prove the model. The economic loop is tested, there's a control dashboard, but no real partner, no real pilot, no real money moved yet.",
+			"Plumbing in Trois-Rivières and Shawinigan is the first market. The lab behind it now has a partner pipeline, licence rechecks, and a booking flow where the contractor only owes a fee once they've confirmed the job. The first outreach drafts are written. Still no partner, no pilot, no real money moved.",
 		vision:
 			"A demand network for home services — one place homeowners go, a routed set of contractors behind it, run on real numbers instead of lead-reseller folklore.",
 		frontier:
 			"One real pilot — a licensed plumber actually on board, real requests coming in, a payment that actually settles.",
 		proof: [
-			{ label: "102-test synthetic and control-plane receipt" },
-			{ label: "Live read-only Commander project-control surface" },
+			{ label: "Booking and fee rules enforced in the database" },
+			{ label: "Live management lab inside Commander" },
 		],
 		tags: ["Python", "PostgreSQL", "Commander", "Lead generation", "Evidence"],
 	},
@@ -228,7 +228,7 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"The company as software. Agents are employees with real authority limits, work is tasks on a schedule, anything risky waits for my approval, and every message or email it sends leaves a receipt.",
 		present:
-			"It runs real work now. Signaler's content loop moved inside it, there's a daily operating review agents write on their own, and they can message me directly when something keeps failing. One operation so far, not the whole company.",
+			"It runs real work now. Signaler's content loop lives inside it, agents write a daily operating review on their own, and they message me when something keeps failing. Since then it got agent scorecards, replayable evals that gate each release, and hard caps on how much model usage anything can burn. Still one operation, not the whole company.",
 		vision:
 			"A holding company where agents do most of the work and I mostly approve — measured by how much finished work came from someone other than me.",
 		frontier:
@@ -236,6 +236,7 @@ export const archiveProjects: Project[] = [
 		proof: [
 			{ label: "Live work engine and effects outbox" },
 			{ label: "Signaler cycle running under the OS" },
+			{ label: "Eval sets and a deploy gate" },
 		],
 		tags: ["Python", "SQLite", "Event sourcing", "Agents", "Governance"],
 	},
@@ -252,7 +253,7 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"Where I actually sit to run everything. My operations on a desk, my old tools in windows, and Genesis next to me — it can see what every project is doing and everything I've talked through with any AI before.",
 		present:
-			"Runs as its own app window on my machine and behind login on the web. Genesis can talk, search my whole work history, and hand work to agents. The panels still lean on adapters rather than each operation living fully inside the OS.",
+			"Runs as its own app window on my machine and behind login on the web. Genesis can talk, search my whole work history, hand work to agents, and keep live panes open that update in place. Every document it makes records which model wrote it. The panels still lean on adapters rather than each operation living fully inside the OS.",
 		vision:
 			"The one screen I open in the morning: Genesis tells me what changed, what's waiting on me, and what it already handled.",
 		frontier:
@@ -340,7 +341,7 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"The dashboard I actually run everything from — leads, calls, services, agent sessions, research, all in one place instead of fifteen terminals.",
 		present:
-			"A big, genuinely useful cockpit now — leads, calls, services, sessions, workstreams, project state. A lot of it still shows separate pieces side by side instead of one connected picture.",
+			"A big, genuinely useful cockpit now — leads, calls, mail, services, sessions, project state, plus a tab for each lab: ads, stores, content, markets, startups. A lot of it still shows separate pieces side by side instead of one connected picture. I audited the whole interface in December and a rebuild is planned.",
 		vision:
 			"One calm place that notices what's happening, remembers, tells me what matters, and feeds real outcomes back into the agents doing the work.",
 		frontier:
@@ -407,14 +408,14 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"A lab for watching new Solana tokens, the attention around them, and the wallets involved — then asking whether any of it is useful once real delays and costs count.",
 		present:
-			"The private dashboard and collectors are built, and data collection is underway. It's a research tool, not a trading bot: it doesn't place orders, and a working pipeline isn't proof of a profitable strategy.",
+			"It runs around the clock now, and it writes its own hypotheses, locks them before the data comes in, and judges each one once. 25 have been judged: 15 failed, 10 passed. A pass means a launch pattern predicted an outcome, not that it makes money after costs. It still doesn't place orders.",
 		vision:
 			"Find out whether any early launch signal survives the latency, fees, and liquidity I'd actually face — and keep the failed ideas as carefully as the promising ones.",
 		frontier:
-			"Build enough reliable data to test signals prospectively, without confusing historical discovery, wallet activity, or attention with an edge that survives costs.",
+			"Take the patterns that passed and find out whether any of them survives the delays, fees, and liquidity of an actual trade.",
 		proof: [
 			{ label: "Private research dashboard (authentication required)", href: "https://launch.merulox.com" },
-			{ label: "Read-only collectors and wallet-cohort evidence" },
+			{ label: "25 preregistered hypotheses judged once each" },
 		],
 		tags: ["Python", "SQLite", "Solana", "WebSocket", "Market research"],
 	},
@@ -452,13 +453,13 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"A way to test a business idea with real commitments — real outreach, real checkout attempts — before building anything substantial.",
 		present:
-			"The registry, the rules, three candidate ideas — all built. None of the three have actually gone live yet; outreach and checkout still haven't passed basic smoke tests.",
+			"The three original probes never ran: their window closed in October with nothing but desk research behind them. What's moving now is Radar, which maps local businesses across the US and Canada, spots places where a trade has a weak web presence, then checks whether people actually search for it there.",
 		vision:
 			"A place where ideas get tested the same way every time, dead ends get kept instead of hidden, and only the ones people actually pay for move forward.",
 		frontier:
-			"Actually run one probe for real and see if the whole evidence ladder predicts a real business, not just well-governed fake data.",
-		proof: [{ label: "Three probes approved pending delivery and checkout smoke tests" }],
-		tags: ["Python", "SQLite", "Experiment design", "Evidence"],
+			"Take one gap Radar finds and run a real probe on it, to see if the evidence predicts a real business.",
+		proof: [{ label: "Radar grid built from public business and census data" }],
+		tags: ["Python", "SQLite", "Experiment design", "Open data"],
 	},
 	{
 		name: "SYNTRA",
@@ -505,7 +506,7 @@ export const archiveProjects: Project[] = [
 	{
 		name: "Signaler",
 		tier: "!",
-		state: "paused",
+		state: "active",
 		date: "2026–now",
 		description:
 			"A governed multi-brand content and distribution system that separates research, strategy, media generation, publishing attempts, and measured outcomes.",
@@ -515,13 +516,142 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"A system for running several media brands at once — research a niche, make content, measure what actually lands, adjust.",
 		present:
-			"Four brands, twenty channel ideas, real generation and publishing pipelines. Most of it isn't actually live yet, and it hasn't made money.",
+			"Four brands on a schedule that runs inside Merulox OS, though most channels still aren't live. The newest lane cuts licensed interview footage into vertical clips; the first ten went up as YouTube Shorts on Christmas. It hasn't made money yet.",
 		vision:
 			"A set of distinct media identities that each learn from their own results — not one voice stretched across everything.",
 		frontier:
 			"Turn the content it's already making into real audience and real money, and let what actually works — not just volume — decide what keeps going.",
-		proof: [{ label: "Bounded X and private YouTube delivery canaries" }],
+		proof: [
+			{ label: "Ten published YouTube Shorts" },
+			{ label: "About Signaler", href: "https://merulox.com/signaler/" },
+		],
 		tags: ["Python", "SQLite", "YouTube", "X", "Content systems"],
+	},
+	{
+		name: "Ad Studio",
+		tier: "!!",
+		state: "active",
+		date: "2026-12–now",
+		description:
+			"An advertising engine for my own stores that joins Meta ad results, store visits, and Shopify reports, and records every decision with the numbers it was based on.",
+		role: "Built the evidence database, hourly Meta, pixel, and Shopify sync, media library, budget, audience, and placement controls with read-back, and a research base graded by its studies.",
+		impact:
+			"Makes each ad decision traceable to what was known at the time, and keeps unknown numbers visibly unknown instead of zero.",
+		archiveDescription:
+			"Where I run ads for my own stores. It pulls in what Meta says, what the store says, and what visitors actually did, and it writes down every decision next to the numbers I was looking at when I made it.",
+		present:
+			"Connected to one real store with small, capped budgets. It syncs every hour, and I can change budgets, audiences, and placements from it; each change is sent once, then read back to make sure it stuck. It hasn't shown it can make ads profitable yet.",
+		vision:
+			"An ad operation that gets better at choosing because it remembers every prediction it got wrong.",
+		frontier:
+			"Run enough real tests to learn something that holds up, then carry it to a second store.",
+		proof: [{ label: "Hourly sync against a live ad account" }],
+		tags: ["Python", "SQLite", "Meta API", "Shopify", "Cloudflare Workers"],
+	},
+	{
+		name: "Store Intel",
+		tier: "!!",
+		state: "active",
+		date: "2026-12–now",
+		description:
+			"A competitor-research engine that snapshots Shopify stores, follows their ads through the Meta Ad Library, and turns public evidence into dossiers with explicit confidence levels.",
+		role: "Built store discovery, catalog and price snapshots, rate-limited ad collection, buyer-voice collection, change tracking, and a compliance checker scored against blind labels.",
+		impact:
+			"Replaces guesses about competitors with dated observations, and reports how reliable each kind of observation is.",
+		archiveDescription:
+			"It watches other people's online stores — what they sell, what they charge, what ads they keep running — so I can see what's working before I spend anything.",
+		present:
+			"It tracks close to 200 stores and refreshes on its own schedule. I grade it against labels it never saw, and it doesn't always pass: the compliance checker still misses most real violations, so nothing it writes gets approved automatically.",
+		vision:
+			"Know a market better than the people already in it, from public evidence alone.",
+		frontier:
+			"Make the weak checks reliable enough to trust, and feed what it finds straight into Store Builder and Ad Studio.",
+		proof: [{ label: "Holdout sets labelled blind before scoring" }],
+		tags: ["Python", "SQLite", "Shopify", "Ad Library", "Market research"],
+	},
+	{
+		name: "Store Builder",
+		tier: "!!",
+		state: "prototype",
+		date: "2026-12–now",
+		description:
+			"A gated pipeline that takes an online store from market candidate to launch, with a cost model that has to pass before anything gets built.",
+		role: "Built the cost model, versioned money gate, hourly candidate intake, supplier-offer records, and per-check proofs.",
+		impact:
+			"Kills products that can't make money before they cost a storefront, a supplier order, or an ad budget.",
+		archiveDescription:
+			"A machine for deciding which store deserves to exist. A product comes in, and it has to survive the math and the supplier checks before I build anything around it.",
+		present:
+			"Brand new. Candidates arrive every hour from Store Intel or a link I paste, and get screened on price and cost. Supplier checks are built but haven't been used on a real offer, and it hasn't launched a store.",
+		vision:
+			"From \"this market looks worth it\" to a live store handed over to Ad Studio, with a reason on record for every step.",
+		frontier:
+			"Get one product through every gate with a real supplier quote, then build the store part.",
+		proof: [{ label: "Append-only gate verdicts and supplier proofs" }],
+		tags: ["Python", "SQLite", "Commerce", "Unit economics"],
+	},
+	{
+		name: "Instagram Studio",
+		tier: "!!",
+		state: "active",
+		date: "2026-10–now",
+		description:
+			"A reel studio and content desk that films my own systems from shot cards, mixes the sound, and holds every post for manual approval.",
+		role: "Built the review queue, shot-card filming and checks, multitrack sound desk, beat maker, public-domain music library, and a director agent with memory and versions.",
+		impact:
+			"Lets me make short videos about the real systems, with real footage of them, without opening a video editor.",
+		archiveDescription:
+			"A small film studio for reels about what I'm building. I talk to a director, it films my actual screens, cuts them, and I can make the beat in the same window.",
+		present:
+			"Filming, cutting, sound, and versions all work, with a library of 92 public-domain songs. Publishing is still me, by hand, on purpose.",
+		vision:
+			"Show the work as it happens, without the showing becoming a second job.",
+		frontier:
+			"Post consistently with it and find out whether anyone cares.",
+		proof: [{ label: "Running private studio" }],
+		tags: ["Python", "FFmpeg", "Web Audio", "Video", "Content systems"],
+	},
+	{
+		name: "CyberOps",
+		tier: "!!",
+		state: "research",
+		date: "2026-10–now",
+		description:
+			"A local laboratory for defensive security intelligence that matches known-exploited vulnerabilities against a real inventory, without any authority to act.",
+		role: "Built the read-only acquisition pipeline over public vulnerability sources, batched lookups, evidence receipts, and trial reports.",
+		impact:
+			"Shows which published vulnerabilities deserve attention while keeping analysis strictly separate from permission to test or change anything.",
+		archiveDescription:
+			"A security lab that reads the public lists of vulnerabilities being exploited right now and works out which ones could matter to my own machines. It looks. It doesn't touch.",
+		present:
+			"The last full trial assessed all 108 known-exploited candidates it was given. It's a reference lab, not a production security system, and it says so.",
+		vision:
+			"A security operation where agents do the watching and the triage, and nothing acts without explicit permission.",
+		frontier:
+			"Go from one-off trials to continuous watching, then earn trust one narrow permission at a time.",
+		proof: [{ label: "Read-only trial: 108 of 108 candidates assessed" }],
+		tags: ["Python", "Security", "CISA KEV", "NVD", "Evidence"],
+	},
+	{
+		name: "Revenue Lab",
+		tier: "!!",
+		state: "prototype",
+		date: "2026-10–now",
+		description:
+			"A venture-discovery-to-cash platform with tenancy, approvals, budgets, durable workflows, and preregistered experiments.",
+		role: "Built the hardened PostgreSQL model, Temporal workflows, approval and audit paths, Mission Control interface, and recovery drills.",
+		impact:
+			"Forces a business idea to declare its test, its price, and its stop rule before anyone can call the result a success.",
+		archiveDescription:
+			"A system for taking a business idea from hunch to actual money, where you have to say what would prove you wrong before you start.",
+		present:
+			"The foundation is built and heavily tested. Payments, ads, and messaging aren't connected, and its first real experiment ended with nobody in it.",
+		vision:
+			"Many small ventures tested the same honest way, with money only going to the ones that earn it.",
+		frontier:
+			"Get one experiment with real people in it before building any more platform.",
+		proof: [{ label: "End-to-end suite and deployment drills" }],
+		tags: ["Python", "PostgreSQL", "Temporal", "TypeScript", "Experiment design"],
 	},
 	{
 		name: "Agent Economy Experiment",
@@ -589,8 +719,8 @@ export const archiveProjects: Project[] = [
 	{
 		name: "Compounder",
 		tier: "!",
-		state: "paused",
-		date: "2026",
+		state: "active",
+		date: "2026–now",
 		description:
 			"A private evidence-to-action loop that ranks a few operational improvements, asks for disposition, verifies closure, and promotes rules only after repeated outcomes.",
 		role: "Built the evidence snapshot, ranking loop, Telegram feedback path, closure metrics, and two-verification learning rule.",
@@ -604,7 +734,7 @@ export const archiveProjects: Project[] = [
 			"A kind of operating memory that keeps quietly removing the same recurring friction, instead of generating an endless stream of unverified advice.",
 		frontier:
 			"Prove its top pick actually changes something often enough to be worth checking every day.",
-		proof: [{ label: "Implemented internal system; scheduler currently stopped" }],
+		proof: [{ label: "Internal system on a nightly schedule" }],
 		tags: ["Python", "SQLite", "Claude", "Telegram"],
 	},
 	{
@@ -783,15 +913,15 @@ export const moneySchemes: MoneyScheme[] = [
 	{
 		name: "Wedding planning workbook",
 		tier: "!!!",
-		state: "active",
-		date: "2026-10–now",
+		state: "paused",
+		date: "2026-10–11",
 		description:
 			"Sell a practical wedding-planning workbook for US$12 after prospects use a free functional sample with one real row.",
 		currentState:
-			"A preregistered ten-prospect test is running in Revenue Lab through November 20. It currently has zero recorded observations, purchases, or revenue.",
-		decision: "pursue",
+			"The ten-prospect test hit its November 20 deadline with zero recorded observations, purchases, or revenue. The idea wasn't disproved; it never got tested.",
+		decision: "hold",
 		bottleneck:
-			"The test needs ten genuinely engaged wedding planners reached through allowed channels; friendly purchases and passive listing views do not count.",
+			"Reaching ten genuinely engaged wedding planners through allowed channels. That never happened, and friendly purchases or passive listing views would not count.",
 		history: [
 			{
 				date: "2026-10-31",
@@ -800,9 +930,9 @@ export const moneySchemes: MoneyScheme[] = [
 				work:
 					"Defined the sample, price, eligibility, primary metric, seven-day observation window, confounders, guardrail, stop rule, and deadline; approved and started the manual experiment.",
 				result:
-					"The experiment is running, but no eligible observation or purchase has been recorded yet.",
-				state: "active",
-				proof: [{ label: "Running preregistered Revenue Lab experiment" }],
+					"The deadline passed on November 20 without a single eligible observation or purchase.",
+				state: "failed",
+				proof: [{ label: "Preregistered Revenue Lab experiment, zero observations" }],
 			},
 		],
 		tags: ["Digital product", "Wedding planning", "Revenue Lab", "Manual experiment"],
@@ -815,7 +945,7 @@ export const moneySchemes: MoneyScheme[] = [
 		description:
 			"Find local home-service demand, qualify it, and route it to a vetted contractor under explicit capacity and payment terms.",
 		currentState:
-			"The synthetic economic loop, control dashboard, public brand, and an 18-plumber shortlist exist. No contractor has joined a real pilot, no homeowner request has been routed, and no money has settled.",
+			"The management lab, public brand, booking-fee model, and first outreach drafts exist. No contractor has joined a real pilot, no homeowner request has been routed, and no money has settled.",
 		decision: "pursue",
 		bottleneck:
 			"One licensed partner must agree to a bounded pilot before traffic, lead promises, or revenue claims are justified.",
@@ -831,6 +961,17 @@ export const moneySchemes: MoneyScheme[] = [
 				state: "prototype",
 				proof: [{ label: "Verified synthetic loop and partner shortlist" }],
 			},
+			{
+				date: "2026-12",
+				attemptedModel:
+					"Charge the contractor a fixed fee per confirmed booking instead of selling leads.",
+				work:
+					"Built the partner pipeline, licence rechecks, and a booking flow where the fee is only owed once the contractor confirms; drafted the first outreach to three plumbers.",
+				result:
+					"The offer and the machinery are ready. No partner has signed on yet.",
+				state: "prototype",
+				proof: [{ label: "Live management lab" }],
+			},
 		],
 		tags: ["Lead brokerage", "Home services", "Local demand", "Partner pilot"],
 	},
@@ -842,10 +983,10 @@ export const moneySchemes: MoneyScheme[] = [
 		description:
 			"Test whether any signal visible before a new Solana token pumps remains profitable after real latency, quotes, and costs.",
 		currentState:
-			"The read-only lab is live and a bounded 24-hour token-link harvester is collecting free discovery data. Prospective shadow testing has not started and no capital is authorized.",
+			"The lab collects continuously and tests its own hypotheses on data that didn't exist when they were written. 25 have been judged: 15 failed, 10 passed. Those test launch outcomes, not profit after costs, and no capital is authorized.",
 		decision: "pursue",
 		bottleneck:
-			"Discovery sources must produce a frozen, prospectively testable signal that survives matched controls and executable quote economics.",
+			"A passing pattern still has to survive executable quotes, delays, and fees before it means anything as a trade.",
 		history: [
 			{
 				date: "2026-10-31",
@@ -859,6 +1000,17 @@ export const moneySchemes: MoneyScheme[] = [
 				proof: [
 					{ label: "Live private launch lab", href: "https://launch.merulox.com" },
 				],
+			},
+			{
+				date: "2026-11",
+				attemptedModel:
+					"Let the lab generate hypotheses, freeze them, and judge each one exactly once on new launches.",
+				work:
+					"Built the hypothesis loop, froze a wallet cohort, and tested whether developers sharing a funding source predict rug pulls.",
+				result:
+					"The wallet cohort did no better than baseline and the shared-funder claim did not replicate. Some generated rules passed; none has been tested as a trade.",
+				state: "research",
+				proof: [{ label: "One-shot prospective verdicts" }],
 			},
 		],
 		tags: ["Solana", "Market intelligence", "Prospective research", "Pump.fun"],
@@ -1034,15 +1186,15 @@ export const moneySchemes: MoneyScheme[] = [
 	{
 		name: "Autonomous affiliate media network",
 		tier: "!!",
-		state: "paused",
+		state: "active",
 		date: "2026-07–now",
 		description:
-			"Run a few niche media accounts, publish real content, see if any of it earns affiliate money.",
+			"Run a few niche media accounts, publish real content, see if any of it earns money — first through affiliate links, now through paid clipping campaigns.",
 		currentState:
-			"Publishing mechanics exist, one X lane and a private YouTube path were exercised, but there is no affiliate conversion or payout evidence and the scheduler is stopped.",
-		decision: "hold",
+			"The schedule is running again and ten clips are public as YouTube Shorts. There is no payout or affiliate conversion yet.",
+		decision: "pursue",
 		bottleneck:
-			"Public profile readiness, media production, reliable exposure analytics, and an actual offer with attributable conversions. Generated drafts are not distribution.",
+			"Views. Clipping campaigns pay per thousand, and a channel with no audience may not reach the minimum.",
 		history: [
 			{
 				date: "2026-07",
@@ -1065,6 +1217,17 @@ export const moneySchemes: MoneyScheme[] = [
 					"Delivery was demonstrated; the X sample had no observed interactions and no usable exposure denominator. No monetization event followed.",
 				state: "paused",
 				proof: [{ label: "Delivery receipts and fixed-window snapshots" }],
+			},
+			{
+				date: "2026-12",
+				attemptedModel:
+					"Get paid per view by brands for clipping their footage, instead of waiting on affiliate conversions.",
+				work:
+					"Built a clip renderer that detects shots, frames faces, and checks captions, then published ten clips from one campaign on December 25.",
+				result:
+					"The clips are live and being measured. No payout recorded.",
+				state: "active",
+				proof: [{ label: "Ten published YouTube Shorts" }],
 			},
 		],
 		tags: ["Affiliate", "Owned media", "YouTube", "X", "Automation"],
