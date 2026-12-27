@@ -24,17 +24,17 @@
     {
       "date": "2026-12-22",
       "kind": "ship",
-      "text": "In Signaler, a new clip lane turns brand footage into vertical clips: it detects shots, frames each one on the faces in it, places the hook to fit each shot's layout, and rejects captions whose word timings run backwards. The iptv-marketing console got forms for offers, campaigns, content and tasks, plus a go-live handoff shown in Commander; it now shows a campaign's mode and asks for confirmation before an active campaign publishes right away. In acquisition-lab, the Mon Artisan management lab gained a partner pipeline and a booking-fee model, and Commander got views for both. The first outreach drafts are written but not sent yet, because the transactional mail service turned out to be the wrong tool for outreach."
+      "text": "In Signaler, a new clip lane turns brand footage into vertical clips: it detects shots, frames each one on the faces in it, places the hook to fit each shot's layout, and rejects captions whose word timings run backwards. The campaign-engine console got forms for offers, campaigns, content and tasks, plus a go-live handoff shown in Commander; it now shows a campaign's mode and asks for confirmation before an active campaign publishes right away. In acquisition-lab, the Mon Artisan management lab gained a partner pipeline and a booking-fee model, and Commander got views for both. The first outreach drafts are written but not sent yet, because the transactional mail service turned out to be the wrong tool for outreach."
     },
     {
       "date": "2026-12-21",
       "kind": "ship",
-      "text": "Started store-intel: it takes Shopify store snapshots, finds stores in a niche, and runs Ad Library lookups through one shared, rate-limited browser session that backs off when it gets soft-blocked. In market-lab I began Radar, which maps businesses and their web presence onto a fine grid from public place data, starting with a count of sole operators across the United States. The Roblox market research now refreshes weekly, picks opportunity niches from the data on each run, and tracks week-over-week changes. On the iptv-marketing console, stuck or interrupted tasks now go to the operator queue instead of hanging, every queue item can be decided from the dashboard, and an end-to-end test now covers the full console path."
+      "text": "Started store-intel: it takes Shopify store snapshots, finds stores in a niche, and runs Ad Library lookups through one shared, rate-limited browser session that backs off when it gets soft-blocked. In market-lab I began Radar, which maps businesses and their web presence onto a fine grid from public place data, starting with a count of sole operators across the United States. The Roblox market research now refreshes weekly, picks opportunity niches from the data on each run, and tracks week-over-week changes. On the campaign-engine console, stuck or interrupted tasks now go to the operator queue instead of hanging, every queue item can be decided from the dashboard, and an end-to-end test now covers the full console path."
     },
     {
       "date": "2026-12-20",
       "kind": "ship",
-      "text": "In iptv-marketing, publishing now checks that the logged-in Reddit account matches the intended handle before it posts, and changing a login resets that account's smoke check. The setup panel also got a per-account onboarding checklist. store-intel gained a 'likely unconfirmed' ownership level and a gate that holds back dossiers for stores that have gone dark. On desktop, Commander now shows each page's action buttons in the shared header, including on embedded pages."
+      "text": "In campaign-engine, publishing now checks that the logged-in Reddit account matches the intended handle before it posts, and changing a login resets that account's smoke check. The setup panel also got a per-account onboarding checklist. store-intel gained a 'likely unconfirmed' ownership level and a gate that holds back dossiers for stores that have gone dark. On desktop, Commander now shows each page's action buttons in the shared header, including on embedded pages."
     },
     {
       "date": "2026-12-19",
@@ -44,7 +44,7 @@
     {
       "date": "2026-12-18",
       "kind": "ship",
-      "text": "In cyberops, the vulnerability pipeline now batches its NVD lookups, and a full trial run assessed all 108 known-exploited candidates; the trial docs were updated to match what actually ran. The iptv-marketing tool got its write routes, an operator approval queue, and budget reallocation between caps, plus fixes for several decide-and-verify holes found in review. Smaller work: two tabs that went missing in the commander dashboard redesign are back in the sidebar, and more outreach notes were sorted into playbook entries."
+      "text": "In cyberops, the vulnerability pipeline now batches its NVD lookups, and a full trial run assessed all 108 known-exploited candidates; the trial docs were updated to match what actually ran. The campaign-engine tool got its write routes, an operator approval queue, and budget reallocation between caps, plus fixes for several decide-and-verify holes found in review. Smaller work: two tabs that went missing in the commander dashboard redesign are back in the sidebar, and more outreach notes were sorted into playbook entries."
     },
     {
       "date": "2026-12-17",

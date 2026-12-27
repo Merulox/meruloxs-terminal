@@ -352,8 +352,8 @@ export const archiveProjects: Project[] = [
 	{
 		name: "Kernel",
 		tier: "!!!",
-		state: "active",
-		date: "2026–now",
+		state: "dead",
+		date: "2026",
 		github: "https://github.com/Merulox/meruloxs-kernel",
 		description:
 			"A provider-neutral operating model for governing AI-assisted work through explicit authority, execution topology, evidence, review, and recovery contracts.",
@@ -363,14 +363,14 @@ export const archiveProjects: Project[] = [
 		archiveDescription:
 			"My own rulebook for doing serious work with AI agents without it quietly turning into fiction — who's allowed to decide what, how work gets checked, how it recovers when something breaks.",
 		present:
-			"Version 1 is what I actually use day to day. Version 2 is fully designed — different modes for different kinds of work — but hasn't been proven under real pressure yet.",
+			"Dead. I used version 1 day to day for a while, then stopped, and I haven't touched it in months. Version 2 was fully designed and never proven on real work. I doubt any of it would make me faster now.",
 		vision:
-			"A model-agnostic set of rules that picks the simplest approach for the risk involved, demands real proof, and gets stronger every time something slips through.",
+			"It was meant to be a model-agnostic set of rules that picked the simplest approach for the risk involved, demanded real proof, and got stronger every time something slipped through.",
 		frontier:
-			"Actually run version 2 on real work without it turning into paperwork or becoming its own bloated runtime.",
+			"None. The repository stays up as a record of how I was working at the time.",
 		proof: [
 			{ label: "GitHub repository", href: "https://github.com/Merulox/meruloxs-kernel" },
-			{ label: "v2 remains pilot-gated" },
+			{ label: "v2 designed, never proven" },
 		],
 		tags: ["Claude", "Codex", "OMP", "Markdown", "Git"],
 	},
@@ -589,6 +589,27 @@ export const archiveProjects: Project[] = [
 			"Get one product through every gate with a real supplier quote, then build the store part.",
 		proof: [{ label: "Append-only gate verdicts and supplier proofs" }],
 		tags: ["Python", "SQLite", "Commerce", "Unit economics"],
+	},
+	{
+		name: "Campaign Engine",
+		tier: "!!",
+		state: "prototype",
+		date: "2026-12–now",
+		description:
+			"A marketing engine that runs a campaign from first signal to conversion: listening for demand, publishing content, handling the conversation, and tracing each result back to the post that caused it.",
+		role: "Built the intent classifier, content and approval queues, opt-in chat funnel, per-post attribution, budget caps, and an append-only record of every action.",
+		impact:
+			"Ties every lead to the exact post that brought it in, and keeps spending and publishing inside limits set beforehand.",
+		archiveDescription:
+			"A machine for marketing one product. It listens for people already asking for something like it, helps me write things worth reading, and only talks to people who come to it first. What the product is stays a mystery for now.",
+		present:
+			"Built and tested end to end, but not switched on. No campaign has run and no lead has come in. Every post carries its own link so I'll know which one worked, and anything it gets stuck on lands in a queue for me to decide.",
+		vision:
+			"Marketing that knows why it worked: swap the product, keep the engine.",
+		frontier:
+			"Turn it on with one account and one campaign, and see if a stranger goes from a post to a purchase.",
+		proof: [{ label: "End-to-end test of the full campaign path" }],
+		tags: ["Python", "SQLite", "Local LLM", "Attribution", "Marketing"],
 	},
 	{
 		name: "Instagram Studio",
