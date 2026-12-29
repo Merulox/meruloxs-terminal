@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "entries": [
+    {
+      "date": "2026-12-28",
+      "kind": "ship",
+      "text": "In Ad Studio, I rebuilt how ad ideas get made. The owner now judges them blind in a review queue, and an idea only passes if it's one the owner would actually have made. Signaler got a publish queue that posts and submits approved clips on a timer, so it no longer waits for me to push each one. The first clip batch got almost no views, and I corrected my own first take on why: what's missing is any data on how often the feed showed them, not proof that it showed them to no one."
+    },
     {
       "date": "2026-12-27",
       "kind": "ship",
