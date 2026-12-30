@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "entries": [
+    {
+      "date": "2026-12-29",
+      "kind": "ship",
+      "text": "Worked mostly on the store tooling. Store Builder now checks a draft product's return terms against the store's live refund policy, and it gained a launch checklist and a hand-off into Ad Studio. Store Intel now treats one site's rate limit as a problem with that lead only, not a reason to pause everything. In Acquisition Lab, a send that gets cut off or killed now counts as an unknown outcome: it is never retried and goes to a person to decide, and the reel studio began checking every sentence of a script against its research evidence."
+    },
     {
       "date": "2026-12-28",
       "kind": "ship",
