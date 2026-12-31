@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "entries": [
+    {
+      "date": "2026-12-30",
+      "kind": "ship",
+      "text": "Rebuilt the hook writer in Signaler's clip proposer. It now draws on far more of the growth research, compares candidate hooks blind and orders them by what has actually performed. It also refuses captions that run over the length limit, and a rejected clip frees its moment for a different cut. Separately, Appointment AI got a live practice caller and a voice exam against simulated contractors, and its overnight test runs now recover cleanly from restarts."
+    },
     {
       "date": "2026-12-29",
       "kind": "ship",
