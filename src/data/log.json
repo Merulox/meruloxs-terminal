@@ -1,6 +1,11 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "entries": [
+    {
+      "date": "2026-12-31",
+      "kind": "ship",
+      "text": "Ad Studio can now take an approved idea all the way to a finished ad: it writes the storyboard, makes the film and sets the ad up paused on Meta. Each ad gets its reasoning written down first, so it runs as a test and its result goes back to the idea it came from. Gencoach now learns from what happens to its suggestions and holds back the kinds that keep getting ignored. The job applications tool uses the same approach: each letter is written down as a test before it goes out."
+    },
     {
       "date": "2026-12-30",
       "kind": "ship",
