@@ -1,6 +1,11 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "entries": [
+    {
+      "date": "2027-01-01",
+      "kind": "ship",
+      "text": "Spent the first day of the year on Boréal's Facebook page. It now runs on its own: it checks posts, answers messages, and hands a conversation to a person when needed. Once a conversation is handed over, it stays with that person, and pausing stops any reply that is already being written. In appointment-ai, the call plan was reworked to draw out the real need and the reason behind an objection. The caller no longer opens by announcing it is an AI, but it still says so right away when asked and never claims to be a person. Elsewhere, ad-studio now checks its credit before it orders any video, and Merulox OS got a first measurement of how well its memory finds things and a stop switch for its agents."
+    },
     {
       "date": "2026-12-31",
       "kind": "ship",
